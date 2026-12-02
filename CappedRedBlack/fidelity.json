@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target": "CappedRedBlack",
   "spec_commit": "0f6c11c",
-  "sources_sha256": "50d6b7371d0609523f6cdbb587f969454c88e9b7f2738b4c126d126a502ebd3c",
-  "sources_commit": "c309833",
+  "sources_sha256": "9f31da33104566498ad4c7c6fecac5c5cf399e98f7bab1d0bfe96fd542a7f1af",
+  "sources_commit": "907a5f2",
   "packet_sha256": "231a8c780e33ff845f3b66d7c2d54c102361f96985983058d5eefb716c7f7c78",
   "first_reading_sha256": "f4a75cf9a19511146b46c31fe98aab5b8218cd54590134f8ffe5caec81f8e1b3",
   "auditors": [
