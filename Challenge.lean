@@ -28,10 +28,10 @@ Red-and-Black*, importing Mathlib only:
 - Theorems 2, 3, 4, 6, 7, 8, 9 (`paper_thm_obstruction`, `paper_thm_cassini_two`,
   `paper_thm_cassini_four`, `paper_thm_mersenne_num`, `paper_thm_mersenne_rot`,
   `paper_thm_hps`, `paper_thm_wilkins`)
-- Corollary 5 (`paper_cor_ratio`)
+- Corollary 5 (`cor_ratio`)
 - Propositions 10, 11, 12, 13, 14, 15 (`paper_prop_18_37`, `paper_prop_census`,
   `paper_prop_witness50`, `paper_prop_sturm50`, `paper_prop_pi_one`, `paper_prop_pi_two`)
-- Supporting Lemmas 20, 21, 22, 23 (`CorRatio.paper_lem_homogS`,
+- Supporting Lemmas 20, 21, 22, 23 (`paper_lem_homogS`,
   `trap_disjoint_reachableOneSubL`, `paper_lem_q3_reduction`,
   `isBoldHarmonicOn_unique_closed_finset`)
 
@@ -355,54 +355,6 @@ def IsGridGap (L w : ℝ) (N c : ℕ) (g : ℝ) : Prop :=
   IsGreatest {v : ℝ | ∃ i : ℕ, 0 < i ∧ i < N ∧
     v = gridOptValue w N c i - boldValue L w ((i : ℝ) / (N : ℝ))} g
 
-namespace CorRatio
-
-open Filter Asymptotics
-
-/-- `S_n(w) = ∑_{j=0}^{n-1} w^j (1 - w)^{n - 1 - j}` (so `S_0 = 0`). -/
-def homogS (n : ℕ) (w : ℝ) : ℝ :=
-  ∑ j ∈ Finset.range n, w ^ j * (1 - w) ^ (n - 1 - j)
-
-/-- The capped bold stake `s_bold(L, x) = min(x, 1 - x, L)`. -/
-def boldStake (L x : ℝ) : ℝ :=
-  min x (min (1 - x) L)
-
-/-- `Q : ℝ → ℝ` is bold-harmonic for house limit `L` and win probability `w` if it
-takes boundary values `0` on `(-∞, 0]` and `1` on `[1, ∞)` and satisfies the one-step
-bold-play harmonic equation on `(0, 1)`. -/
-def IsBoldHarmonic (L w : ℝ) (Q : ℝ → ℝ) : Prop :=
-  (∀ x ≤ 0, Q x = 0) ∧
-  (∀ x ≥ 1, Q x = 1) ∧
-  (∀ x ∈ Set.Ioo (0 : ℝ) 1,
-    Q x = w * Q (x + boldStake L x) + (1 - w) * Q (x - boldStake L x))
-
-/-- One-step Bellman excess `Δ_{w, Q}(x, s) = w Q(x + s) + (1 - w) Q(x - s) - Q(x)`. -/
-def bellmanExcess (w : ℝ) (Q : ℝ → ℝ) (x s : ℝ) : ℝ :=
-  w * Q (x + s) + (1 - w) * Q (x - s) - Q x
-
-/-- House limit of the first family, `L = 2/(2q + 1)`. -/
-noncomputable def limTwo (q : ℕ) : ℝ := 2 / (2 * (q : ℝ) + 1)
-
-/-- House limit of the second family, `L' = 4/(4q + 1)`. -/
-noncomputable def limFour (q : ℕ) : ℝ := 4 / (4 * (q : ℝ) + 1)
-
-/-- `Δ^{(2)}_{q, w}` for a given `Q`: the Bellman excess at `x_q = 13/(4b)`,
-`s_q = 7/(4b)`, `b = 2q + 1`. -/
-noncomputable def deltaTwo (Q : ℝ → ℝ) (q : ℕ) (w : ℝ) : ℝ :=
-  bellmanExcess w Q (13 / (4 * (2 * (q : ℝ) + 1))) (7 / (4 * (2 * (q : ℝ) + 1)))
-
-/-- `Δ^{(4)}_{q, w}` for a given `Q`: the Bellman excess at `x'_q = 11/(2b')`,
-`s'_q = 7/(2b')`, `b' = 4q + 1`. -/
-noncomputable def deltaFour (Q : ℝ → ℝ) (q : ℕ) (w : ℝ) : ℝ :=
-  bellmanExcess w Q (11 / (2 * (4 * (q : ℝ) + 1))) (7 / (2 * (4 * (q : ℝ) + 1)))
-
-/-- `ρ = w/(1 - w)`. -/
-noncomputable def rho (w : ℝ) : ℝ := w / (1 - w)
-
-/-- The ratio `Δ^{(4)}_{q, w} / Δ^{(2)}_{q, w}` for given choices of `Q`. -/
-noncomputable def ratio (Q₂ Q₄ : ℕ → ℝ → ℝ) (w : ℝ) (q : ℕ) : ℝ :=
-  deltaFour (Q₄ q) q w / deltaTwo (Q₂ q) q w
-
 /-- Paper label `lem:homogS` (Lemma 20: Algebra of `S_n(w)`, Cassini identity, and harmonic
 interpolation), clause for clause for `w ∈ (0, 1/2)`. -/
 theorem paper_lem_homogS {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
@@ -430,8 +382,6 @@ theorem paper_lem_homogS {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
           f k = ((1 - w) ^ k * homogS (N - k) w * f 0 + w ^ (N - k) * homogS k w * f N) /
             homogS N w) := by
   sorry
-
-end CorRatio
 
 /-- Paper label `thm:obstruction` (Generalized non-Schweinsberg obstruction).
 Let `L = a/b ∈ (0, 1/2)` with integers `a ≥ 1` and `2a < b`.
@@ -508,24 +458,26 @@ open Filter Asymptotics
 
 /-- Paper label `cor:ratio` (Corollary 5: Exact asymptotics and monotone ratio between the two
 Cassini families), conjoining all seven proved `CorRatio` statements. -/
-theorem paper_cor_ratio {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
+theorem cor_ratio {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
     (Q₂ Q₄ : ℕ → ℝ → ℝ)
-    (hQ₂ : ∀ q : ℕ, 3 ≤ q → IsBoldHarmonic (CorRatio.limTwo q) w (Q₂ q))
-    (hQ₄ : ∀ q : ℕ, 3 ≤ q → IsBoldHarmonic (CorRatio.limFour q) w (Q₄ q)) :
-    CorRatio.rho w ∈ Set.Ioo (0 : ℝ) 1 ∧
-      ((fun q : ℕ => CorRatio.deltaTwo (Q₂ q) q w) ~[atTop]
-        fun q : ℕ => (1 - 2 * w) ^ 3 * (1 - w) * CorRatio.rho w ^ q) ∧
-      ((fun q : ℕ => CorRatio.deltaFour (Q₄ q) q w) ~[atTop]
-        fun q : ℕ => (1 - 2 * w) ^ 3 * w * CorRatio.rho w ^ q) ∧
+    (hQ₂ : ∀ q : ℕ, 3 ≤ q → IsBoldHarmonic (2 / (2 * (q : ℝ) + 1)) w (Q₂ q))
+    (hQ₄ : ∀ q : ℕ, 3 ≤ q → IsBoldHarmonic (4 / (4 * (q : ℝ) + 1)) w (Q₄ q)) :
+    let d₂ : ℕ → ℝ := fun q =>
+      bellmanExcess w (Q₂ q) (13 / (4 * (2 * (q : ℝ) + 1))) (7 / (4 * (2 * (q : ℝ) + 1)))
+    let d₄ : ℕ → ℝ := fun q =>
+      bellmanExcess w (Q₄ q) (11 / (2 * (4 * (q : ℝ) + 1))) (7 / (2 * (4 * (q : ℝ) + 1)))
+    let ρ : ℝ := w / (1 - w)
+    let r : ℕ → ℝ := fun q => d₄ q / d₂ q
+    ρ ∈ Set.Ioo (0 : ℝ) 1 ∧
+      (d₂ ~[atTop] fun q : ℕ => (1 - 2 * w) ^ 3 * (1 - w) * ρ ^ q) ∧
+      (d₄ ~[atTop] fun q : ℕ => (1 - 2 * w) ^ 3 * w * ρ ^ q) ∧
       (∀ q : ℕ, 3 ≤ q →
-        CorRatio.ratio Q₂ Q₄ w q =
-            CorRatio.rho w * ((homogS q w ^ 2 - w ^ q * (1 - w) ^ q) /
+        r q = ρ * ((homogS q w ^ 2 - w ^ q * (1 - w) ^ q) /
               (homogS q w ^ 2 - w ^ (q + 1) * (1 - w) ^ (q + 1))) ∧
-          CorRatio.ratio Q₂ Q₄ w q ∈ Set.Ioo 0 (CorRatio.rho w)) ∧
-      StrictMonoOn (CorRatio.ratio Q₂ Q₄ w) (Set.Ici 3) ∧
-      Tendsto (CorRatio.ratio Q₂ Q₄ w) atTop (nhds (CorRatio.rho w)) ∧
-      ((fun q : ℕ => CorRatio.rho w - CorRatio.ratio Q₂ Q₄ w q) =O[atTop]
-        fun q : ℕ => CorRatio.rho w ^ q) := by
+          r q ∈ Set.Ioo 0 ρ) ∧
+      StrictMonoOn r (Set.Ici 3) ∧
+      Tendsto r atTop (nhds ρ) ∧
+      ((fun q : ℕ => ρ - r q) =O[atTop] fun q : ℕ => ρ ^ q) := by
   sorry
 
 end CorRatioWrapper

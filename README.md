@@ -10,7 +10,7 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 ## Coverage and Trust Boundary
 
 - **Main claims:** 9 of 13 main results proved unconditionally in Lean 4 + Mathlib (+ 4 conditional given Schweinsberg's Proposition 2.1, encoded as the explicit premise `SchweinsbergCriterion` rather than an axiom).
-- **Additional compared results:** Corollary 5 (`paper_cor_ratio`) and all four supporting lemmas (Lemmas 20–23) are proved unconditionally in Lean 4 + Mathlib (18 compared theorems in `comparator.json`; zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+- **Additional compared results:** Corollary 5 (`cor_ratio`) and all four supporting lemmas (Lemmas 20–23) are proved unconditionally in Lean 4 + Mathlib (18 compared theorems in `comparator.json`; zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
 - **Open statements:** Conjecture 1 (Chen–Chung–Hsiau–Yao, 2008) and Observation 16 remain open.
 
 ## Build and Check

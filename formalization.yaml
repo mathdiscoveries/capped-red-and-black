@@ -106,7 +106,7 @@ alignment:
       informal: "Theorem 3 (Closed-form Cassini family L = 2/(2q+1), q >= 3): A_L subseteq S_L (no Schweinsberg witness), and at x_q = 13/(4b), s_q = 7/(4b) < s_bold(x_q), every bold-harmonic Q satisfies Delta^(2)_{q,w} = w^q (1-w)^{q+2} (1-2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^q (1-w)^q)) > 0 for all w in (0, 1/2)."
     - name: "paper_thm_cassini_four"
       informal: "Theorem 4 (Closed-form Cassini family L' = 4/(4q+1), q >= 3): A_{L'} subseteq S_{L'} (no Schweinsberg witness), and at x'_q = 11/(2b'), s'_q = 7/(2b') < s_bold(x'_q), every bold-harmonic Q satisfies Delta^(4)_{q,w} = w^{q+1} (1-w)^{q+1} (1-2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^{q+1} (1-w)^{q+1})) > 0 for all w in (0, 1/2)."
-    - name: "paper_cor_ratio"
+    - name: "cor_ratio"
       informal: "Corollary 5 (Exact asymptotics and monotone ratio between the two Cassini families): for w in (0, 1/2) and rho = w/(1-w) in (0, 1), Delta^(2)_{q,w} ~ (1-2w)^3 (1-w) rho^q, Delta^(4)_{q,w} ~ (1-2w)^3 w rho^q, and Delta^(4)_{q,w}/Delta^(2)_{q,w} = rho (S_q^2 - w^q (1-w)^q)/(S_q^2 - w^{q+1}(1-w)^{q+1}) increases strictly in (0, rho) to rho with O(rho^q) error."
     - name: "paper_thm_mersenne_num"
       informal: "Theorem 6 (Two-parameter odd-r Mersenne-numerator family, q >= 3): for k >= 2, q >= 3, a = 2^k - 1, b = qa + 1, L = a/b has gcd(a, b) = 1, (q-1)L not in S_L, and Schweinsberg witness f_L = (1 + (q-3)L)/2; given SchweinsbergCriterion, capped bold play is non-optimal for all w in (0, 1/2)."

@@ -1,25 +1,23 @@
 {
- "sandbox": {
-  "profile": "1b139a5182ac350121094ff30717a59c3d8a181e6ad89c09dfda82b69d3001f0.sb",
-  "profile_sha256": "1b139a5182ac350121094ff30717a59c3d8a181e6ad89c09dfda82b69d3001f0",
-  "not_enforced": [
-   "network: not limited; any host can be reached",
-   "built-in web search: runs on the model provider's servers and is not limited; the brief must bar it and the log is the only check",
-   "the CLIs' own state (other sessions' transcripts under ~/.claude and ~/.codex), other files in the home folder and /private/tmp: readable",
-   "file names and sizes outside the folder: visible by stat",
-   "Agent-tool seats inside a session: no runner, so no sandbox",
-   "sandbox-exec is deprecated by Apple; a seat cannot start a sandbox of its own inside it"
-  ]
- },
- "family": "gemini",
- "model": "gemini-4-hydrogen-xhigh",
- "effort": "",
- "brief": "fidelity/brief.md",
- "brief_sha256": "cb32708b1e37c3a78a54555aff5dcc392c9bf4e2addfcebee2a692b9d1c4693e",
- "resumed_from": "",
- "pid": 66074,
- "session_id": "30c9b320-69a2-4bc0-b446-ba8c9c590ef2",
- "started": "2026-11-30T23:18:27-0700",
- "finished": "2026-11-30T23:24:01-0700",
- "exit": 0
+  "sandbox": {
+    "profile": "1b139a5182ac350121094ff30717a59c3d8a181e6ad89c09dfda82b69d3001f0.sb",
+    "profile_sha256": "1b139a5182ac350121094ff30717a59c3d8a181e6ad89c09dfda82b69d3001f0",
+    "not_enforced": [
+      "network: not limited; any host can be reached",
+      "built-in web search: runs on the model provider's servers and is not limited; the brief must bar it and the log is the only check",
+      "the CLIs' own state (other sessions' transcripts under ~/.claude and ~/.codex), other files in the home folder and /private/tmp: readable",
+      "file names and sizes outside the folder: visible by stat",
+      "Agent-tool seats inside a session: no runner, so no sandbox",
+      "sandbox-exec is deprecated by Apple; a seat cannot start a sandbox of its own inside it"
+    ]
+  },
+  "effort": "",
+  "brief": "fidelity/brief.md",
+  "brief_sha256": "cb32708b1e37c3a78a54555aff5dcc392c9bf4e2addfcebee2a692b9d1c4693e",
+  "resumed_from": "",
+  "pid": 66074,
+  "session_id": "30c9b320-69a2-4bc0-b446-ba8c9c590ef2",
+  "started": "2026-11-30T23:18:27-0700",
+  "finished": "2026-11-30T23:24:01-0700",
+  "exit": 0
 }

@@ -1614,7 +1614,7 @@
   "spec_file": "CappedRedBlack/Spec.lean",
   "blind_spec_file": "CappedRedBlack/SpecBlind.lean",
   "sanity_file": "CappedRedBlack/Sanity.lean",
-  "source_doc": "/Users/tyler/repos/mathdisc/.wts/lean-capped-comment-scrub/findings/capped-red-and-black/lean/sources/hughes-capped-red-and-black-draft3.tex",
+  "source_doc": "lean/sources/hughes-capped-red-and-black-draft3.tex",
   "source_files": 160,
   "sources_sha256": "0e1908df5090c80ecac1ba7c9c6cc5130b2538ebd5d35af2d7a9f8682bf37dce",
   "per_file_sha256": {
