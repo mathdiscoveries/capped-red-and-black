@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CappedRedBlack.paper_thm_obstruction",
+    "CappedRedBlack.paper_thm_cassini_two",
+    "CappedRedBlack.paper_thm_cassini_four",
+    "CappedRedBlack.paper_cor_ratio",
+    "CappedRedBlack.paper_thm_mersenne_num",
+    "CappedRedBlack.paper_thm_mersenne_rot",
+    "CappedRedBlack.paper_thm_hps",
+    "CappedRedBlack.paper_thm_wilkins",
+    "CappedRedBlack.paper_prop_18_37",
+    "CappedRedBlack.paper_prop_census",
+    "CappedRedBlack.paper_prop_witness50",
+    "CappedRedBlack.paper_prop_sturm50",
+    "CappedRedBlack.paper_prop_pi_one",
+    "CappedRedBlack.paper_prop_pi_two",
+    "CappedRedBlack.CorRatio.paper_lem_homogS",
+    "CappedRedBlack.trap_disjoint_reachableOneSubL",
+    "CappedRedBlack.paper_lem_q3_reduction",
+    "CappedRedBlack.isBoldHarmonicOn_unique_closed_finset"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

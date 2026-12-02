@@ -1,0 +1,25 @@
+{
+ "sandbox": {
+  "profile": "99978c74982de6d8abf4fd3a675bf45f4cdecf9d66cd369c9a3702456f549629.sb",
+  "profile_sha256": "99978c74982de6d8abf4fd3a675bf45f4cdecf9d66cd369c9a3702456f549629",
+  "not_enforced": [
+   "network: not limited; any host can be reached",
+   "built-in web search: runs on the model provider's servers and is not limited; the brief must bar it and the log is the only check",
+   "the CLIs' own state (other sessions' transcripts under ~/.claude and ~/.codex), other files in the home folder and /private/tmp: readable",
+   "file names and sizes outside the folder: visible by stat",
+   "Agent-tool seats inside a session: no runner, so no sandbox",
+   "sandbox-exec is deprecated by Apple; a seat cannot start a sandbox of its own inside it"
+  ]
+ },
+ "family": "gemini",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "",
+ "brief": "backtrans/brief.md",
+ "brief_sha256": "2c38d992b0fffc9fb73a58b12c9dd4b1946ac88dd9e2ae9281b6aa9f8af40da2",
+ "resumed_from": "",
+ "pid": 65960,
+ "session_id": "8b47f4a8-9f5f-452f-8ca1-3db43cd0db95",
+ "started": "2026-11-30T23:18:27-0700",
+ "finished": "2026-11-30T23:29:06-0700",
+ "exit": 0
+}

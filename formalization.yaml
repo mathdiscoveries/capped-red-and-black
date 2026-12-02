@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Obstructions, Two Closed-Form Cassini Families, Wilkins Optimality, Measure-Zero Dichotomy, and Complete Phase Diagram through Denominator 50 for Capped Red-and-Black"
+  description: "In subfair red-and-black with house limit L, Chen, Chung, Hsiau and Yao (2008) conjectured that capped bold play is non-optimal whenever L ∈ (0, 1/2) is rational and 1/L ∉ ℤ. We formalize a reachability obstruction explaining why Schweinsberg's criterion fails on 156 of 338 nontrivial caps with denominator b ≤ 50, closed-form positive Bellman excesses across all w ∈ (0, 1/2) for the obstructed infinite families L = 2/(2q+1) and L = 4/(4q+1) (q ≥ 3) with their monotone ratio, two infinite odd-remainder Schweinsberg families, continuity of Q_{L,w}, Wilkins' optimality at L = 1/n, an all-w measure-zero dichotomy at L = 1/3, resolution of L = 18/37, the b ≤ 50 phase census and Bernstein certificates, and Howard policy iteration at w = 1/4. 9 of 13 main results are proved unconditionally in Lean (+ 4 conditional given Schweinsberg's Proposition 2.1); the general conjecture remains open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/capped-red-and-black"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60G40", "91A60", "60J10", "68V20"]
+
+sources:
+  - title: "Obstructions, Two Closed-Form Cassini Families, Wilkins Optimality, Measure-Zero Dichotomy, and Complete Phase Diagram through Denominator 50 for Capped Red-and-Black"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/capped-red-and-black"
+    type: paper
+    location: "https://mathdiscoveries.org/results/capped-red-and-black"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/capped-red-and-black."
+  - title: "The bold strategy in presence of house limit"
+    authors:
+      - "J. Ernest Wilkins"
+    id: "https://doi.org/10.1090/S0002-9939-1972-0292182-2"
+    type: paper
+    location: "Proceedings of the American Mathematical Society 32 (1972), no. 2, 567-570"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 9 (paper_thm_wilkins) formalizes and proves in Lean 4 the closed-form value formula (eq. (4), Lemma 1, Theorem 1), full optimality of capped bold play at L = 1/n (Theorem 2, eqs. (8)-(11)), and non-uniqueness of optimal stakes (p. 570)."
+  - title: "Subfair red-and-black with a limit"
+    authors:
+      - "D. C. Heath"
+      - "W. E. Pruitt"
+      - "W. D. Sudderth"
+    id: "https://doi.org/10.1090/S0002-9939-1972-0309574-5"
+    type: paper
+    location: "Proceedings of the American Mathematical Society 35 (1972), no. 2, 555-560"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 8 (paper_thm_hps) formalizes persistence of 1/3 and 2/3 for L >= 1/3 (cf. p. 559) and upgrades Theorem 2 (p. 559) from some w to every w in (0, 1/2) given a positive Bellman-excess witness."
+  - title: "Improving on bold play when the gambler is restricted"
+    authors:
+      - "J. Schweinsberg"
+    id: "https://doi.org/10.1239/jap/1118777173"
+    type: paper
+    location: "Journal of Applied Probability 42 (2005), no. 2, 321-333; https://arxiv.org/abs/math/0412362"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 8(1) proves Lemma 2.2 (p. 324) unconditionally in Lean 4. Proposition 2.1 and Section 2.5 provide the cited analytic criterion encoded as the explicit premise SchweinsbergCriterion in Theorems 6 and 7, Proposition 12, and the witness-cap conjuncts of Proposition 13."
+  - title: "On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit"
+    authors:
+      - "M.-R. Chen"
+      - "P.-S. Chung"
+      - "S.-R. Hsiau"
+      - "Y.-C. Yao"
+    id: "https://doi.org/10.1239/jap/1231340231"
+    type: paper
+    location: "Journal of Applied Probability 45 (2008), no. 4, 1024-1038"
+    relationship: background
+    author_endorsement: n/a
+    note: "States Conjecture 1 (p. 1025), Lemma 1 (inequality form of SchweinsbergCriterion), Proposition 1 (p. 1035, generalized by Theorem 2), Theorems 1-2, Lemma 3 (p. 1028, extended by Lemma 22), and Table 1 (p. 1037, audited in Proposition 13)."
+
+related_formalizations: []
+
+status:
+  scope: "9 of 13 main results proved unconditionally in Lean 4 + Mathlib (+ 4 conditional given Schweinsberg's Proposition 2.1, taken as the explicit premise SchweinsbergCriterion), plus Corollary 5 and supporting Lemmas 20-23 proved unconditionally (18 compared theorems in comparator.json; zero sorry, zero native_decide, standard axioms only). Conjecture 1 and Observation 16 remain open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and ephemeral cloud build"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Nine main results (Theorems 2, 3, 4, 8, 9 and Propositions 10, 11, 14, 15), Corollary 5, and Lemmas 20-23 are proved unconditionally in Lean 4. Four main results (Theorems 6 and 7, Proposition 12, and the witness-cap conjuncts of Proposition 13) take Schweinsberg's criterion (Schweinsberg 2005, Proposition 2.1 and Section 2.5; Chen, Chung, Hsiau and Yao 2008, Lemma 1) as the explicit premise SchweinsbergCriterion rather than reproving its Holder-modulus step in Lean; the 156 obstructed caps and Table 1 audit of Proposition 13 are unconditional. Conjecture 1 and Observation 16 are open and not proved."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via CappedRedBlack/Verify.lean (3,205 public declarations; zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CappedRedBlack"
+  theorems:
+    - name: "paper_thm_obstruction"
+      informal: "Theorem 2 (Generalized non-Schweinsberg obstruction): for L = a/b with 1 <= a and 2a < b, S_L is contained in D_b cap (0, 1), and if A_L subseteq S_L then S_L = D_b cap (0, 1) and no Schweinsberg witness exists."
+    - name: "paper_thm_cassini_two"
+      informal: "Theorem 3 (Closed-form Cassini family L = 2/(2q+1), q >= 3): A_L subseteq S_L (no Schweinsberg witness), and at x_q = 13/(4b), s_q = 7/(4b) < s_bold(x_q), every bold-harmonic Q satisfies Delta^(2)_{q,w} = w^q (1-w)^{q+2} (1-2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^q (1-w)^q)) > 0 for all w in (0, 1/2)."
+    - name: "paper_thm_cassini_four"
+      informal: "Theorem 4 (Closed-form Cassini family L' = 4/(4q+1), q >= 3): A_{L'} subseteq S_{L'} (no Schweinsberg witness), and at x'_q = 11/(2b'), s'_q = 7/(2b') < s_bold(x'_q), every bold-harmonic Q satisfies Delta^(4)_{q,w} = w^{q+1} (1-w)^{q+1} (1-2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^{q+1} (1-w)^{q+1})) > 0 for all w in (0, 1/2)."
+    - name: "paper_cor_ratio"
+      informal: "Corollary 5 (Exact asymptotics and monotone ratio between the two Cassini families): for w in (0, 1/2) and rho = w/(1-w) in (0, 1), Delta^(2)_{q,w} ~ (1-2w)^3 (1-w) rho^q, Delta^(4)_{q,w} ~ (1-2w)^3 w rho^q, and Delta^(4)_{q,w}/Delta^(2)_{q,w} = rho (S_q^2 - w^q (1-w)^q)/(S_q^2 - w^{q+1}(1-w)^{q+1}) increases strictly in (0, rho) to rho with O(rho^q) error."
+    - name: "paper_thm_mersenne_num"
+      informal: "Theorem 6 (Two-parameter odd-r Mersenne-numerator family, q >= 3): for k >= 2, q >= 3, a = 2^k - 1, b = qa + 1, L = a/b has gcd(a, b) = 1, (q-1)L not in S_L, and Schweinsberg witness f_L = (1 + (q-3)L)/2; given SchweinsbergCriterion, capped bold play is non-optimal for all w in (0, 1/2)."
+    - name: "paper_thm_mersenne_rot"
+      informal: "Theorem 7 (Two-parameter Mersenne bit-rotation family for q = 2 and odd r >= 3): for every odd r = 2t + 1 >= 3 with 2^{s-1} < r < 2^s and m >= 2s + 1 with gcd(r, 2^m - 1) = 1 (infinitely many such m), L = (2^{m-1}-t-1)/(2^m-1) has gcd(a, b) = 1 and Schweinsberg witness f = 1/2; given SchweinsbergCriterion, capped bold play is non-optimal for all w in (0, 1/2)."
+    - name: "paper_thm_hps"
+      informal: "Theorem 8 (Global continuity, HPS persistence, and all-w measure-zero dichotomy): boundary dyadic identities and global continuity of Q_{L,w}; unconditional persistence 1/3, 2/3 in B_{w,L} for L >= 1/3; and for 0 < L <= 1/3, a single positive Bellman excess forces vol(B_{w,L}) = 0 (instantiated across both Cassini families)."
+    - name: "paper_thm_wilkins"
+      informal: "Theorem 9 (Full Dubins-Savage and Wilkins L = 1/n optimality and non-uniqueness): unconstrained optimality and uniqueness for L >= 1/2; Wilkins eq. (4), S_n(w) bridge, and global uniqueness for L = 1/n (n >= 2); full optimality Q_{1/n,w} = U_{1/n,w} and strictly sub-bold zero-excess stakes for n >= 3."
+    - name: "paper_prop_18_37"
+      informal: "Proposition 10 (Exact resolution of L = 18/37): A_{18/37} subseteq S_{18/37} (no Schweinsberg witness), and at x = 151543/303104, s = 147455/303104 < s_bold(x), every bold-harmonic Q has Delta_{18/37,w}(x, s) = w^{10}(1-2w) R_{38}(w)/D_{37}(w) > 0 for all w in (0, 1/2) via an 85-state orbit and positive Bernstein certificate, with exact w = 1/4 midpoint value."
+    - name: "paper_prop_census"
+      informal: "Proposition 11 (Complete b <= 50 phase census): all 724 coprime pairs 2 <= a < b <= 50 partition into 386 unconstrained pairs (a/b > 1/2) and 338 nontrivial pairs (209 with q >= 3, 129 with q = 2), splitting into 156 obstructed caps (A_L subseteq S_L) and 182 caps with A_L \\ S_L nonempty."
+    - name: "paper_prop_witness50"
+      informal: "Proposition 12 (Schweinsberg witnesses for every unobstructed cap b <= 50): each of the 182 caps with A_L \\ S_L nonempty admits an explicit dyadic Schweinsberg witness f in (L, 1-L), giving W_opt(a/b) = empty given SchweinsbergCriterion."
+    - name: "paper_prop_sturm50"
+      informal: "Proposition 13 (Certified obstructed caps b <= 50 and exact Z[w] audit of CCHY Table 1): all 156 obstructed caps (33 from Theorems 3, 4 and Proposition 10 plus 123 explicit dyadic Bernstein witnesses) are unconditionally certified positive on (0, 1/2), all five Table 1 rational identities are verified (including omitted positive factors for 6/13 and 14/29), and given SchweinsbergCriterion all 338 nontrivial caps satisfy W_opt = empty with vol(B_{w,L}) = 0 for q >= 3 and {1/3, 2/3} subseteq B_{w,L} for q = 2."
+    - name: "paper_prop_pi_one"
+      informal: "Proposition 14 (Exact Howard policy iteration at w = 1/4): certifies zero optimality gap in 1 iteration for Wilkins caps 1/j (1 <= j <= 6) on G_{8j}, strict multi-step gains on 2/7 (G_{112}, 4 iterations), 3/10 (G_{60}, 3 iterations), and 6/19 (G_{76}, 2 iterations), and exact single-step ties on 2/5 (G_{640}), 4/11 (G_{88}), and 5/13 (G_{416})."
+    - name: "paper_prop_pi_two"
+      informal: "Proposition 15 (Candidate family L = 4/(4q+3)): A_L subseteq S_L for q = 3, ..., 25, and for q = 3, ..., 8 the Bellman excess at (29/(4b), 15/(4b)) is positive for all w in (0, 1/2) on a closed bold-play orbit of exactly 7q + 3 states."
+    - name: "paper_lem_homogS"
+      informal: "Lemma 20 (Algebra of S_n(w), Cassini identity, and harmonic interpolation): positivity, closed form, two-term recurrences, three-term recurrence, Cassini identity, strict inequality S_q(w)^2 > w^q (1-w)^q > w^{q+1}(1-w)^{q+1}, and discrete harmonic interpolation formula for w in (0, 1/2)."
+    - name: "trap_disjoint_reachableOneSubL"
+      informal: "Lemma 21 (General trap exclusion): any subset B of (0, 1) excluding 1 - L and closed under non-absorbing bold steps is disjoint from S_L."
+    - name: "paper_lem_q3_reduction"
+      informal: "Lemma 22 (Universal q >= 3 witness reduction): for L = a/(qa+r) with q >= 3 and 1 <= r < a, f_L = (1 + (q-3)L)/2 lies in (L, 1-L) with f_L - L in S_L and 2(f_L + L) - 1 = (q-1)L in A_L, so (q-1)L not in S_L makes f_L a Schweinsberg witness."
+    - name: "isBoldHarmonicOn_unique_closed_finset"
+      informal: "Lemma 23 (Finite-orbit maximum principle and uniqueness): for 0 < w < 1, any two functions bold-harmonic on a finite subset S of (0, 1) closed under non-absorbing bold steps from which every state reaches absorption agree identically on S."

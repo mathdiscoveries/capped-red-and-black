@@ -1,0 +1,1297 @@
+% BEGIN OUROPEN GENERATED FRONTMATTER (managed from paper.toml — do not hand-edit)
+\documentclass{hughes-article}
+
+\seriesaccent{MATHDISCOVERIES}
+\seriesmain{Probability Preprint}
+\articletype{Research Preprint}
+\draftnotice{AI-assisted preprint. No human mathematician has yet refereed the proof.}
+
+\title{Obstructions, Two Closed-Form Cassini Families, Wilkins Optimality, Measure-Zero Dichotomy, and Complete Phase Diagram through Denominator $50$ for Capped Red-and-Black}
+\pdftitletext{Capped Red-and-Black: Obstructions and the b <= 50 Census}
+
+\author{Tyler B.\ Hughes}
+\affiliations{Independent Researcher, United States}
+\suppinfo{}
+
+\graphicalabstract{%
+  \includegraphics[width=0.88\linewidth]{figures/hero.png}%
+}
+
+\abstracttext{%
+  In subfair red-and-black with house limit $L$, Chen, Chung, Hsiau and Yao (2008) conjectured that capped bold play is non-optimal for some fortune whenever $L \in (0, 1/2)$ is rational and $1/L$ is not an integer. We prove a reachability obstruction that explains why Schweinsberg's criterion fails on 156 of the 338 nontrivial caps with denominator at most $50$. For the infinite families $L = 2/(2q+1)$ and $L = 4/(4q+1)$, $q \ge 3$, where that criterion also fails, we give closed-form Bellman excesses, positive for every win probability $w \in (0, 1/2)$; two further infinite odd-remainder families fall to Schweinsberg's criterion. We prove continuity of the bold value, Wilkins' optimality at $L = 1/n$ and that, for $L \le 1/3$, one positive excess makes the optimal-bold set null; we settle $L = 18/37$, and confirm the conjecture for all 338 such caps. Of $12$ main claims, $7$ are proved in pure-kernel Lean~4, $3$ in Lean~4 given Schweinsberg's Proposition~2.1, and $2$ by exact rational certificates. The general conjecture remains open. Companion page and archive: \url{https://mathdiscoveries.org/results/capped-red-and-black}.%
+}
+
+\input{numbers.gen.tex}
+\input{trust-boundary.gen.tex}
+\verificationscope{\tbVerificationScope}
+
+\msccodes{60G40, 91A60, 60J10, 68V20}
+\keywords{red-and-black, bold play, house limit, Bellman excess, Schweinsberg criterion, Lean 4, formal verification}
+\footerleft{AI-assisted preprint $\cdot$ Not yet journal-refereed}
+\footerright{mathdiscoveries.org (2026)}
+\titleformat{\section}[block]{\raggedright\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{hcsNavy}}{{\color{hcsNavy}\rule[0.3pt]{5.5pt}{5.5pt}}\hspace{5pt}\thesection.\hspace{4pt}}{0pt}{}
+\titleformat{name=\section,numberless}[block]{\raggedright\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{hcsNavy}}{{\color{hcsNavy}\rule[0.3pt]{5.5pt}{5.5pt}}\hspace{5pt}}{0pt}{}
+% END OUROPEN GENERATED FRONTMATTER
+
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Db}{\mathcal{D}_b}
+\newcommand{\sbold}{s_{\mathrm{bold}}}
+\newcommand{\wb}{\bar{w}}
+\newcommand{\Btrap}{B_{\mathrm{trap}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pop}{\operatorname{popcount}}
+\newcommand{\cycRot}{\operatorname{cycRot}}
+\newcommand{\Wopt}{W_{\mathrm{opt}}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Gcal}{\mathcal{G}}
+
+\begin{document}
+\maketitle
+
+% =============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+% =============================================================================
+
+In subfair Red-and-Black, a gambler with fortune $x \in (0, 1)$ stakes
+$s \in [0, \min(x, 1 - x)]$ on independent trials won with probability
+$w \in (0, 1/2)$ and tries to reach $1$ before $0$. Coolidge~\cite{coolidge1909}
+already expected the largest admissible stake to be best in a subfair game;
+Dvoretzky (1963, unpublished; see~\cite[p.~555]{heath1972}) asked whether this
+holds under a house limit; and Dubins and Savage proved that unconstrained bold play
+$s(x) = \min(x, 1 - x)$ is optimal for every fortune and every
+$w \in (0, 1/2)$, as recounted in~\cite[p.~555]{heath1972}
+and~\cite[Section~1]{chen2008}. Its value function $Q_{1/2, w}$ is continuous,
+strictly increasing and purely singular~\cite{salem1943}. A casino that caps
+every stake at a house limit $L$ suggests \emph{capped bold play}
+$\sbold(x) := \min(x, 1 - x, L)$. Wilkins~\cite{wilkins1972} proved that it
+stays optimal when $1/L \in \Z_{\ge 2}$, gave $Q_{1/n, w}$ in closed form, and
+noted that optimal strategies are then not unique~\cite[p.~570]{wilkins1972}.
+Heath, Pruitt and Sudderth~\cite{heath1972} showed that capped bold play
+fails for small $w$ when $0 < L < 1/3$ with $1/L \notin \Z$ or
+$L \in (1/3, 1/2)$ is irrational, remarked that the small-$w$ argument covers infinitely many rational
+$L \in (1/3, 1/2)$~\cite[p.~556]{heath1972}, proved that the set $B_{w, L}$ of
+fortunes where it is optimal has measure zero for some $w$ when
+$0 < L < 1/3$ with $1/L \notin \Z$, kept
+$1/3 \in B_{w, L}$ for $L \in (1/3, 1/2)$~\cite[p.~559]{heath1972}, and gave
+the all-$w$ witness $f = 303/640$, $s = 255/640$ for
+$L = 2/5$~\cite[p.~560]{heath1972}. Schweinsberg~\cite{schweinsberg2005}
+settled every irrational $L \in (0, 1/2)$ for every $w$ by comparing
+left-sided H\"older increments of $Q_{L, w}$ at exponent
+$-\log_2(1 - w)$.
+
+For rational $L = a/b \in (0, 1/2)$ with $\gcd(a, b) = 1$ and $a \ge 2$,
+write $b = qa + r$ with $q \ge 2$, $1 \le r < a$ and $\gcd(a, r) = 1$.
+Chen, Chung, Hsiau and Yao stated the following
+conjecture~\cite[p.~1025]{chen2008}.
+
+\begin{conjecture}[Chen--Chung--Hsiau--Yao, 2008]
+\label{conj:cchy}
+For all rational $0 < L < 1/2$ with $1/L \notin \Z$ and all $0 < w < 1/2$,
+capped bold play $\sbold(x) = \min(x, 1 - x, L)$ is not optimal for some
+initial fortune $x \in (0, 1)$.
+\end{conjecture}
+
+Using Schweinsberg's criterion (\cite[Proposition~2.1 and
+Section~2.5]{schweinsberg2005}; \cite[Lemma~1]{chen2008}), they proved it for
+every even remainder $r$ and for $L = a/(2a + 1)$ whenever
+$\ord_{2a + 1}(2) < 2a$~\cite[Theorems~1--2]{chen2008}, showed that the
+criterion fails when $2a + 1$ is a prime with primitive root $2$
+(OEIS~\texttt{A001122}~\cite{oeisA001122}; infinitely many such primes is
+Artin's conjecture~\cite{moree2012}), and treated the five such caps
+$L \in \{2/5, 5/11, 6/13, 9/19, 14/29\}$ by symbolic
+formulas~\cite[Table~1]{chen2008}. Three regions stayed open: odd $r$ with
+$q \ge 3$ for general $w$; odd $r \ge 3$ with $q = 2$; and primitive-root
+primes $2a + 1 \ge 37$, starting at $L = 18/37$. This paper advances all
+three and formalizes the continuity, measure-zero and Wilkins theory in
+Lean~4.
+
+\subsubsection*{Notation}
+Let $A_L := \{j/b : 1 \le j \le b - 1\}$ be the coarse grid,
+$\Db := \{i/(2^k b) : k \ge 0,\ i \in \Z\}$ the dyadic-over-$b$ lattice, and
+$S_L \subseteq (0, 1)$ the set of fortunes from which capped bold play
+reaches $1 - L$ with positive probability. Write $Q_{L, w}$ and $U_{L, w}$
+for the bold-play and optimal capped value functions,
+$B_{w, L} := \{x \in (0, 1) : Q_{L, w}(x) = U_{L, w}(x)\}$, and
+\[
+\Delta_{L, w}(x, s) := w\,Q_{L, w}(x + s) + (1 - w)\,Q_{L, w}(x - s)
+- Q_{L, w}(x)
+\]
+for the $1$-step Bellman excess (the negative of the quantity tabulated
+in~\cite[p.~1037]{chen2008}); $\Delta_{L, w}(x, s) > 0$ certifies that
+capped bold play is suboptimal at $x$. Section~\ref{sec:setup} gives the
+exact definitions, which match the Lean~4 library.
+
+\subsubsection*{Main results}
+
+\begin{theorem}[Generalized non-Schweinsberg obstruction]
+\label{thm:obstruction}
+Let $L = a/b \in (0, 1/2)$ with integers $a \ge 1$ and $2a < b$.
+\begin{enumerate}
+\item[\textup{(1)}] Every state reaching $1 - L$ lies in the dyadic-over-$b$
+lattice: $S_L \subseteq \Db \cap (0, 1)$.
+\item[\textup{(2)}] If $A_L \subseteq S_L$, then $S_L = \Db \cap (0, 1)$, and
+there exists no $f \in (L, 1 - L)$ with $f - L \in S_L$ and
+$f + L \notin S_L$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:obstruction} removes the restriction $(q, r) = (2, 1)$
+of~\cite[Proposition~1]{chen2008} and explains why Schweinsberg's criterion
+fails on $\val{c50_obstructed}$ of the $\val{c50_nontrivial}$ nontrivial caps
+with $b \le 50$ ($\val{c50_obst_pct}\%$) and on $\val{c100_obstructed}$ of
+the $\val{c100_nontrivial}$ with $b \le 100$ ($\val{c100_obst_pct}\%$). Inside
+this obstructed regime we argue directly. For $n \ge 0$ and
+$w \in (0, 1/2)$, with $\wb := 1 - w$, put
+\begin{equation}
+\label{eq:homogS}
+\begin{aligned}
+S_n(w) &:= \sum_{j=0}^{n-1} w^j \wb^{\,n - 1 - j}
+= \frac{\wb^{\,n} - w^n}{\wb - w} \quad (n \ge 1),\\
+S_0(w) &:= 0.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Closed-form Cassini family $L = 2/(2q + 1)$]
+\label{thm:cassini-two}
+For every integer $q \ge 3$ and every win probability $w \in (0, 1/2)$, let
+$b := 2q + 1$ and $L := 2/b \in (0, 1/3)$. Then $A_L \subseteq S_L$ (no
+Schweinsberg witness exists), and at fortune $x_q := 13/(4b) \in (L, 1 - L)$
+and strictly sub-bold stake $s_q := 7/(4b) = L - 1/(4b) < \sbold(x_q)$, every
+bold-harmonic function $Q$ (in particular $Q_{L, w}$) satisfies
+\begin{equation}
+\label{eq:cassini-f1}
+\begin{aligned}
+&\Delta^{(2)}_{q, w} := \Delta_{2/(2q+1),\, w}(x_q, s_q; Q)\\
+&\quad= \frac{w^q \wb^{\,q + 2} (1 - 2w)\, S_{q - 2}(w)}
+       {S_{q - 1}(w)\bigl(S_q(w)^2 - w^q \wb^{\,q}\bigr)} > 0.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Closed-form Cassini family $L = 4/(4q + 1)$]
+\label{thm:cassini-four}
+For every integer $q \ge 3$ and every win probability $w \in (0, 1/2)$, let
+$b' := 4q + 1$ and $L' := 4/b' \in (0, 1/3)$. Then $A_{L'} \subseteq S_{L'}$
+(no Schweinsberg witness exists), and at fortune
+$x'_q := 11/(2b') \in (L', 1 - L')$ and strictly sub-bold stake
+$s'_q := 7/(2b') = L' - 1/(2b') < \sbold(x'_q)$, every bold-harmonic function
+$Q$ (in particular $Q_{L', w}$) satisfies
+\begin{equation}
+\label{eq:cassini-f2}
+\begin{aligned}
+&\Delta^{(4)}_{q, w} := \Delta_{4/(4q+1),\, w}(x'_q, s'_q; Q)\\
+&\quad= \frac{w^{q + 1} \wb^{\,q + 1} (1 - 2w)\, S_{q - 2}(w)}
+       {S_{q - 1}(w)\bigl(S_q(w)^2 - w^{q + 1} \wb^{\,q + 1}\bigr)} > 0.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Exact asymptotics and monotone ratio between the two
+families]
+\label{cor:ratio}
+Fix $w \in (0, 1/2)$ and set $\rho := w/(1 - w) \in (0, 1)$. As
+$q \to \infty$,
+\[
+\Delta^{(2)}_{q, w} \sim (1 - 2w)^3 (1 - w)\,\rho^q, \qquad
+\Delta^{(4)}_{q, w} \sim (1 - 2w)^3 w\,\rho^q,
+\]
+and the exact ratio
+\begin{equation}
+\label{eq:f2-f1-ratio}
+\frac{\Delta^{(4)}_{q, w}}{\Delta^{(2)}_{q, w}}
+= \rho \cdot \frac{S_q(w)^2 - w^q \wb^{\,q}}
+                  {S_q(w)^2 - w^{q + 1} \wb^{\,q + 1}}
+\in (0, \rho)
+\end{equation}
+increases strictly and exponentially rapidly ($O(\rho^q)$) toward $\rho$ as
+$q \to \infty$.
+\end{corollary}
+
+Two infinite odd-remainder families fall to explicit reachability traps and
+Schweinsberg's criterion.
+
+\begin{theorem}[Two-parameter odd-$r$ Mersenne-numerator family, $q \ge 3$]
+\label{thm:mersenne-num}
+For every integer $k \ge 2$ and every integer $q \ge 3$, let $a := 2^k - 1$,
+$b := qa + 1$, and $L := a/b \in (0, 1/3)$ (so $r = 1$ is odd and
+$\gcd(a, b) = 1$). Then $(q - 1)L \notin S_L$, and the point
+$f_L := (1 + (q - 3)L)/2 \in (L, 1 - L)$ satisfies $f_L - L \in S_L$ and
+$f_L + L \notin S_L$. By Schweinsberg's criterion, capped bold play is
+non-optimal for every $w \in (0, 1/2)$.
+\end{theorem}
+
+\begin{theorem}[Two-parameter Mersenne bit-rotation family for $q = 2$ and
+every odd $r \ge 3$]
+\label{thm:mersenne-rot}
+Let $r = 2t + 1 \ge 3$ ($t \ge 1$) be any odd integer, and let $s \ge 2$ be
+the unique integer with $2^{s - 1} < r < 2^s$. For every integer
+$m \ge 2s + 1$ satisfying $\gcd(r, 2^m - 1) = 1$ (infinitely many such $m$
+exist for every odd $r \ge 3$, including every $m \equiv 1 \pmod{\varphi(r)}$
+with $m \ge 2s + 1$), define
+\[
+\begin{aligned}
+&b := 2^m - 1, \qquad
+a := \frac{b - r}{2} = 2^{m - 1} - t - 1,\\
+&L := \frac{a}{b} = \frac{a}{2a + r} \in \left(\frac{1}{3}, \frac{1}{2}\right).
+\end{aligned}
+\]
+Then $\gcd(a, b) = 1$, and $f = 1/2 \in (L, 1 - L)$ satisfies
+$f - L \in S_L$ and $f + L \notin S_L$. By Schweinsberg's criterion, capped
+bold play is non-optimal for every $w \in (0, 1/2)$.
+\end{theorem}
+
+The next two theorems give the measure-theoretic dichotomy at $L = 1/3$ and
+the optimal boundary at $L = 1/n$ an unconditional Lean~4 foundation.
+
+\begin{theorem}[Global continuity, HPS persistence, and all-$w$ measure-zero
+dichotomy]
+\label{thm:hps}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(1)}] \textbf{Boundary dyadic identities and global continuity.}
+For every $L \in (0, 1/2]$, $w \in (0, 1)$, $n \ge 0$, and bold-harmonic $Q$,
+we have $Q(L/2^n) = w^n Q(L)$ and Schweinsberg's Lemma~$2.2$
+\textup{(\cite[p.~324]{schweinsberg2005})}:
+$Q(1 - L/2^n) = 1 - (1 - w)^n (1 - Q(1 - L))$. Moreover, the canonical value
+function $Q_{L, w}\colon \R \to \R$ is continuous everywhere on $\R$.
+\item[\textup{(2)}] \textbf{Unconditional persistence of $1/3$ and $2/3$
+($L \ge 1/3$).} For every $L \ge 1/3$ and every $w \in (0, 1)$, any
+bold-harmonic $Q$ satisfies $Q(1/3) = w^2/(1 - w + w^2)$ and
+$Q(2/3) = w/(1 - w + w^2)$. For every $L \ge 1/3$ and every
+$w \in (0, 1/2)$, both $1/3$ and $2/3$ lie in the optimal-bold set
+$B_{w, L}$ \textup{(cf.\ \cite[p.~559]{heath1972})}.
+\item[\textup{(3)}] \textbf{All-$w$ Lebesgue measure-zero upgrade
+($0 < L \le 1/3$).} Fix any $L \in (0, 1/3]$ and any $w \in (0, 1/2)$. If
+there exist $x_0 \in (0, 1)$ and a valid stake $s_0$ with
+$\Delta_{L, w}(x_0, s_0; Q_{L, w}) > 0$, then
+$\vol(B_{w, L}) = 0$. In particular, combining with
+Theorems~\ref{thm:cassini-two} and~\ref{thm:cassini-four},
+for every $q \ge 3$ and every $w \in (0, 1/2)$,
+\[
+\vol\bigl(B_{w,\, 2/(2q + 1)}\bigr) = 0
+\qquad \text{and} \qquad
+\vol\bigl(B_{w,\, 4/(4q + 1)}\bigr) = 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+Part~(3) upgrades~\cite[Theorem~2, p.~559]{heath1972}, which gives
+$\vol(B_{w, L}) = 0$ only for some $w$, to every $w \in (0, 1/2)$ whenever an
+all-$w$ witness exists.
+
+\begin{theorem}[Full Dubins--Savage and Wilkins $L = 1/n$ optimality and
+non-uniqueness]
+\label{thm:wilkins}
+Fix any integer $n \ge 2$ and any $w \in (0, 1/2)$, and write $u := \wb/w > 1$.
+\begin{enumerate}
+\item[\textup{(1)}] \textbf{Unconstrained optimality ($L \ge 1/2$).} For
+every $x \in [0, 1]$ and valid unconstrained stake $0 \le s \le \min(x, 1-x)$,
+$\Delta_{1/2, w}(x, s; Q_{1/2, w}) \le 0$. Consequently, for all $L \ge 1/2$
+and all $x \in \R$, $Q_{L, w}(x) = Q_{1/2, w}(x) = U_{L, w}(x)$, and
+$Q_{1/2, w}$ is the unique bounded bold-harmonic function for $(1/2, w)$ on
+$\R$ (for all $w \in (0, 1)$).
+\item[\textup{(2)}] \textbf{Wilkins eq.~(4), $S_n(w)$ bridge, and global
+uniqueness.} For every $0 \le m < n$ and $f \in [0, 1]$,
+\begin{equation}
+\label{eq:wilkins-eq4}
+\begin{aligned}
+Q_{1/n, w}\!\left(\frac{m + f}{n}\right)
+&= \frac{\bigl(1 + (u - 1)\,Q_{1/2, w}(f)\bigr) u^m - 1}{u^n - 1} \\
+&= \frac{w^{n - m} S_m(w) + w^{n - 1 - m} \wb^{\,m} Q_{1/2, w}(f)}{S_n(w)},
+\end{aligned}
+\end{equation}
+with grid values $Q_{1/n, w}(m/n) = (u^m - 1)/(u^n - 1)$ ($0 \le m \le n$).
+Moreover, $Q_{1/n, w}$ is the unique bounded bold-harmonic function for
+$(1/n, w)$ on $\R$ (for all $w \in (0, 1)$).
+\item[\textup{(3)}] \textbf{Full optimality and non-uniqueness.} For every
+$x \in \R$, $Q_{1/n, w}(x) = U_{1/n, w}(x)$ (so $B_{w, 1/n} = (0, 1)$), and
+for all $0 \le m < n$ and $f \in [0, 1]$,
+\begin{equation}
+\label{eq:wilkins-nonuniq}
+\begin{aligned}
+Q_{1/n, w}\!\left(\frac{m + f}{n}\right)
+&= Q_{1/2, w}(f)\,Q_{1/n, w}\!\left(\frac{m + 1}{n}\right)\\
+&\quad+ \bigl(1 - Q_{1/2, w}(f)\bigr)\,Q_{1/n, w}\!\left(\frac{m}{n}\right).
+\end{aligned}
+\end{equation}
+In particular, whenever $n \ge 3$ and $1 \le m \le n - 2$, at
+$x = (m + 1/2)/n$ the strictly sub-bold stake
+$s = 1/(2n) < \sbold(1/n, x) = 1/n$ is valid and satisfies
+$\Delta_{1/n, w}(x, s; Q_{1/n, w}) = 0$ \textup{(cf.\
+\cite[p.~570]{wilkins1972})}.
+\end{enumerate}
+\end{theorem}
+
+Together, Theorems~\ref{thm:hps} and~\ref{thm:wilkins} give a trichotomy at
+$L = 1/3$: there $B_{w, 1/3} = (0, 1)$ with non-unique optimal stakes; just
+above, $\{1/3, 2/3\} \subseteq B_{w, L}$ for all $w$; just below, one positive
+Bellman excess forces $\vol(B_{w, L}) = 0$. Five finite-regime propositions
+and one empirical observation complete the picture.
+
+\begin{proposition}[Exact resolution of the least open \mbox{primitive-root} cap
+$L = 18/37$]
+\label{prop:18-37}
+For $L = 18/37$ ($\ord_{37}(2) = 36$, so $A_{18/37} \subseteq S_{18/37}$ and
+no Schweinsberg witness exists), at fortune $x = 151543/303104 \in
+(18/37, 19/37)$ ($303104 = 2^{13} \cdot 37$) and strictly sub-bold stake
+$s = 147455/303104 = 18/37 - 1/303104 < \sbold(x)$, every bold-harmonic
+function $Q$ satisfies across all $w \in (0, 1/2)$:
+\begin{equation}
+\label{eq:18-37-rat}
+\Delta_{18/37,\, w}(x, s)
+= \frac{w^{10} (1 - 2w)\, R_{38}(w)}{D_{37}(w)} > 0,
+\end{equation}
+where $D_{37}(w) := 1 - w^{18}(1 - w)^{18}$ ($\deg D_{37} = 36$) and
+$R_{38} \in \Z[w]$ has degree $38$ ($\deg N = 49$), certified over the closed
+$85$-state bold-play orbit via strictly positive homogeneous Bernstein
+coefficients for $2^{38} R_{38}(w)$ and $2^{36} D_{37}(w)$ on $[0, 1/2]$ and
+exact midpoint value
+\begin{equation}
+\label{eq:18-37-quarter}
+\begin{aligned}
+&\Delta_{18/37,\, 1/4}\!\left(\frac{151543}{303104},\,
+\frac{147455}{303104}\right)\\
+&\quad= \frac{1498983009192499007349}{22636617861216525073233477632}
+\approx 6.622 \times 10^{-8}.
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[Complete $b \le 50$ phase census]
+\label{prop:census}
+Across all $724 = \sum_{b=3}^{50}(\varphi(b) - 1)$ coprime pairs
+$2 \le a < b \le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained
+optimal by Theorem~\ref{thm:wilkins}(1): $\Wopt(a/b) = (0, 1/2)$), and the
+remaining $338$ nontrivial pairs ($0 < a/b < 1/2$, splitting into $209$ caps
+with $q \ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed
+caps with $A_L \subseteq S_L$ (no Schweinsberg witness) and $182$ caps with
+$A_L \smallsetminus S_L \ne \emptyset$.
+\end{proposition}
+
+\begin{proposition}[Schweinsberg witnesses for every unobstructed cap
+$b \le 50$]
+\label{prop:witness50}
+Every one of the $182$ caps with $A_L \smallsetminus S_L \ne \emptyset$ admits an
+explicit real Schweinsberg witness $f \in (L, 1 - L)$ ($f - L \in S_L$,
+$f + L \notin S_L$), giving $\Wopt(a/b) = \emptyset$ by Schweinsberg's
+criterion.
+\end{proposition}
+
+\begin{proposition}[Certified obstructed caps $b \le 50$ and exact
+{$\Z[w]$} audit of CCHY Table~1]
+\label{prop:sturm50}
+Of the $\val{c50_obstructed}$ obstructed caps, $\val{c50_lean_obstructed}$ are proved unconditionally in pure-kernel
+Lean~4 ($\val{c50_fam1}$ via Theorem~\ref{thm:cassini-two}, $\val{c50_fam2}$ via
+Theorem~\ref{thm:cassini-four}, and $1$ via Proposition~\ref{prop:18-37});
+each of the remaining $\val{c50_sturm}$ obstructed caps admits an explicit dyadic witness
+$(x, s)$ certified strictly positive on $(0, 1/2)$ by fraction-free Bareiss
+elimination~\cite{bareiss1968} and primitive positive-content Sturm chains.
+Hence all $\val{c50_nontrivial}$ nontrivial caps ($\val{c50_prior}$ prior
+in~\cite{heath1972,chen2008} plus $\val{c50_new}$ settled here; $0$ counterexamples)
+satisfy $\Wopt(a/b) = \emptyset$, with $\vol(B_{w, L}) = 0$ for all
+$w \in (0, 1/2)$ across all $\val{c50_q3}$ caps with $q \ge 3$ and
+$\{1/3, 2/3\} \subseteq B_{w, L}$ across all $\val{c50_q2}$ caps with $q = 2$.
+Moreover, exact $\Z[w]$ Bareiss evaluation of all five rows of
+\cite[Table~1, p.~1037]{chen2008} matches $2/5, 5/11, 9/19$ identically and
+identifies two omitted strictly positive cyclotomic numerator factors in the
+printed table: $(1 + w\wb)$ for $6/13$ and $(1 - w^2\wb^2)$ for $14/29$
+(leaving all five non-optimality proofs valid).
+\end{proposition}
+
+\begin{proposition}[Exact Howard policy iteration at $w = 1/4$ and candidate
+family $4/(4q + 3)$]
+\label{prop:pi}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(1)}] At $w = 1/4$, exact rational Howard policy
+iteration on $\Gcal_{Mb} := \{i/(Mb) :
+0 \le i \le Mb\}$ with full overshoot-stake verification certifies zero
+optimality gap across Wilkins unit fractions $L = 1/j$ ($1 \le j \le \val{pi_wilkins_jmax}$ on
+$\Gcal_{8j}$, $1$ iteration) and strict multi-step gains over the best
+$1$-step deviation on $L = 2/7$ ($+\val{pi_gain_27_exact}\% \approx +\val{pi_gain_27}\%$ on $\Gcal_{112}$, $4$
+iterations), $L = 3/10$ ($+\val{pi_gain_310_exact}\% \approx +\val{pi_gain_310}\%$ on $\Gcal_{60}$, $3$ iterations), and
+$L = 6/19$ ($+\val{pi_gain_619_num}/\allowbreak\val{pi_gain_619_den}\% \approx +\val{pi_gain_619}\%$ on $\Gcal_{76}$, $2$ iterations), alongside exact
+single-step ties on $2/5$ ($\Gcal_{640}$), $4/11$ ($\Gcal_{88}$),
+and $5/13$ ($\Gcal_{416}$).
+\item[\textup{(2)}] For the complementary $a = 4, r = 3$ family
+$L = 4/(4q + 3)$, exact reachability verifies $A_L \subseteq S_L$ for
+$q = 3, \dots, \val{f43_reach_qmax}$, and exact Bareiss/Sturm certification proves
+\[
+\Delta_{4/(4q+3),\, w}\!\left(\frac{29}{4b},\, \frac{15}{4b}\right) > 0
+\qquad \text{for every } w \in (0, 1/2)
+\]
+and $q = 3, \dots, \val{f43_sturm_qmax}$ ($4/15$, $4/19$, $4/23$, $4/27$, $4/31$, and $4/35$),
+with linear orbit growth $7q + 3$ ($\val{f43_states}$ states).
+\end{enumerate}
+\end{proposition}
+
+\begin{observation}[Empirical converse reachability through $b \le 220$; open]
+\label{obs:converse}
+Exhaustive backward reachability search over all coprime $2 \le a < b$ with
+$a/b < 1/2$ finds $\val{c100_nontrivial}$ nontrivial caps through $b \le 100$
+($\val{c100_obstructed}$ obstructed: $\val{c100_obst_q3}$ with $q \ge 3$ and
+$\val{c100_obst_q2}$ with $q = 2$; $\val{c100_witness}$ with
+$A_L \smallsetminus S_L \ne \emptyset$: $\val{c100_wit_q3}$ with $q \ge 3$ and
+$\val{c100_wit_q2}$ with $q = 2$), and finds an explicit Schweinsberg witness
+$f \in \Db \cap (L, 1 - L)$ whenever $A_L \smallsetminus S_L \ne \emptyset$ in
+$\val{obs_b100}$ cases for $b \le 100$, $\val{obs_b200}$ cases for
+$b \le 200$, and $\val{obs_b220}$ cases for $b \le 220$. The converse
+implication $A_L \smallsetminus S_L \ne \emptyset \implies \exists f$ remains open
+and is not used in any proof in this paper.
+\end{observation}
+
+\subsubsection*{Scope}
+Main results: $12$ proved claims. Seven are pure-kernel Lean~4 theorems
+(Theorems~\ref{thm:obstruction}, \ref{thm:cassini-two},
+\ref{thm:cassini-four}, \ref{thm:hps}, \ref{thm:wilkins} and
+Propositions~\ref{prop:18-37}, \ref{prop:census}); three are Lean~4
+theorems whose only premise is Schweinsberg's criterion
+(\cite[Proposition~2.1]{schweinsberg2005}, Lean hypothesis
+\texttt{SchweinsbergCriterion}): the witness is proved outright and
+non-optimality is derived from that premise (Theorems~\ref{thm:mersenne-num},
+\ref{thm:mersenne-rot} and Proposition~\ref{prop:witness50}); two rest on
+exact zero-float certificates (Propositions~\ref{prop:sturm50}
+and~\ref{prop:pi}). Corollary~\ref{cor:ratio} and all four supporting lemmas
+are also proved in pure-kernel Lean~4.
+Conjecture~\ref{conj:cchy} for $b > 50$ and Observation~\ref{obs:converse}
+stay open. The Lean~4 proofs~\cite{demoura2021} build on
+Mathlib~\cite{mathlib2020}; Section~\ref{sec:trust-boundary} records what a
+reader must trust, and Figure~\ref{fig:arch} shows what was found, how, and in which
+tier each part is proved.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/discovery_architecture.png}
+\caption{Discovery and proof architecture: (i)~what was found, (ii)~how it
+was found, (iii)~how each part was proved. AI systems ran an exhaustive exact
+reachability search over all caps with $b \le 220$ and exact Bellman-excess
+computations over the obstructed caps with $b \le 50$, derived the closed forms, wrote the proofs and formalized them in Lean~4.
+The rows are the proof tiers of the main claims: pure-kernel Lean~4, Lean~4 with
+the cited analytic step of~\cite[Proposition~2.1]{schweinsberg2005}, and exact
+certificate. Script: \texttt{figures/make\_discovery\_architecture.py}.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{pythonbox}{Concept in Action: exact Cassini excesses of both families at $w = 1/4$ (run verbatim by \texttt{compute.py})}
+\begin{Verbatim}
+from fractions import Fraction
+
+def s_int(n):
+    return sum(3**(n - 1 - j) for j in range(n))
+
+for q in (3, 4, 5):
+    s2, s1, sq = s_int(q - 2), s_int(q - 1), s_int(q)
+    d2 = Fraction(2 * 3**(q + 2) * s2,
+                  16 * s1 * (16 * sq**2 - 3**q))
+    d4 = Fraction(2 * 3**(q + 1) * s2,
+                  s1 * (256 * sq**2 - 3**(q + 1)))
+    print(f'q={q}: D2={d2}, D4={d4}')
+\end{Verbatim}
+\end{pythonbox}
+
+The box evaluates~\eqref{eq:cassini-f1} and~\eqref{eq:cassini-f2} at
+$w = 1/4$ in exact arithmetic and prints $\Delta^{(2)}_{3, 1/4} =
+\val{box_q3_d2}$ and $\Delta^{(4)}_{3, 1/4} = \val{box_q3_d4}$ first.
+Section~\ref{sec:setup} fixes definitions and Schweinsberg's criterion,
+Section~\ref{sec:proofs} proves the theorems and Propositions~\ref{prop:18-37}
+to~\ref{prop:witness50}, and Section~\ref{sec:computation} gives the exact
+certificates, tables, prior work and open questions.
+
+% =============================================================================
+\section{Definitions and Setup}\label{sec:setup}
+% =============================================================================
+
+\begin{definition}[Capped bold stake and admissible stakes]
+\label{def:stake}
+Fix a house limit $L \in \R$. The \emph{capped bold stake} at fortune
+$x \in \R$ is $\sbold(L, x) := \min(x, \min(1 - x, L))$. When $L$ is clear
+from context we write $\sbold(x)$. A stake $s \in \R$ is \emph{valid}
+(non-overshoot admissible) at $(L, x)$ if $0 \le s \le \sbold(L, x)$, i.e.,
+$0 \le s \le x$, $s \le 1 - x$, and $s \le L$.
+\end{definition}
+
+For $0 < L < 1/2$ the bold win and loss
+maps $T_+(x) := x + \sbold(x) = \min(2x, 1, x + L)$ and
+$T_-(x) := x - \sbold(x) = \max(0, 2x - 1, x - L)$ are continuous and
+non-decreasing on $[0, 1]$.
+
+\begin{definition}[Bold-harmonic functions, value functions, optimal-bold
+set, and Bellman excess]
+\label{def:harmonic}
+Fix $L \ge 0$ and $w \in [0, 1]$, and write $\wb := 1 - w$. A function
+$Q\colon \R \to \R$ is \emph{bold-harmonic} for $(L, w)$ if $Q(x) = 0$ for
+$x \le 0$, $Q(x) = 1$ for $x \ge 1$, and
+$Q(x) = w\,Q(x + \sbold(L, x)) + \wb\,Q(x - \sbold(L, x))$ for all
+$x \in (0, 1)$. Define the $n$-step bold hitting probabilities
+$Q^{(n)}_{L, w}$ and optimal $n$-step hitting probabilities
+$V^{(n)}_{L, w}$ recursively by
+$Q^{(0)}_{L, w}(x) = V^{(0)}_{L, w}(x) := \mathbf{1}_{x \ge 1}$ and, for
+$x \in (0, 1)$ (taking $0$ for $x \le 0$ and $1$ for $x \ge 1$),
+\begin{align*}
+Q^{(n + 1)}_{L, w}(x)
+&:= w\,Q^{(n)}_{L, w}(x + \sbold(x)) + \wb\,Q^{(n)}_{L, w}(x - \sbold(x)),\\
+V^{(n + 1)}_{L, w}(x)
+&:= \sup_{s \in [0, \sbold(x)]}
+    \bigl(w\,V^{(n)}_{L, w}(x + s) + \wb\,V^{(n)}_{L, w}(x - s)\bigr).
+\end{align*}
+The \emph{canonical bold-play value function} (\texttt{boldValue}) and
+\emph{optimal capped value function} (\texttt{optValue}) are defined by
+\[
+Q_{L, w}(x) := \sup_{n \ge 0} Q^{(n)}_{L, w}(x),
+\qquad
+U_{L, w}(x) := \sup_{n \ge 0} V^{(n)}_{L, w}(x).
+\]
+The \emph{optimal-bold} and \emph{strictly suboptimal} fortune sets are
+\[
+\begin{aligned}
+B_{w, L} &:= \{x \in (0, 1) : Q_{L, w}(x) = U_{L, w}(x)\},\\
+C_{w, L} &:= \{x \in (0, 1) : Q_{L, w}(x) < U_{L, w}(x)\}.
+\end{aligned}
+\]
+For any $Q\colon \R \to \R$, $x \in (0, 1)$, and $s \in \R$, the
+\emph{$1$-step Bellman excess} is
+\begin{equation}
+\label{eq:bellman-excess}
+\Delta_{L, w}(x, s; Q) := w\,Q(x + s) + \wb\,Q(x - s) - Q(x).
+\end{equation}
+\end{definition}
+
+By monotone convergence $Q_{L, w}$ is bold-harmonic, monotone and
+$[0, 1]$-valued, and $U_{L, w} \ge Q_{L, w}$ is the least nonnegative
+excessive function dominating $\mathbf{1}_{[1, \infty)}$. Hence one valid
+pair with $\Delta_{L, w}(x, s; Q_{L, w}) > 0$ gives
+$Q_{L, w}(x) < U_{L, w}(x)$. At $w = 1/2$ the clamp
+$\max(0, \min(1, x))$ is bold-harmonic with zero excess, which forces a
+factor $(1 - 2w)$ in every rational excess, and overshoot stakes never help a
+monotone bold-harmonic $Q$. Let $\Wopt(L) := \{w \in (0, 1/2) :
+B_{w, L} = (0, 1)\}$.
+
+\begin{definition}[Reachability set $S_L$, dyadic lattice $\Db$, and
+Schweinsberg witnesses]
+\label{def:schweinsberg}
+Fix $L \in (0, 1/2)$. Write $x \to_L y$ if $x, y \in (0, 1)$ and
+$y \in \{x + \sbold(L, x),\, x - \sbold(L, x)\}$. The \emph{backward
+reachability set} of $1 - L$ is
+$S_L := \{x \in (0, 1) : x \to_L^* (1 - L)\}$. For a rational cap $L = a/b$
+($a \ge 1$, $2a < b$), define the \emph{coarse grid}, \emph{level-$k$ dyadic
+grid}, and \emph{dyadic-over-$b$ lattice} by
+\begin{align*}
+A_L &:= \{j/b : 1 \le j \le b - 1\},\\
+\Db^{(k)} &:= \{i/(2^k b) : 1 \le i \le 2^k b - 1\},\\
+\Db &:= \{i/(2^k b) : k \ge 0,\; i \in \Z\}.
+\end{align*}
+A point $f \in \R$ is a \emph{Schweinsberg witness} for $L$ if
+\begin{equation}
+\label{eq:schw-witness}
+f \in (L, 1 - L), \qquad f - L \in S_L, \qquad f + L \notin S_L.
+\end{equation}
+\end{definition}
+
+Such a witness forces non-optimality for every $w \in (0, 1/2)$. With
+$\gamma(w) := -\log_2(1 - w) \in (0, 1)$,
+Schweinsberg~\cite[Proposition~2.1 and Section~2.5]{schweinsberg2005}
+shows that $Q_{L, w}(y) - Q_{L, w}(y - \varepsilon) \ge
+C\varepsilon^{\gamma(w)}$ for small $\varepsilon$ when $y \in S_L$ (using his
+Lemma~2.2, our Theorem~\ref{thm:hps}(1)) and $=
+o(\varepsilon^{\gamma(w)})$ when $y \notin S_L$. Applied to $y = f \mp L$
+this gives \emph{Schweinsberg's criterion}~\cite[Lemma~1]{chen2008}: for
+every $w \in (0, 1/2)$ and small $\varepsilon > 0$,
+$w\,Q_{L, w}(f + L - 2\varepsilon) + \wb\,Q_{L, w}(f - L) >
+Q_{L, w}(f - \varepsilon)$, so staking $L - \varepsilon$ at $f - \varepsilon$
+beats capped bold play and $\Wopt(L) = \emptyset$. This analytic step is the
+only part of our results that is cited rather than formalized; the Lean
+library states it as the single premise \texttt{SchweinsbergCriterion}.
+
+% =============================================================================
+\section{Proof of the Main Results}\label{sec:proofs}
+% =============================================================================
+
+\subsubsection*{Theorem~\ref{thm:obstruction}}
+\begin{proof}
+(1) Along a bold path $x = x_0 \to_L \cdots \to_L x_I = 1 - L$ each step
+is $y \in \{2x, 2x - 1, x \pm a/b\}$, so
+$x_t \in \{x_{t+1}/2, (x_{t+1} + 1)/2, x_{t+1} \mp a/b\}$. Since
+$1 - L \in \Db$ and $\Db$ is closed under these maps, $x \in \Db$.
+
+(2) Assume $\Db^{(0)} \subseteq S_L$ and $\Db^{(k - 1)} \subseteq S_L$, and
+take $x = i/(2^k b)$ with $i$ odd. If $x \le L$, a win gives
+$2x \in \Db^{(k - 1)}$. If $x \ge 1 - L$, then $x > 1 - L$ (parity) and a loss
+gives $2x - 1 \in \Db^{(k - 1)}$. If $L < x < 1 - L$, then
+$m := \lceil (x - L)/L \rceil$ losses of size $L$ reach $(0, L]$ with an odd
+numerator, which is the first case. So $\Db \cap (0, 1) \subseteq S_L$, and
+(1) gives equality. Finally $f - L \in \Db$ implies
+$f + L = (f - L) + 2a/b \in \Db \cap (2L, 1) \subseteq S_L$.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.94\linewidth, height=0.82\textheight,
+  keepaspectratio]{figures/cassini_two_families_and_18_37.png}
+\caption{Exact Bellman excess across $w \in (0, 1/2)$: both Cassini
+families on a log scale, their ratio approaching $\rho = w/(1 - w)$, and
+the $L = 18/37$ excess of Proposition~\ref{prop:18-37}. Script:
+\texttt{figures/make\_cassini\_two\_families\_and\_18\_37.py}.}
+\label{fig:excess}
+\end{figure}
+
+\subsubsection*{Theorems~\ref{thm:cassini-two} and~\ref{thm:cassini-four}}
+\begin{lemma}[Algebra of $S_n(w)$, Cassini identity, and harmonic
+interpolation]
+\label{lem:homogS}
+Fix $w \in (0, 1/2)$ and $\wb := 1 - w$, so $0 < w < 1/2 < \wb < 1$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] $S_n(w) > 0$ for $n \ge 1$,
+$(1 - 2w)\,S_n(w) = \wb^{\,n} - w^n$ for $n \ge 0$, and
+$S_n = \wb S_{n - 1} + w^{n - 1} = w S_{n - 1} + \wb^{\,n - 1}$ for $n \ge 1$.
+\item[\textup{(b)}] $S_{n - 1} - S_n = w\wb\,S_{n - 2}$ and
+$S_{n - 1}^2 - S_n S_{n - 2} = w^{n - 2}\wb^{\,n - 2}$ \textup{(Cassini
+identity)} for all $n \ge 2$.
+\item[\textup{(c)}] $S_q(w)^2 > w^q \wb^{\,q} > w^{q + 1} \wb^{\,q + 1}$ for
+all $q \ge 3$, and $S_{q - 1}(w)^2 > w^{q - 1} \wb^{\,q - 1}$ for all
+$q \ge 3$.
+\item[\textup{(d)}] If $f_0, \dots, f_N \in \R$ ($N \ge 1$) satisfy
+$f_k = w f_{k + 1} + \wb f_{k - 1}$ for $1 \le k \le N - 1$, then
+\begin{equation}
+\label{eq:harmonic-interp}
+f_k = \frac{\wb^{\,k} S_{N - k}\, f_0 + w^{N - k} S_k\, f_N}{S_N}
+\qquad (0 \le k \le N).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Telescoping gives~(a); multiplying by $\wb - w > 0$ and $(\wb - w)^2$ gives~(b).
+For~(c), $S_m \ge \wb^{\,m-1} + w\wb^{\,m-2} = \wb^{\,m-2} > \wb^{\,m/2}w^{m/2}$ for $m \ge 2$
+and $w\wb < 1$. For~(d), by~(b) the right side solves the recurrence, with the stated
+boundary values since $S_0 = 0$; the difference $h$ of two solutions has
+$h_{k+1} - h_k = (\wb/w)^k h_1$, so $h_N = 0$ forces $h = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cassini-two}]
+Here $L = 2/b$ and $1 - L = (2q - 1)/b$. Wins of $+2/b$ take every
+$(2j + 1)/b$ ($1 \le j \le q - 1$) to $1 - L$. The fortune $2q/b$ loses to
+$2(2q/b) - 1 = 1 - L$, wins take every $2j/b$ ($2 \le j \le q$) to $2q/b$, and
+$1/b \to 2/b \to 4/b$ by doubling. So $A_L \subseteq S_L$, and
+Theorem~\ref{thm:obstruction}(2) excludes witnesses. Since $b \ge 7$,
+$L < x_q < 1 - L$ and $0 < s_q < L = \sbold(x_q)$.
+
+Let $Q$ be bold-harmonic and put $u_j := Q((2j + 1)/b)$, $e_j := Q(2j/b)$
+($0 \le j \le q$), with $e_0 = 0$, $u_q = 1$, $u_0 = w e_1$ and
+$e_q = w + \wb u_{q-1}$. Both chains are harmonic, so
+\eqref{eq:harmonic-interp} with $N = q$ gives $u_0 = (w^q/S_q) e_q$,
+$u_1 = (\wb S_{q-1} u_0 + w^{q-1})/S_q$ and
+$u_{q-1} = (\wb^{\,q-1} u_0 + w S_{q-1})/S_q$, whence
+\begin{equation}
+\label{eq:eq-closed}
+e_q = \frac{w S_q (S_q + \wb S_{q - 1})}{S_q^2 - w^q \wb^{\,q}}.
+\end{equation}
+The deviation reaches $x_q + s_q = 5/b$ and $x_q - s_q = 3/(2b) < L$, so
+$Q(x_q + s_q) = u_2$ and $Q(x_q - s_q) = w u_1$. Interpolating on the
+half-grid chains $z_k = (4k + 1)/(2b)$ and $\tilde z_k = (4k + 3)/(2b)$ and
+then on $y_j = (8j + 5)/(4b)$, where $y_1 = x_q$, writes
+$\Delta^{(2)}_{q, w} = A_0 + B_0 e_q$. The Cassini identity cancels
+$w^{2q-2}\wb^{\,q-1}$ in $A_0$ and $w S_{q-1}^2$ in $B_0$:
+\[
+A_0 = \frac{w^q \wb^{\,2} S_{q - 2}}{S_{q - 1} S_q}, \quad
+B_0 = \frac{w^q \wb^{\,2} S_{q - 2}\bigl[w\wb S_{q - 1} - (1 + \wb) S_q\bigr]}
+           {S_{q - 1} S_q^2}.
+\]
+Substituting~\eqref{eq:eq-closed} and using $S_q - w S_{q-1} = \wb^{\,q-1}$,
+the numerator collapses to
+\[
+\wb^{\,2}(S_q - w S_{q-1})^2 - w^q\wb^{\,q} = \wb^{\,2q} - w^q\wb^{\,q} =
+\wb^{\,q}(1 - 2w) S_q.
+\]
+Cancelling $S_q$ gives~\eqref{eq:cassini-f1}, positive by~(a) and~(c).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cassini-four}]
+Here $L' = 4/b'$ and $1 - L' = (4q - 3)/b'$. Wins of $+4/b'$ take every
+$(4j + 1)/b'$ ($1 \le j \le q - 1$) to $1 - L'$. The losses
+$4q/b' \to (4q - 1)/b' \to (4q - 3)/b'$ put both ends in $S_{L'}$, so wins to
+them put $4j/b'$ ($1 \le j \le q$) and $(4j + 3)/b'$ ($1 \le j \le q - 1$)
+there; then $(4q - 2)/b'$, which loses to $(4q - 5)/b'$, puts $(4j + 2)/b'$
+($1 \le j \le q - 1$) there. Doubling gives $3/b' \to 6/b'$ and
+$1/b' \to 2/b' \to 4/b'$. So $A_{L'} \subseteq S_{L'}$ and
+Theorem~\ref{thm:obstruction}(2) excludes witnesses.
+
+Put $D := 2b'$, so $x'_q = 11/D$, $s'_q = 7/D < 8/D = L'$. The forward
+closure of $\{11/D, 18/D, 4/D\}$ consists of $5q$ transient states forming
+five harmonic chains $G_r(k) := Q((8k + r)/D)$ with lengths
+$N_r = q, q, q - 1, q - 1, q - 1$ for $r = 0, 2, 4, 6, 3$. Doubling at the
+bottom gives $G_0(0) = 0$, $G_2(0) = w G_4(0)$, $G_4(0) = w G_0(1)$,
+$G_6(0) = w G_4(1)$, $G_3(0) = w G_6(0)$; at the top $G_2(q) = 1$,
+$G_0(q) = w + \wb G_6(q - 1)$, $G_6(q - 1) = w + \wb G_2(q - 1)$,
+$G_4(q - 1) = w + \wb G_6(q - 2)$, $G_3(q - 1) = w + \wb G_4(q - 2)$. With
+$\alpha := G_4(0)$, $\delta := G_6(q - 1)$, $\beta := G_6(0)$,
+$\gamma := G_4(q - 1)$, interpolation~\eqref{eq:harmonic-interp} gives
+\begin{align*}
+S_q\,\alpha &= w^q (w + \wb\,\delta), \quad
+S_q\,\delta = w S_q + w\wb S_{q - 1} + w\wb^{\,q}\,\alpha,\\
+S_{q - 1}\,\beta &= w^{q - 1}\,\gamma + w\wb S_{q - 2}\,\alpha,\\
+S_{q - 1}\,\gamma &= w S_{q - 1} + \wb^{\,q - 1}\,\beta
+                     + w\wb S_{q - 2}\,\delta,
+\end{align*}
+two $2 \times 2$ systems with determinants $S_q^2 - w^{q+1}\wb^{\,q+1} > 0$ and
+$S_{q-1}^2 - w^{q-1}\wb^{\,q-1} > 0$ by~(c). Now
+$\Delta^{(4)}_{q, w} = w G_2(2) + \wb G_4(0) - G_3(1)$, where
+\begin{align*}
+G_2(2) &= \bigl(w\wb^{\,2} S_{q-2}\,\alpha + w^{q-2}\bigr)/S_q,\\
+G_4(q - 2) &= \bigl(\wb^{\,q-2}\alpha + w S_{q-2}\,\gamma\bigr)/S_{q-1},\\
+G_3(1) &= \bigl(w\wb S_{q-2}\,\beta + w^{q-2}(w + \wb\,G_4(q - 2))\bigr)/S_{q-1}.
+\end{align*}
+Write $E := S_q^2 - w^{q+1}\wb^{\,q+1}$ and $E' := S_{q-1}^2 - w^{q-1}\wb^{\,q-1}$. The
+first system gives $\alpha = w^{q+1}\bigl((1 + \wb)S_q + \wb^{\,2}S_{q-1}\bigr)/E$.
+Substitute it and the solution of the second system, replace each $S_m$ by
+$(\wb^{\,m} - w^m)/(1 - 2w)$, and treat $w$, $w^{q-2}$ and $\wb^{\,q-2}$ as
+independent: clearing denominators leaves the polynomial identity
+\[
+\Delta^{(4)}_{q, w}\,S_q S_{q-1}^2 E E' =
+E'\,w^{q+1}\wb^{\,q+1}(1 - 2w)\,S_{q-2} S_q S_{q-1}.
+\]
+So $E'$ cancels, which leaves~\eqref{eq:cassini-f2}, positive by~(a) and~(c).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ratio}]
+With $(1 - 2w) S_n = \wb^{\,n}(1 - \rho^n)$,
+\begin{align*}
+\Delta^{(2)}_{q, w} &= \frac{(1 - 2w)^3 \wb\,\rho^q (1 - \rho^{q - 2})}
+  {(1 - \rho^{q - 1})\bigl((1 - \rho^q)^2 - (1 - 2w)^2 \rho^q\bigr)},\\
+\Delta^{(4)}_{q, w} &= \frac{(1 - 2w)^3 w\,\rho^q (1 - \rho^{q - 2})}
+  {(1 - \rho^{q - 1})\bigl((1 - \rho^q)^2 - (1 - 2w)^2 w\wb\,\rho^q\bigr)},
+\end{align*}
+and $\rho^q \to 0$ gives the asymptotics, division gives~\eqref{eq:f2-f1-ratio}. Since
+$0 < S_q^2 - w^q\wb^{\,q} < S_q^2 - w^{q+1}\wb^{\,q+1}$ the ratio lies in
+$(0, \rho)$. With $\tau_q := w^q\wb^{\,q}/S_q^2 = (1 - 2w)^2\rho^q/(1 -
+\rho^q)^2$ the ratio is $\rho(1 - \tau_q)/(1 - w\wb\tau_q)$, decreasing in
+$\tau_q$; and $\tau_q$ decreases strictly and exponentially in $q$ because
+$t \mapsto t/(1 - t)^2$ increases on $(0, 1)$.
+\end{proof}
+
+\begin{table*}[t]
+\centering
+\caption{Theorems~\ref{thm:cassini-two} and~\ref{thm:cassini-four} at
+$w = 1/4$ and the ratio of Corollary~\ref{cor:ratio}, increasing to
+$\rho = 1/3$.}
+\label{tab:two-families}
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rccccc@{}}
+\hcstoprule
+$q$ & $L$ & $\Delta^{(2)}_{q, 1/4}$ & $L'$ & $\Delta^{(4)}_{q, 1/4}$ &
+ratio \\
+\midrule
+\valtable{cassini_rows}
+\hcsbottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsubsection*{Theorems~\ref{thm:mersenne-num} and~\ref{thm:mersenne-rot}}
+\begin{lemma}[General trap exclusion]
+\label{lem:trap}
+Fix $L \in (0, 1/2)$ and suppose $B \subseteq (0, 1)$ satisfies
+$1 - L \notin B$ and $x \in B,\; x \to_L y \implies y \in B$. Then
+$B \cap S_L = \emptyset$.
+\end{lemma}
+\begin{proof}
+A path from $B$ to $1 - L$ stays in $B$, so $1 - L \in B$, a contradiction.
+\end{proof}
+
+The next reduction extends~\cite[Lemma~3, p.~1028]{chen2008} from even $r$ to
+every remainder $1 \le r < a$.
+
+\begin{lemma}[Universal $q \ge 3$ witness reduction]
+\label{lem:q3-reduction}
+Let $L = a/(qa + r)$ with $q \ge 3$ and $1 \le r < a$, and set
+$f_L := (1 + (q - 3)L)/2$. Then $f_L \in (L, 1 - L)$, $f_L - L \in S_L$, and
+$2(f_L + L) - 1 = (q - 1)L \in A_L$. Whenever $(q - 1)L \notin S_L$, $f_L$ is
+a Schweinsberg witness for $L$.
+\end{lemma}
+\begin{proof}
+Put $\lambda := f_L - L = (1 + (q - 5)L)/2$. From $qL < 1 < (q + 1)L$ we get
+$0 < \lambda < 1 - 2L$, so $f_L \in (L, 1 - L)$. Each $1 - jL$
+($1 \le j \le q - 1$) reaches $1 - L$ by wins. For $q = 3$, $\lambda$ doubles
+to $1 - 2L$; for $q \ge 4$, $q - 3$ losses take $\lambda$ to
+$(1 - (q - 1)L)/2$, which doubles to $1 - (q - 1)L$; so $f_L - L \in S_L$.
+Also $f_L + L \in (1 - L, 1)$ has the single non-absorbing step
+$2(f_L + L) - 1 = (q - 1)L \in A_L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mersenne-num}]
+For $a = 2^k - 1$, $b = qa + 1$, the set
+\[
+\Btrap := \Bigl\{\frac{ta}{b} : 1 \le t \le q - 1\Bigr\}
+\cup \Bigl\{\frac{b - 2^j}{b} : 0 \le j \le k - 1\Bigr\}
+\]
+excludes $1 - L$ because $(q - 1)a < b - a < b - 2^{k - 1}$, and is closed:
+$ta/b$ moves to $(t \pm 1)a/b$ (with $qa = b - 1$), and
+$(b - 2^j)/b$ loses to $(b - 2^{j+1})/b$, which is $(q - 1)a/b$ at
+$j = k - 1$. So $(q - 1)L \notin S_L$ by Lemma~\ref{lem:trap}, and $f_L$ is a witness by
+Lemma~\ref{lem:q3-reduction} (e.g.\ $L = 3/10$, $f = 1/2$); Schweinsberg's criterion finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mersenne-rot}]
+By Euler's theorem every $m = (n + 2s + 1)\varphi(r) + 1$ has
+$2^m - 1 \equiv 1 \pmod r$, so valid $m$ are infinite. Fix one, so
+$b = 2a + r$ is odd, $\gcd(a, b) = \gcd(r, b) = 1$ and $b - a = 2^{m-1} + t$;
+since $t \le 2^{s-1} - 1$ we get $a \ge 2^{2s} - 2^{s-1} > r$, so $q = 2$ and
+$L \in (1/3, 1/2)$. With $r = \sum_{d < s}\beta_d 2^d$,
+$\beta_0 = \beta_{s-1} = 1$, let
+$c_j := \sum_{d < s}\beta_d 2^{(d + j) \bmod m} \in \{1, \dots, b - 1\}$ be the
+cyclic $m$-bit rotations of $r$; since $2^m \equiv 1 \pmod b$, the doubling map
+sends $c_j/b$ to $c_{j+1}/b$. If bit $m - 1$ of $c_j$ is $0$, then either
+$j \le m - 1 - s$ and $c_j = 2^j r \le 2^{m-1} - 2^{m-1-s} < a$, as
+$m - 1 - s \ge s$; or $j = m - 1 - u$ with $\beta_u = 0$, so
+$1 \le u \le s - 2$ and $c_j \le (2^{m-1} - 2^{m-1-u}) + (2^{s-1-u} - 1) < a$, as
+$m - 1 - u \ge s + 2$. If it is $1$, then $j = m - 1 - u$ with $\beta_u = 1$:
+$u = 0$ gives $c_{m-1} = b - a$, and $1 \le u \le s - 1$ gives
+$c_j \ge 2^{m-1} + 2^{s+1} > b - a$, since bit $m - 1 - u \ge s + 1$ is also $1$.
+So every $c_j/b$ lies in
+$(0, L] \cup [1 - L, 1)$, where the bold step is doubling, and
+$f - L = r/(2b)$ wins to $c_0/b$ and reaches $c_{m-1}/b = 1 - L$: $f - L \in
+S_L$. The complements $c'_j := b - c_j$ rotate the same way and have
+$\pop_m(c'_j) = m - \pop_m(r) \ge s + 1 > s \ge \pop_m(b - a)$, so no $c'_j$
+equals $b - a$; their set is a trap (Lemma~\ref{lem:trap}) and contains the unique
+successor $c'_0/b$ of $f + L = 1 - r/(2b)$. Hence $f + L \notin S_L$, and
+Schweinsberg's criterion finishes the proof.
+\end{proof}
+
+\subsubsection*{Theorem~\ref{thm:hps}}
+\begin{proof}
+(1) Since $\sbold(L/2^{n+1}) = L/2^{n+1}$, $Q(L/2^{n+1}) = w Q(L/2^n)$; and
+$x_n := 1 - L/2^{n+1}$ wins to $1$ and loses to $1 - L/2^n$, which gives
+Lemma~2.2 of~\cite{schweinsberg2005}. For continuity of $Q := Q_{L, w}$,
+which is monotone and $[0, 1]$-valued and so has one-sided limits, let
+$J(x) := Q(x+) - Q(x-)$ and $M := \sup J$. Outside $[0, 1]$ we have $J = 0$, the
+two identities give $J(0) = J(1) = 0$, and passing to one-sided limits in the
+harmonic equation (with $T_\pm$ continuous and monotone) gives $J(x) \le
+w J(T_+ x) + \wb J(T_- x)$ on $(0, 1)$. Suppose $M > 0$. At most finitely many
+points have $J \ge M/2$, since the jumps sum to at most $1$, so $M$ is attained on
+a nonempty finite set $K \subseteq (0, 1)$, and $T_+$ maps $K$ into itself since
+$w, \wb > 0$. But $T_+(\max K) > \max K$, a contradiction.
+
+(2) For $L \ge 1/3$ both $1/3$ and $2/3$ have bold stake $1/3$, so
+$Q(1/3) = w Q(2/3)$ and $Q(2/3) = w + \wb Q(1/3)$, with the stated unique
+solution. For $w < 1/2$, Theorem~\ref{thm:wilkins}(1) gives
+$U_{L, w} \le Q_{1/2, w}$, and $Q_{1/2, w} = Q_{L, w}$ at $1/3$ and $2/3$.
+
+(3) A positive excess at $x_0$ puts $x_0$ in $C_{w, L}$, and continuity of
+$Q_{L, w}$ with monotonicity of $U_{L, w}$ gives an open interval in
+$C_{w, L}$. The set $C_{w, L}$ is backward-invariant: if $T_\pm(x) \in
+C_{w, L}$ then $Q_{L, w}(x) < w U(T_+ x) + \wb U(T_- x) \le U(x)$. Pulling the
+interval back by $y \mapsto y - L$ while its left end is at least $2L$, then
+restricting to a nonempty subinterval of $(0, 2L)$ and, if its left end is at
+least $L$, applying $y \mapsto y/2$, gives (after shrinking into $(0, L)$) an open
+$(u, v) \subseteq C_{w, L} \cap (0, L)$. Let $E := \{t \in
+(0, 1) : tL \in B_{w, L}\}$; it misses a dyadic interval
+$(c/2^N, (c + 1)/2^N)$. For $t \in E \cap (0, 1/2)$, $T_+(tL) = 2tL$ gives
+$2t \in E$; for $t \in E \cap (1/2, 1)$, a win to $2tL \in (L, 2L)$, which
+lies in $[L, 1 - L]$ because $L \le 1/3$, and a loss to $(2t - 1)L$ give
+$2t - 1 \in E$. So the binary shift preserves $E$ off the countable dyadic points, no
+non-dyadic element of $E$ contains the block $c$ in its expansion, and
+$\vol(E) = 0$. Translating by $+L$ covers $(0, 1 - L)$, and $k + 1$ losses map
+the shell $(1 - 2^{-k}L, 1 - 2^{-k-1}L)$ affinely into $(0, 1 - L)$, so
+$\vol(B_{w, L}) = 0$; Theorems~\ref{thm:cassini-two}
+and~\ref{thm:cassini-four} supply the witnesses for the two families.
+\end{proof}
+
+\subsubsection*{Theorem~\ref{thm:wilkins}}
+\begin{proof}
+(1) By induction on $k$, the unconstrained iterates $q_k :=
+Q^{(k)}_{1/2, w}$ satisfy $q_k(a) + q_k(b) \le q_k(a + b)$ for $a + b \le 1$
+and $q_k(a) + q_k(b) \le 1 + q_k(a + b - 1)$ for $a + b \ge 1$: the step uses
+$q_{k+1}(x) = w q_k(2x)$ on $[0, 1/2]$, $q_{k+1}(x) = w + \wb q_k(2x - 1)$ on
+$[1/2, 1]$, the four quadrants of $(a, b)$, and $w \le \wb$. A second
+induction gives $w q_k(x + s) + \wb q_k(x - s) \le q_{k+1}(x)$ for
+$0 \le s \le \min(x, 1 - x)$, and the limit gives $\Delta_{1/2, w} \le 0$. As every
+valid capped stake is unconstrained-valid, the verification principle gives
+$U_{L, w} \le Q_{1/2, w}$, with equality for $L \ge 1/2$. Two bounded
+bold-harmonic functions for $(1/2, w)$ differ by at most
+$\max(w, \wb)$ times their own supremum, hence agree.
+
+(2) Define Wilkins' function $P$ on $[0, 1)$ by the first line
+of~\eqref{eq:wilkins-eq4} with $Q$ in place of $Q_{1/2, w}$,
+$m := \lfloor nx \rfloor$ and $f := nx - m$, extended by $0$ on $(-\infty, 0]$ and
+by $1$ on $[1, \infty)$; multiplying through by $w^n/(1 - 2w)$ and using
+Lemma~\ref{lem:homogS}(a) gives the second line. Checking the
+harmonic equation on $(0, 1/n]$, $[1/n, 1 - 1/n]$ and $[1 - 1/n, 1)$ shows
+that $P$ is bold-harmonic for $(1/n, w)$ if and only if $Q$ is for $(1/2, w)$
+(generalizing~\cite[Lemma~1]{wilkins1972}). For a difference $h$ of two bounded
+bold-harmonic functions for $(1/n, w)$, iterating the harmonic equation over $n$
+steps connects every $x \in (0, 1)$ to absorption, where $h = 0$, with weight at
+least $\min(w, \wb)^n$; so $\sup |h| \le (1 - \min(w, \wb)^n)\sup |h|$ and $h = 0$.
+Since $Q_{1/n, w}$ and $P(Q_{1/2, w})$ are both bounded and bold-harmonic, they agree.
+
+(3) Following~\cite[Theorem~2]{wilkins1972}, write $x = (m + f)/n$ and a valid
+stake $s = g/n$, $g \in [0, 1]$. Part~(1) for $Q := Q_{1/2, w}$, applied directly
+and at $f \pm 1/2$, yields Wilkins' four inequalities (his eqs.~(8)--(11)):
+\begin{alignat*}{2}
+w\bigl(Q(f + g) + Q(f + 1 - g) - 1\bigr) &\le Q(f)
+  &\enspace& \text{if } f \le g \le 1 - f,\\
+w\,Q(f + 1 - g) + \wb\,Q(f - 1 + g) &\le Q(f)
+  && \text{if } 1 - g \le f \le g,\\
+w + \wb\bigl(Q(f - g) + Q(f - 1 + g)\bigr) &\le Q(f)
+  && \text{if } 1 - f \le g \le f,\\
+w\,Q(f + g) + \wb\,Q(f - g) &\le Q(f)
+  && \text{if } g \le f \le 1 - g,
+\end{alignat*}
+all for $f, g \in [0, 1]$. On these four triangles~\eqref{eq:wilkins-eq4} gives $\Delta_{1/n, w}(x, s) \le 0$
+for every valid $s$; the verification principle then gives
+$U_{1/n, w} = Q_{1/n, w}$. Substituting the grid values into~\eqref{eq:wilkins-nonuniq}
+reproduces~\eqref{eq:wilkins-eq4}. At $f = 1/2$, $Q_{1/2, w}(1/2) = w$,
+$x \pm 1/(2n) = (m + 1)/n, m/n$, so the sub-bold stake $1/(2n)$ has zero
+excess.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.94\linewidth, height=0.82\textheight,
+  keepaspectratio]{figures/phase_diagram_b50.png}
+\caption{The $\val{c50_pairs}$ coprime caps with $b \le 50$ in the
+$(b, L)$ plane, and how the $\val{c50_nontrivial}$ nontrivial caps are
+settled ($\val{c50_schw}$ Schweinsberg witnesses, $\val{c50_lean_obstructed}$
+obstructed caps in Lean~4, $\val{c50_sturm}$ Sturm certificates). Script:
+\texttt{figures/make\_phase\_diagram\_b50.py}.}
+\label{fig:phase}
+\end{figure}
+
+\subsubsection*{Propositions~\ref{prop:18-37}, \ref{prop:census}
+and~\ref{prop:witness50}}
+\begin{lemma}[Finite-orbit maximum principle and uniqueness]
+\label{lem:finite-uniq}
+Fix $L \in \R$ and $w \in (0, 1)$. Let $S \subset (0, 1)$ be a finite set
+closed under non-absorbing bold steps such that every $x \in S$ reaches
+$(-\infty, 0] \cup [1, \infty)$ in finitely many bold steps. Then any two
+bold-harmonic functions $Q_1, Q_2$ for $(L, w)$ coincide identically on $S$.
+\end{lemma}
+\begin{proof}
+Let $M := \max_S |Q_1 - Q_2| > 0$ and let $x$ attain it with the fewest steps to
+absorption. As $w, \wb > 0$, both successors attain $M$. The next state on a
+shortest path to absorption is absorbing, where $Q_1 = Q_2$, or lies in $S$ with fewer steps;
+either is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:18-37}]
+Since $\ord_{37}(2) = 36$, $A_{18/37} \subseteq S_{18/37}$ and
+Theorem~\ref{thm:obstruction} excludes witnesses. The targets are
+$x + s = \val{p1837_xps}$ and $x - s = \val{p1837_xms}$, and the forward
+closure of $\{x, x \pm s\}$ has $\val{p1837_orbit}$ transient states. Exact
+elimination over $\Q(w)$ gives polynomials $P_i/D_{37}$ satisfying all
+$\val{p1837_orbit}$ harmonic equations identically, so by Lemma~\ref{lem:finite-uniq}
+every bold-harmonic $Q$ takes these values. With $x$, $x + s$, $x - s$ numbered
+$43$, $83$, $1$, the identity $w P_{83} + \wb P_1 - P_{43} =
+w^{\val{p1837_wexp}}(1 - 2w) R_{38}$ gives~\eqref{eq:18-37-rat}. Writing a degree-$d$
+$P \in \Z[w]$ as $2^d P(w) = \sum_j b_j (2w)^{d - j}(1 - 2w)^j$ with
+$b_j \in \Z$, positivity of all $b_j$ gives $P > 0$ on $(0, 1/2)$. All
+$\val{p1837_bR_count}$ coefficients of $2^{38}R_{38}$ (from
+$\val{p1837_bR_min}$ to $\val{p1837_bR_max}$) and all $\val{p1837_bD_count}$
+of $2^{36}D_{37}$ (from $\val{p1837_bD_min}$ to $\val{p1837_bD_max}$) are
+positive, and evaluation at $w = 1/4$ gives~\eqref{eq:18-37-quarter}. The script \texttt{compute.py} repeats this elimination from
+$x = \val{p1837_x}$ and $s = \val{p1837_s}$ (common denominator
+$\val{p1837_den}$) and recovers $\deg R_{38} = \val{p1837_degR}$,
+$\deg N = \val{p1837_degN}$ and $\deg D_{37} = \val{p1837_degD}$.
+\end{proof}
+
+\begin{proof}[Proof of Propositions~\ref{prop:census} and~\ref{prop:witness50}]
+Summing $\varphi(b) - 1$ over $3 \le b \le 50$ gives the pairs; pairing $a$
+with $b - a$ and removing the $\val{c50_unit}$ unit fractions gives the split
+$386 + 338$. Theorem~\ref{thm:wilkins}(1) settles $a/b > 1/2$. Integer
+reachability with real soundness theorems certifies $A_L \subseteq S_L$ for
+the $156$ obstructed pairs and an
+explicit witness $f \in \Db \cap (L, 1 - L)$ with a finite step mask and a
+closed integer trap for each of the $182$ others; Schweinsberg's criterion
+gives Proposition~\ref{prop:witness50}.
+\end{proof}
+
+% =============================================================================
+\section{Computational Picture, Prior Work and Open Questions}
+\label{sec:computation}
+% =============================================================================
+
+Every number in this section is recomputed in exact integer and rational
+arithmetic, with no floating point, by the hermetic script
+\texttt{compute.py} (helper module \texttt{crb\_exact.py}).
+
+\begin{table*}[t]
+\centering
+\caption{Exact policy iteration at $w = 1/4$
+(Proposition~\ref{prop:pi}(1)): grid, iterations, witness, best $1$-step
+excess, exact grid gap $V - Q_L$, and boost.}
+\label{tab:pi}
+{\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lcrclll@{}}
+\hcstoprule
+$L$ & grid & it. & $x^*$ & $1$-step & gap & boost \\
+\midrule
+\valtable{pi_rows}
+\hcsbottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsubsection*{Certificates for Proposition~\ref{prop:sturm50}}
+For an obstructed cap and a dyadic-over-$b$ candidate $(x, s)$ with
+$0 < s < \sbold(x)$ we close $\{x, x \pm s\}$ under bold steps, split the
+closure into strongly connected components, and solve each over $\Q(w)$ by
+fraction-free Bareiss elimination~\cite{bareiss1968} with exact $\Z[w]$ GCD
+reduction, obtaining $\Delta_{L, w}(x, s) = N(w)/D(w)$ with $D(1/4) > 0$.
+Positivity on $(0, 1/2)$ is certified in four exact steps: strip the powers
+$w^e$ and $(1 - 2w)^f$ and require $f \ge 1$; take squarefree parts of the
+remaining integer cores, so that a double root cannot hide; count roots in
+$(0, 1/2)$ by Sturm chains with exact endpoint values $2^{\deg P}P(1/2)$;
+and check $N(1/4) > 0$, $D(1/4) > 0$. Exact symbolic linear algebra of this
+kind for gambling problems also appears in~\cite{ekhadzeilberger2011}. The
+same solver applied to the five rows of~\cite[Table~1]{chen2008} gives
+Table~\ref{tab:cchy-audit}.
+
+\begin{table*}[t]
+\centering
+\caption{Exact $\Z[w]$ audit of~\cite[Table~1, p.~1037]{chen2008}
+(sign-converted; the $2/5$ witness is from~\cite[p.~560]{heath1972}). Every
+numerator, after its powers of $w$ and $1 - 2w$ are removed, and every
+denominator has positive Bernstein coefficients on $[0, 1/2]$.}
+\label{tab:cchy-audit}
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcrccl@{}}
+\hcstoprule
+$L$ & $(f, s)$ & orbit & $\deg N/\deg D$ & ratio & $\Delta_{L, 1/4}$ \\
+\midrule
+\valtable{cchy_rows}
+\hcsbottomrule
+\end{tabular}
+}
+\end{table*}
+
+\begin{remark}[Two omitted factors in CCHY Table~1]
+\label{rem:cchy-errata}
+For $L \in \{2/5, 5/11, 9/19\}$ our rational functions match the printed
+ones identically (for $2/5$, $\Delta_{2/5, w} = w^5\wb^{\,7}(1 - 2w)/(1 -
+w^2\wb^{\,2})$). For $6/13$ and $14/29$ the printed formulas omit the factors
+$1 + w\wb$ and $1 - w^2\wb^{\,2}$, respectively, confirmed symbolically and by
+exact evaluation of the cross-multiplied identity at
+$\val{cchy_interp_613}$ and $\val{cchy_interp_1429}$ rational points (one more
+than its degree). Both factors are positive on
+$(0, 1/2)$ (indeed $1 + w\wb > 1$ and $1 - w^2\wb^{\,2} \ge 15/16$), so the
+conclusions of~\cite[Section~5]{chen2008} are unaffected.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\caption{All $\val{c50_pairs}$ coprime caps $2 \le a < b \le 50$
+($\forall w \in (0, 1/2)$). ``Schw.'' means Lean~4 witness plus
+Schweinsberg's criterion.}
+\label{tab:census}
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llrl@{}}
+\hcstoprule
+Class $(q, r)$ & Prior status & Count & Settled by \\
+\midrule
+$L > 1/2$ & optimal & $\val{c50_gt_half}$ &
+Thm.~\ref{thm:wilkins}, Lean~4 \\
+$r$ even, $A_L \not\subseteq S_L$ & \cite[Thm.~1]{chen2008} &
+$\val{c50_even_r}$ & Schw. \\
+$(2, 1)$, $\ord_b(2) < 2a$ & \cite[Thm.~2]{chen2008} &
+$\val{c50_q2r1_sub}$ & Schw. \\
+$(2, 1)$, primitive root, $b \le 29$ & \cite{heath1972,chen2008} &
+$\val{c50_q2r1_prim_small}$ & Sturm, Table~\ref{tab:cchy-audit} \\
+$(2, 1)$, $L = 18/37$ & open & $\val{c50_q2r1_1837}$ &
+Prop.~\ref{prop:18-37}, Lean~4 \\
+$q \ge 3$, $r$ odd, $A_L \not\subseteq S_L$ & open & $\val{c50_q3_odd_schw}$ &
+Schw. \\
+$q \ge 3$, $r$ odd, $A_L \subseteq S_L$ & open & $\val{c50_q3_odd_obst}$ &
+$\val{c50_q3_odd_obst_lean}$ Lean~4, $\val{c50_q3_odd_obst_sturm}$ Sturm \\
+$q = 2$, $r \ge 3$ odd, $A_L \not\subseteq S_L$ & open &
+$\val{c50_q2_odd_schw}$ & Schw. \\
+$q = 2$, $r \ge 3$ odd, $A_L \subseteq S_L$ & open &
+$\val{c50_q2_odd_obst}$ & Sturm \\
+\midrule
+$0 < L < 1/2$, all & $\val{c50_prior}$ prior & $\val{c50_nontrivial}$ &
+all settled, no counterexample \\
+\hcsbottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsubsection*{The phase diagram and the two families}
+Table~\ref{tab:census} partitions the census; the $\val{c50_q3}$ caps with
+$q \ge 3$ lie below $1/3$ and have $\vol(B_{w, L}) = 0$ for all $w$, while the
+$\val{c50_q2}$ caps with $q = 2$ keep $\{1/3, 2/3\} \subseteq B_{w, L}$
+(Figure~\ref{fig:phase}). Table~\ref{tab:two-families} evaluates
+Theorems~\ref{thm:cassini-two} and~\ref{thm:cassini-four} at $w = 1/4$,
+where $\rho = 1/3$, and the exact closed forms agree with the Markov-chain
+excess computed on each orbit; Figure~\ref{fig:excess} shows both families
+and Proposition~\ref{prop:18-37} across $w$.
+
+\subsubsection*{Policy iteration and $4/(4q + 3)$: Proposition~\ref{prop:pi}}
+On $\Gcal_{Mb}$, exact policy iteration in \texttt{Fraction}
+arithmetic computes the grid-optimal values $V$ with
+$Q_{L, w} \le V \le U_{L, w}$ and checks zero Bellman residual over all
+stakes, overshoot stakes included (Table~\ref{tab:pi}). The
+$4/(4q + 3)$ certificates use the pipeline above at $(29/(4b), 15/(4b))$; the
+excess at $w = 1/4$ is $\val{f43_delta_415}$ for $4/15$ and
+$\val{f43_delta_435}$ for $4/35$.
+
+\subsubsection*{Converse sweep and negative controls}
+Observation~\ref{obs:converse} rests on a backward breadth-first search on
+$A_L \cap S_L$ and a forward-verified witness search over all caps with
+$b \le 220$. To
+show that the gates can fail, \texttt{compute.py} runs
+$\val{mut_count}$ mutations and checks that each is rejected: a sign flip; a
+double interior root multiplied into the $2/5$ numerator; a corrupted Sturm
+remainder sign; the bold stake substituted at $18/37$ (zero excess); an
+off-by-one Cassini exponent; a perturbed Wilkins value vector; and a
+$\val{mut2959_orbit}$-state candidate at $L = 29/59$, with
+$x = \val{mut2959_x}$ and $s = \val{mut2959_s}$, whose excess is positive
+at $w = 1/4$ but has a simple root in $(0, 1/2)$, which shows why positivity
+must be certified on the whole interval.
+
+\subsubsection*{Prior work}
+Beyond the sources above, later work citing~\cite{chen2008},
+\cite{schweinsberg2005} or~\cite{heath1972} treats other settings:
+two-person red-and-black~\cite{pontiggia2005,chenhsiau2006}, simultaneous
+bets~\cite{fokkink2023}, action-constrained wagering~\cite{hartvigsen2009},
+and Dubins--Savage problems with discounting or time-dependent
+parameters~\cite{yao2007,yaochen2008}. The searches logged through
+1~December~2026 (Google Scholar, CORE, arXiv, zbMATH Open, OEIS, OpenAlex,
+Crossref, DataCite, Zenodo, Stack Exchange, and the Semantic Scholar and
+OpenAlex lists of works citing~\cite{chen2008,schweinsberg2005,heath1972}) did
+not find an earlier proof of Theorems~\ref{thm:obstruction}
+to~\ref{thm:mersenne-rot}, of Theorem~\ref{thm:hps}(3), of
+Proposition~\ref{prop:18-37}, of the census, or of the corrections in
+Remark~\ref{rem:cchy-errata}. MathSciNet was not reached, HAL, OSF Preprints, Google Books and theses
+(beyond ProQuest excerpts) were not searched, and several
+candidates (each listed with its verdict in the log) could be judged only from an abstract
+or a search excerpt.
+
+\subsubsection*{Open questions}
+Four questions stay open. First, it is unknown whether
+$A_L \smallsetminus S_L \ne \emptyset$ always yields a Schweinsberg witness
+(Observation~\ref{obs:converse}). Second, a Cassini-type closed form for the
+family $4/(4q + 3)$ of Proposition~\ref{prop:pi}(2), valid for all $q$, and
+for higher even numerators such as $L = 6/b$ at $(8/b, 5/b)$ is not known. Third, uniform
+positivity along the primitive-root primes beyond $18/37$ ($26/53$, $29/59$,
+$30/61$, $33/67$, \dots) is unproved; symbolic orbit sizes grow with $2a + 1$, and
+single-$w$ checks can fail there.
+Fourth, for $L \in (1/3, 1/2)$ with $1/L \notin \Z$ we do not know whether
+$B_{w, L}$ has measure zero for all $w$, or whether the grid-optimal policies
+converge to a closed-form optimal strategy. A Lean~4 formalization of
+Schweinsberg's Proposition~2.1 would move Theorems~\ref{thm:mersenne-num},
+\ref{thm:mersenne-rot} and Proposition~\ref{prop:witness50} into the
+pure-kernel tier.
+
+% =============================================================================
+% Section 5 (machine-generated; never hand-edit trust-boundary.gen.tex)
+% =============================================================================
+\tbFullTrustBoundarySection
+
+% =============================================================================
+\section{Data Availability, Reproducibility, and Use of AI}\label{sec:data}
+% =============================================================================
+
+\subsubsection*{Data and code} {\raggedright The manuscript source, the Lean~4 library
+\texttt{CappedRedBlack}, the hermetic scripts \texttt{compute.py} and
+\texttt{crb\_exact.py} with their output \texttt{numbers.json}, the figure
+scripts, the reference log \texttt{references-checked.md} and the trust
+manifests \texttt{trust-boundary.json} and \texttt{fidelity-audit.json} will
+be deposited with the companion page
+\url{https://mathdiscoveries.org/results/capped-red-and-black}. From the
+library root and the manuscript root, a reader can rebuild and check them
+with:\par}
+\begin{flushleft}\ttfamily\small
+\quad lake exe cache get \&\& lake build CappedRedBlack\\
+\quad lake env lean CappedRedBlack/Verify.lean\\
+\quad ouropen check -p .\ -s -o receipt.json
+\end{flushleft}
+
+\subsubsection*{Use of AI} Generated and checked by AI systems. No human
+mathematician has yet refereed the proof. AI systems ran the searches, found
+the proofs, wrote the Lean formalization and drafted this manuscript.
+
+\subsubsection*{Statement fidelity} Each main Lean-backed statement and
+Corollary~\ref{cor:ratio} has a single wrapper declaration \texttt{paper\_*}
+in \texttt{CappedRedBlack/PaperClaims.lean} conjoining all of its clauses,
+while the four supporting lemmas match single declarations in
+\texttt{CorRatio.lean}, \texttt{Q3Reduction.lean},
+\texttt{SchweinsbergTrap.lean}, and \texttt{Basic.lean}. Independent blind
+auditors from model families disjoint from the recorded contributors compared
+each English-to-Lean pair; who formalized part of the earliest underlying
+modules is not recorded (Section~\ref{sec:trust-boundary}). The closed
+theorems \texttt{paper\_*\_premises} and \texttt{CorRatio.quarter\_mem}
+exhibit values satisfying the parameter premises of the parameterized
+theorems.
+
+\begin{thebibliography}{99}
+\interlinepenalty=10000
+\bibitem{bareiss1968} E.~H. Bareiss, Sylvester's identity and multistep
+  integer-preserving Gaussian elimination, \emph{Mathematics of
+  Computation} \textbf{22}
+  (1968), 565--578. doi:10.1090/S0025-5718-1968-0226829-0.
+\bibitem{chen2008} M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, On
+  nonoptimality of bold play for subfair red-and-black with a rational-valued
+  house limit, \emph{Journal of Applied
+  Probability} \textbf{45} (2008), 1024--1038.
+  doi:10.1239/jap/1231340231.
+\bibitem{chenhsiau2006} M.-R. Chen and S.-R. Hsiau, Two-person red-and-black
+  games with bet-dependent win probability functions, \emph{Journal of Applied
+  Probability} \textbf{43} (2006), 905--915. doi:10.1239/jap/1165505196.
+\bibitem{coolidge1909} J.~L. Coolidge, The gambler's ruin, \emph{Annals of Mathematics~(2)} \textbf{10} (1909), 181--192. doi:10.2307/1967408.
+\bibitem{demoura2021} L.~de~Moura and S.~Ullrich, The Lean~4 theorem prover
+  and programming language, in \emph{Automated Deduction -- CADE~28}, Lecture
+  Notes in Computer Science 12699, Springer (2021), 625--635.
+  doi:\urlstyle{same}\nolinkurl{10.1007/978-3-030-79876-5_37}.
+\bibitem{ekhadzeilberger2011} S.~B. Ekhad and D.~Zeilberger, How to gamble if
+  you're in a hurry, arXiv:1112.1645v2 (2014).
+\bibitem{fokkink2023} R.~Fokkink, L.~Meester and C.~Pelekis, Optimizing
+  stakes in simultaneous bets, \emph{Latin American Journal of
+  Probability and Mathematical Statistics} \textbf{20} (2023), 153--165. doi:10.30757/ALEA.v20-07.
+\bibitem{hartvigsen2009} D.~Hartvigsen, The action gambler and equal-sized
+  wagering, \emph{Journal of Applied
+  Probability} \textbf{46} (2009), 35--54.
+  doi:10.1239/jap/1238592115.
+\bibitem{heath1972} D.~C. Heath, W.~E. Pruitt and W.~D. Sudderth, Subfair
+  red-and-black with a limit, \emph{Proceedings of the American
+  Mathematical Society} \textbf{35}
+  (1972), 555--560. doi:10.1090/S0002-9939-1972-0309574-5.
+\bibitem{mathlib2020} The mathlib Community, The Lean mathematical library,
+  in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+  Certified Programs and Proofs (CPP~2020)}, ACM (2020), 367--381.
+  doi:10.1145/3372885.3373824.
+\bibitem{moree2012} P.~Moree, Artin's primitive root conjecture -- a survey,
+  \emph{Integers} \textbf{12} (2012), 1305--1416.
+  doi:10.1515/integers-2012-0043; arXiv:math/0412262v2.
+\bibitem{oeisA001122} OEIS Foundation Inc., Primes with primitive root~2,
+  Entry A001122 in \emph{The On-Line Encyclopedia of Integer Sequences},
+  \url{https://oeis.org/A001122}.
+\bibitem{pontiggia2005} L.~Pontiggia, Two-person red-and-black with
+  bet-dependent win probabilities, \emph{Advances in Applied
+  Probability}
+  \textbf{37} (2005), 75--89. doi:10.1239/aap/1113402400.
+\bibitem{salem1943} R.~Salem, On some singular monotonic functions which are
+  strictly increasing, \emph{Transactions of the American
+  Mathematical Society} \textbf{53} (1943),
+  427--439. doi:10.1090/S0002-9947-1943-0007929-6.
+\bibitem{schweinsberg2005} J.~Schweinsberg, Improving on bold play when the
+  gambler is restricted, \emph{Journal of Applied
+  Probability} \textbf{42} (2005),
+  321--333. doi:10.1239/jap/1118777173; arXiv:math/0412362.
+\bibitem{wilkins1972} J.~Ernest Wilkins, The bold strategy in presence of
+  house limit, \emph{Proceedings of the American
+  Mathematical Society} \textbf{32} (1972), 567--570.
+  doi:10.1090/S0002-9939-1972-0292182-2.
+\bibitem{yao2007} Y.-C. Yao, On optimality of bold play for discounted
+  Dubins--Savage gambling problems with limited playing times, \emph{Journal of Applied
+  Probability} \textbf{44} (2007), 212--225. doi:10.1239/jap/1175267173.
+\bibitem{yaochen2008} Y.-C. Yao and M.-R. Chen, Strong optimality of bold
+  play for discounted Dubins--Savage gambling problems with time-dependent
+  parameters, \emph{Journal of Applied
+  Probability} \textbf{45} (2008), 403--416.
+  doi:10.1239/jap/1214950356.
+\end{thebibliography}
+
+\end{document}

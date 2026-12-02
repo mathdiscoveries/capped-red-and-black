@@ -1,0 +1,35 @@
+{
+ "sandbox": {
+  "profile": "2b7cd2223f054ef3f00eaee5b2ebd86c2c318bbb74331e14758964dff4b3b024.sb",
+  "profile_sha256": "2b7cd2223f054ef3f00eaee5b2ebd86c2c318bbb74331e14758964dff4b3b024",
+  "not_enforced": [
+   "network: not limited; any host can be reached",
+   "built-in web search: runs on the model provider's servers and is not limited; the brief must bar it and the log is the only check",
+   "the CLIs' own state (other sessions' transcripts under ~/.claude and ~/.codex), other files in the home folder and /private/tmp: readable",
+   "file names and sizes outside the folder: visible by stat",
+   "Agent-tool seats inside a session: no runner, so no sandbox",
+   "sandbox-exec is deprecated by Apple; a seat cannot start a sandbox of its own inside it"
+  ]
+ },
+ "family": "gpt",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "brief": "blind/brief.md",
+ "brief_sha256": "e81ae6aef98bed4ec7a70f4f52f2acae68382cdef882ee439888525ee6dc659f",
+ "resumed_from": "",
+ "pid": 65949,
+ "session_id": "01a23041-30fe-71c0-ba15-a168c1594e13",
+ "started": "2026-11-30T23:18:25-0700",
+ "finished": "2026-11-30T23:22:48-0700",
+ "exit": 0,
+ "inputs_sha256": {
+  "library-defs.lean": "41bb6a87c9335cff1555adc61287d758d94d72b3ff076c803acedaa15ff88b35",
+  "paper.md": "6e4f18cda50b2b917ed63c08f471113c80d82f77d05d4f08fc7d7c19eb172305"
+ },
+ "output_sha256": {
+  "SpecBlind.lean": "05231d3d95671c3c9540278749eea5333145d3f7723e233a1d111fc30757cec6",
+  "notes.md": "36710745cb70d238c389b3fc141a0ed4b46b2926b5e581dfb05782fe6018ee19",
+  "last-message.md": "cac0f30939d1c37ef3ef06a9408105c5454316aea7d3fe101e5f12437a8582ae"
+ },
+ "edits_after_seat": "noncomputable added to rho, deltaTwo, deltaFour, deltaRatio (the seat ran no Lean); no other change"
+}
