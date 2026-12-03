@@ -11931,8 +11931,8 @@
   },
   "target": "CappedRedBlack",
   "sanity_file": "CappedRedBlack/Sanity.lean",
-  "source_files": 160,
-  "sources_sha256": "6ab26560f9cea2809d859c621435cc2b69522e4d82dccb0d9f4c8755ff12d5a6",
+  "source_files": 151,
+  "sources_sha256": "27f9e3b3ca54de7d47dbab689da3b6fc96d6accc1241db38955436b65be0a261",
   "per_file_sha256": {
     "CappedRedBlack.lean": "1193802ad9dfcfc405840e659528c32689f7d26913a36cb4054250295c29ff86",
     "CappedRedBlack/Basic.lean": "98ff129b6c24fd9e60a33c202b3f9429e5c0b53d29b63a0db7d52535cee849fc",
@@ -25134,5 +25134,6 @@
     "positive_tests": 61,
     "negative_tests": 27,
     "errors": []
-  }
+  },
+  "omitted_internal_source_files": 9
 }

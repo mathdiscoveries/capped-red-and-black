@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "CappedRedBlack",
   "spec_commit": "0f6c11c",
-  "sources_sha256": "6ab26560f9cea2809d859c621435cc2b69522e4d82dccb0d9f4c8755ff12d5a6",
+  "sources_sha256": "27f9e3b3ca54de7d47dbab689da3b6fc96d6accc1241db38955436b65be0a261",
   "sources_commit": "907a5f2",
   "auditors": [
     {
@@ -705,5 +705,7 @@
     "change": "prop_18_37_R38_mutant_rejected now states: for every Q, if bellmanExcess (1/4) Q x s equals the paper constant then it differs from the R_mut := X^38 rational value; same proof tactics (dsimp, refine, rw [hQ], simp only, norm_num). Same mathematical content as before (the mutant value ≠ the constant), now naming the Spec identifier bellmanExcess.",
     "forbidden_token_hits_in_Sanity": 0,
     "sources_sha256_recomputed_by_seat": true
-  }
+  },
+  "shipped_source_files": 151,
+  "omitted_internal_source_files": 9
 }
