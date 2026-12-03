@@ -20,9 +20,9 @@ module then re-checks them in the kernel by ``decide +kernel``.
 
 Usage (runs from any directory):
 
-  python3 ~/repos/mathdisc/.wts/lean-ap2-capped-spike/findings/\
+  python3 findings/\
 capped-red-and-black/lean/tools/gen_cap.py -c 4/47
-  python3 ~/repos/mathdisc/.wts/lean-ap2-capped-spike/findings/\
+  python3 findings/\
 capped-red-and-black/lean/tools/gen_cap.py -t
 
 ``-t`` is the acceptance test: it regenerates L = 18/37 and compares it,
@@ -43,7 +43,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEAN_DIR = os.path.dirname(HERE)
 DEFAULT_ENGINE = os.path.expanduser(
-    '~/repos/mathdisc/.wts/fv2-capped-red-and-black-d3/papers/'
+    'papers/'
     'capped-red-and-black/draft3')
 WITNESS_18_37 = ('151543/303104', '147455/303104')
 

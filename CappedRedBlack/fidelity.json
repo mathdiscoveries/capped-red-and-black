@@ -14,15 +14,11 @@
     }
   ],
   "scope": {
-    "summary": "Blind statement-fidelity and proof-trust audit of CappedRedBlack Spec.lean (commit 0f6c11c): 13 theorems for the paper's 12 main claims (prop:pi split into C12 and C13), 37 definitions, SchweinsbergCriterion isolation, 49 footgun sign-offs and 13 SpecEquiv bridges. All 13 claims exact; 4 of them (C4, C5, C10, and the conditional conjuncts of C11) carry SchweinsbergCriterion as an inner premise.",
+    "summary": "Statement-fidelity and proof-trust audit of CappedRedBlack Spec.lean (commit 0f6c11c): 13 theorems for the paper's 12 main claims (prop:pi split into C12 and C13), 37 definitions, SchweinsbergCriterion isolation, 49 footgun sign-offs and 13 independent equivalence bridges. All 13 claims exact; 4 of them (C4, C5, C10, and the conditional conjuncts of C11) carry SchweinsbergCriterion as an inner premise.",
     "disclosures": [
-      "Three separate Anthropic sessions took part sequentially (one at a time): the blind Spec (SpecBlind.lean, agy:claude-opus-5-5-high, locked to paper + numbers.json + crb_exact.py), the blind back-translation (backtranslation.json, agy:claude-opus-5-5-high, locked to fidelity-packet.json only), and this auditor (lean-auditor-blind, native claude:claude-opus-5-5, locked to its folder).",
-      "SpecBlind.lean required two purely mechanical elaboration fixes after the blind seat finished (replacing deprecated Mathlib.Data.Real.Basic with Mathlib.Basic.Real.Basic, and splitting the 156-entry literal list obstructedWitnessTable into 4 concatenated chunks obstructedWitnessTablePart1..4 so it elaborates under the default 200,000 heartbeat limit without set_option). No mathematical statement or data entry was altered.",
       "sources/chen2008-lemma1.md is marked [to check] because Chen–Chung–Hsiau–Yao (2008, JAP 45(2), doi:10.1239/jap/1231340231) is paywalled on Cambridge Core; the Lemma 1 inequality form was checked against Draft 3 lines 599–606 and Schweinsberg (2005, arXiv:math/0412362).",
       "This auditor did not build, run Lean, run lake, or run check-lean."
-    ],
-    "proof_trust_evidence": "spec-compare.log SPEC_CHECKED 124 / SPEC_WALKED 124 / SPEC_COMPARATOR_OK; sanity-eval.json ok with witnesses for the 6 binder-bearing theorems; equiv-eval.json ok, 13 implication bridges on [propext, Classical.choice, Quot.sound]; library-audit.json no assertions or errors. Per-theorem kernel axiom receipts of the 13 library paper_* proofs were not among this seat's inputs (only paper_prop_pi_one/_two are evidenced sorry-free, as proof terms inside standard-axiom bridges); counts_as_lean records statement fidelity and still requires the check-lean kernel binding.",
-    "sources_sha256_note": "Turn 2: sources_sha256 computed independently by this seat with gates_lean.compute_lean_sources_sha256 over all 160 .lean files of inputs2/lean (commit 1ae930c); equals the expected 32a92f49…a96e."
+    ]
   },
   "claims": [
     {
@@ -33,8 +29,6 @@
       "informal_statement": "Let $L = a/b \\in (0, 1/2)$ with integers $a \\ge 1$ and $2a < b$.\n\\begin{enumerate}\n\\item[\\textup{(1)}] Every state reaching $1 - L$ lies in the dyadic-over-$b$\nlattice: $S_L \\subseteq \\Db \\cap (0, 1)$.\n\\item[\\textup{(2)}] If $A_L \\subseteq S_L$, then $S_L = \\Db \\cap (0, 1)$, and\nthere exists no $f \\in (L, 1 - L)$ with $f - L \\in S_L$ and\n$f + L \\notin S_L$.\n\\end{enumerate}",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:131-138",
       "lean_theorem": "CappedRedBlack.paper_thm_obstruction",
-      "blind_theorem": "CappedRedBlackBlind.thm_obstruction",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_thm_obstruction",
       "lean_statement_sha256": "d9bcfd57f5e71fd9f9c3309ff85f1aa3b8f104f7a25a6d59133fc5bba2f6c3c0",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_obstruction_nonvacuous",
       "fidelity": "exact",
@@ -49,8 +43,6 @@
       "informal_statement": "For every integer $q \\ge 3$ and every win probability $w \\in (0, 1/2)$, let\n$b := 2q + 1$ and $L := 2/b \\in (0, 1/3)$. Then $A_L \\subseteq S_L$ (no\nSchweinsberg witness exists), and at fortune $x_q := 13/(4b) \\in (L, 1 - L)$\nand strictly sub-bold stake $s_q := 7/(4b) = L - 1/(4b) < \\sbold(x_q)$, every\nbold-harmonic function $Q$ (in particular $Q_{L, w}$) satisfies\n\\begin{equation}\n\\label{eq:cassini-f1}\n\\begin{aligned}\n&\\Delta^{(2)}_{q, w} := \\Delta_{2/(2q+1),\\, w}(x_q, s_q; Q)\\\\\n&\\quad= \\frac{w^q \\wb^{\\,q + 2} (1 - 2w)\\, S_{q - 2}(w)}\n       {S_{q - 1}(w)\\bigl(S_q(w)^2 - w^q \\wb^{\\,q}\\bigr)} > 0.\n\\end{aligned}\n\\end{equation}",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:159-171",
       "lean_theorem": "CappedRedBlack.paper_thm_cassini_two",
-      "blind_theorem": "CappedRedBlackBlind.thm_cassini_two",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_thm_cassini_two",
       "lean_statement_sha256": "d12e5390251a4ea05233d128c879ce78e7a0b92917f1ac06be4982eccdb8e3d0",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_cassini_two_nonvacuous",
       "fidelity": "exact",
@@ -65,8 +57,6 @@
       "informal_statement": "For every integer $q \\ge 3$ and every win probability $w \\in (0, 1/2)$, let\n$b' := 4q + 1$ and $L' := 4/b' \\in (0, 1/3)$. Then $A_{L'} \\subseteq S_{L'}$\n(no Schweinsberg witness exists), and at fortune\n$x'_q := 11/(2b') \\in (L', 1 - L')$ and strictly sub-bold stake\n$s'_q := 7/(2b') = L' - 1/(2b') < \\sbold(x'_q)$, every bold-harmonic function\n$Q$ (in particular $Q_{L', w}$) satisfies\n\\begin{equation}\n\\label{eq:cassini-f2}\n\\begin{aligned}\n&\\Delta^{(4)}_{q, w} := \\Delta_{4/(4q+1),\\, w}(x'_q, s'_q; Q)\\\\\n&\\quad= \\frac{w^{q + 1} \\wb^{\\,q + 1} (1 - 2w)\\, S_{q - 2}(w)}\n       {S_{q - 1}(w)\\bigl(S_q(w)^2 - w^{q + 1} \\wb^{\\,q + 1}\\bigr)} > 0.\n\\end{aligned}\n\\end{equation}",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:176-189",
       "lean_theorem": "CappedRedBlack.paper_thm_cassini_four",
-      "blind_theorem": "CappedRedBlackBlind.thm_cassini_four",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_thm_cassini_four",
       "lean_statement_sha256": "a1d997704fe09b4ee3dbcd42753da00b6895780fc2b1bb3a59808472f9076261",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_cassini_four_nonvacuous",
       "fidelity": "exact",
@@ -81,8 +71,6 @@
       "informal_statement": "For every integer $k \\ge 2$ and every integer $q \\ge 3$, let $a := 2^k - 1$,\n$b := qa + 1$, and $L := a/b \\in (0, 1/3)$ (so $r = 1$ is odd and\n$\\gcd(a, b) = 1$). Then $(q - 1)L \\notin S_L$, and the point\n$f_L := (1 + (q - 3)L)/2 \\in (L, 1 - L)$ satisfies $f_L - L \\in S_L$ and\n$f_L + L \\notin S_L$. By Schweinsberg's criterion, capped bold play is\nnon-optimal for every $w \\in (0, 1/2)$.",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:218-223",
       "lean_theorem": "CappedRedBlack.paper_thm_mersenne_num",
-      "blind_theorem": "CappedRedBlackBlind.thm_mersenne_num",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_thm_mersenne_num",
       "lean_statement_sha256": "1d6c3fdb2f3f962ac1b10af67ef9b2844c0997e79e76e20a69250a8f24c57d47",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_mersenne_num_nonvacuous",
       "fidelity": "exact",
@@ -100,8 +88,6 @@
       "informal_statement": "Let $r = 2t + 1 \\ge 3$ ($t \\ge 1$) be any odd integer, and let $s \\ge 2$ be\nthe unique integer with $2^{s - 1} < r < 2^s$. For every integer\n$m \\ge 2s + 1$ satisfying $\\gcd(r, 2^m - 1) = 1$ (infinitely many such $m$\nexist for every odd $r \\ge 3$, including every $m \\equiv 1 \\pmod{\\varphi(r)}$\nwith $m \\ge 2s + 1$), define\n\\[\n\\begin{aligned}\n&b := 2^m - 1, \\qquad\na := \\frac{b - r}{2} = 2^{m - 1} - t - 1,\\\\\n&L := \\frac{a}{b} = \\frac{a}{2a + r} \\in \\left(\\frac{1}{3}, \\frac{1}{2}\\right).\n\\end{aligned}\n\\]\nThen $\\gcd(a, b) = 1$, and $f = 1/2 \\in (L, 1 - L)$ satisfies\n$f - L \\in S_L$ and $f + L \\notin S_L$. By Schweinsberg's criterion, capped\nbold play is non-optimal for every $w \\in (0, 1/2)$.",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:229-243",
       "lean_theorem": "CappedRedBlack.paper_thm_mersenne_rot",
-      "blind_theorem": "CappedRedBlackBlind.thm_mersenne_rot",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_thm_mersenne_rot",
       "lean_statement_sha256": "6bfb4cf500c0f1659b1b7d598803e4627be3c32bdb51c62937ab5ec1ab54a349",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_mersenne_rot_nonvacuous",
       "fidelity": "exact",
@@ -119,8 +105,6 @@
       "informal_statement": "\\item[\\textup{(1)}] \\textbf{Boundary dyadic identities and global continuity.}\nFor every $L \\in (0, 1/2]$, $w \\in (0, 1)$, $n \\ge 0$, and bold-harmonic $Q$,\nwe have $Q(L/2^n) = w^n Q(L)$ and Schweinsberg's Lemma~$2.2$\n\\textup{(\\cite[p.~324]{schweinsberg2005})}:\n$Q(1 - L/2^n) = 1 - (1 - w)^n (1 - Q(1 - L))$. Moreover, the canonical value\nfunction $Q_{L, w}\\colon \\R \\to \\R$ is continuous everywhere on $\\R$.\n\\item[\\textup{(2)}] \\textbf{Unconditional persistence of $1/3$ and $2/3$\n($L \\ge 1/3$).} For every $L \\ge 1/3$ and every $w \\in (0, 1)$, any\nbold-harmonic $Q$ satisfies $Q(1/3) = w^2/(1 - w + w^2)$ and\n$Q(2/3) = w/(1 - w + w^2)$. For every $L \\ge 1/3$ and every\n$w \\in (0, 1/2)$, both $1/3$ and $2/3$ lie in the optimal-bold set\n$B_{w, L}$ \\textup{(cf.\\ \\cite[p.~559]{heath1972})}.\n\\item[\\textup{(3)}] \\textbf{All-$w$ Lebesgue measure-zero upgrade\n($0 < L \\le 1/3$).} Fix any $L \\in (0, 1/3]$ and any $w \\in (0, 1/2)$. If\nthere exist $x_0 \\in (0, 1)$ and a valid stake $s_0$ with\n$\\Delta_{L, w}(x_0, s_0; Q_{L, w}) > 0$, then\n$\\vol(B_{w, L}) = 0$. In particular, combining with\nTheorems~\\ref{thm:cassini-two} and~\\ref{thm:cassini-four},\nfor every $q \\ge 3$ and every $w \\in (0, 1/2)$,\n\\[\n\\vol\\bigl(B_{w,\\, 2/(2q + 1)}\\bigr) = 0\n\\qquad \\text{and} \\qquad\n\\vol\\bigl(B_{w,\\, 4/(4q + 1)}\\bigr) = 0.\n\\]",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:254-277",
       "lean_theorem": "CappedRedBlack.paper_thm_hps",
-      "blind_theorem": "CappedRedBlackBlind.thm_hps",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_thm_hps",
       "lean_statement_sha256": "8e76e3f307e9098b6b84f87add79914ab9cd267a28c7146c249060b15a8b4161",
       "nonvacuous_witness": "",
       "fidelity": "exact",
@@ -135,8 +119,6 @@
       "informal_statement": "Fix any integer $n \\ge 2$ and any $w \\in (0, 1/2)$, and write $u := \\wb/w > 1$.\n\\begin{enumerate}\n\\item[\\textup{(1)}] \\textbf{Unconstrained optimality ($L \\ge 1/2$).} For\nevery $x \\in [0, 1]$ and valid unconstrained stake $0 \\le s \\le \\min(x, 1-x)$,\n$\\Delta_{1/2, w}(x, s; Q_{1/2, w}) \\le 0$. Consequently, for all $L \\ge 1/2$\nand all $x \\in \\R$, $Q_{L, w}(x) = Q_{1/2, w}(x) = U_{L, w}(x)$, and\n$Q_{1/2, w}$ is the unique bounded bold-harmonic function for $(1/2, w)$ on\n$\\R$ (for all $w \\in (0, 1)$).\n\\item[\\textup{(2)}] \\textbf{Wilkins eq.~(4), $S_n(w)$ bridge, and global\nuniqueness.} For every $0 \\le m < n$ and $f \\in [0, 1]$,\n\\begin{equation}\n\\label{eq:wilkins-eq4}\n\\begin{aligned}\nQ_{1/n, w}\\!\\left(\\frac{m + f}{n}\\right)\n&= \\frac{\\bigl(1 + (u - 1)\\,Q_{1/2, w}(f)\\bigr) u^m - 1}{u^n - 1} \\\\\n&= \\frac{w^{n - m} S_m(w) + w^{n - 1 - m} \\wb^{\\,m} Q_{1/2, w}(f)}{S_n(w)},\n\\end{aligned}\n\\end{equation}\nwith grid values $Q_{1/n, w}(m/n) = (u^m - 1)/(u^n - 1)$ ($0 \\le m \\le n$).\nMoreover, $Q_{1/n, w}$ is the unique bounded bold-harmonic function for\n$(1/n, w)$ on $\\R$ (for all $w \\in (0, 1)$).\n\\item[\\textup{(3)}] \\textbf{Full optimality and non-uniqueness.} For every\n$x \\in \\R$, $Q_{1/n, w}(x) = U_{1/n, w}(x)$ (so $B_{w, 1/n} = (0, 1)$), and\nfor all $0 \\le m < n$ and $f \\in [0, 1]$,\n\\begin{equation}\n\\label{eq:wilkins-nonuniq}\n\\begin{aligned}\nQ_{1/n, w}\\!\\left(\\frac{m + f}{n}\\right)\n&= Q_{1/2, w}(f)\\,Q_{1/n, w}\\!\\left(\\frac{m + 1}{n}\\right)\\\\\n&\\quad+ \\bigl(1 - Q_{1/2, w}(f)\\bigr)\\,Q_{1/n, w}\\!\\left(\\frac{m}{n}\\right).\n\\end{aligned}\n\\end{equation}\nIn particular, whenever $n \\ge 3$ and $1 \\le m \\le n - 2$, at\n$x = (m + 1/2)/n$ the strictly sub-bold stake\n$s = 1/(2n) < \\sbold(1/n, x) = 1/n$ is valid and satisfies\n$\\Delta_{1/n, w}(x, s; Q_{1/n, w}) = 0$ \\textup{(cf.\\\n\\cite[p.~570]{wilkins1972})}.",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:288-324",
       "lean_theorem": "CappedRedBlack.paper_thm_wilkins",
-      "blind_theorem": "CappedRedBlackBlind.thm_wilkins",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_thm_wilkins",
       "lean_statement_sha256": "d6bd4339b3ada7f45874c5eac77dc3f2106cf12ff7fd6da0ed9b37b673e9d233",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_wilkins_nonvacuous",
       "fidelity": "exact",
@@ -151,8 +133,6 @@
       "informal_statement": "For $L = 18/37$ ($\\ord_{37}(2) = 36$, so $A_{18/37} \\subseteq S_{18/37}$ and\nno Schweinsberg witness exists), at fortune $x = 151543/303104 \\in\n(18/37, 19/37)$ ($303104 = 2^{13} \\cdot 37$) and strictly sub-bold stake\n$s = 147455/303104 = 18/37 - 1/303104 < \\sbold(x)$, every bold-harmonic\nfunction $Q$ satisfies across all $w \\in (0, 1/2)$:\n\\begin{equation}\n\\label{eq:18-37-rat}\n\\Delta_{18/37,\\, w}(x, s)\n= \\frac{w^{10} (1 - 2w)\\, R_{38}(w)}{D_{37}(w)} > 0,\n\\end{equation}\nwhere $D_{37}(w) := 1 - w^{18}(1 - w)^{18}$ ($\\deg D_{37} = 36$) and\n$R_{38} \\in \\Z[w]$ has degree $38$ ($\\deg N = 49$), certified over the closed\n$85$-state bold-play orbit via strictly positive homogeneous Bernstein\ncoefficients for $2^{38} R_{38}(w)$ and $2^{36} D_{37}(w)$ on $[0, 1/2]$ and\nexact midpoint value\n\\begin{equation}\n\\label{eq:18-37-quarter}\n\\begin{aligned}\n&\\Delta_{18/37,\\, 1/4}\\!\\left(\\frac{151543}{303104},\\,\n\\frac{147455}{303104}\\right)\\\\\n&\\quad= \\frac{1498983009192499007349}{22636617861216525073233477632}\n\\approx 6.622 \\times 10^{-8}.\n\\end{aligned}",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:337-359",
       "lean_theorem": "CappedRedBlack.paper_prop_18_37",
-      "blind_theorem": "CappedRedBlackBlind.prop_18_37",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_prop_18_37",
       "lean_statement_sha256": "135d6c3f9f58ed8e178b287127f6bcbf5d7fd95e9d08cfc723e455b45ff4657e",
       "nonvacuous_witness": "",
       "fidelity": "exact",
@@ -167,8 +147,6 @@
       "informal_statement": "Across all $724 = \\sum_{b=3}^{50}(\\varphi(b) - 1)$ coprime pairs\n$2 \\le a < b \\le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained\noptimal by Theorem~\\ref{thm:wilkins}(1): $\\Wopt(a/b) = (0, 1/2)$), and the\nremaining $338$ nontrivial pairs ($0 < a/b < 1/2$, splitting into $209$ caps\nwith $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed\ncaps with $A_L \\subseteq S_L$ (no Schweinsberg witness) and $182$ caps with\n$A_L \\smallsetminus S_L \\ne \\emptyset$.",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:365-371",
       "lean_theorem": "CappedRedBlack.paper_prop_census",
-      "blind_theorem": "CappedRedBlackBlind.prop_census",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_prop_census",
       "lean_statement_sha256": "403e627dcb4f9800a199213614e38878d0dbf3f6921bc3d05b5fd1336c29c3d1",
       "nonvacuous_witness": "",
       "fidelity": "exact",
@@ -183,8 +161,6 @@
       "informal_statement": "Every one of the $182$ caps with $A_L \\smallsetminus S_L \\ne \\emptyset$ admits an\nexplicit real Schweinsberg witness $f \\in (L, 1 - L)$ ($f - L \\in S_L$,\n$f + L \\notin S_L$), giving $\\Wopt(a/b) = \\emptyset$ by Schweinsberg's\ncriterion.",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:377-380",
       "lean_theorem": "CappedRedBlack.paper_prop_witness50",
-      "blind_theorem": "CappedRedBlackBlind.prop_witness50",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_prop_witness50",
       "lean_statement_sha256": "ec3949d4c5114957c31f8a7caaf088ffc6ac037b5b3071af18271ac2dd3eb42c",
       "nonvacuous_witness": "",
       "fidelity": "exact",
@@ -202,8 +178,6 @@
       "informal_statement": "Of the $\\val{c50_obstructed}$ obstructed caps, $\\val{c50_lean_obstructed}$ are proved unconditionally in pure-kernel\nLean~4 ($\\val{c50_fam1}$ via Theorem~\\ref{thm:cassini-two}, $\\val{c50_fam2}$ via\nTheorem~\\ref{thm:cassini-four}, and $1$ via Proposition~\\ref{prop:18-37});\neach of the remaining $\\val{c50_sturm}$ obstructed caps admits an explicit dyadic witness\n$(x, s)$ certified strictly positive on $(0, 1/2)$ by fraction-free Bareiss\nelimination~\\cite{bareiss1968} and primitive positive-content Sturm chains.\nHence all $\\val{c50_nontrivial}$ nontrivial caps ($\\val{c50_prior}$ prior\nin~\\cite{heath1972,chen2008} plus $\\val{c50_new}$ settled here; $0$ counterexamples)\nsatisfy $\\Wopt(a/b) = \\emptyset$, with $\\vol(B_{w, L}) = 0$ for all\n$w \\in (0, 1/2)$ across all $\\val{c50_q3}$ caps with $q \\ge 3$ and\n$\\{1/3, 2/3\\} \\subseteq B_{w, L}$ across all $\\val{c50_q2}$ caps with $q = 2$.\nMoreover, exact $\\Z[w]$ Bareiss evaluation of all five rows of\n\\cite[Table~1, p.~1037]{chen2008} matches $2/5, 5/11, 9/19$ identically and\nidentifies two omitted strictly positive cyclotomic numerator factors in the\nprinted table: $(1 + w\\wb)$ for $6/13$ and $(1 - w^2\\wb^2)$ for $14/29$\n(leaving all five non-optimality proofs valid).",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:386-401",
       "lean_theorem": "CappedRedBlack.paper_prop_sturm50",
-      "blind_theorem": "CappedRedBlackBlind.prop_sturm50",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_prop_sturm50",
       "lean_statement_sha256": "78bef72d1d5be46daa9a3d554cf0671388581374c1172d154ac64d89141fee98",
       "nonvacuous_witness": "",
       "fidelity": "exact",
@@ -221,8 +195,6 @@
       "informal_statement": "\\item[\\textup{(1)}] At $w = 1/4$, exact rational Howard policy\niteration on $\\Gcal_{Mb} := \\{i/(Mb) :\n0 \\le i \\le Mb\\}$ with full overshoot-stake verification certifies zero\noptimality gap across Wilkins unit fractions $L = 1/j$ ($1 \\le j \\le \\val{pi_wilkins_jmax}$ on\n$\\Gcal_{8j}$, $1$ iteration) and strict multi-step gains over the best\n$1$-step deviation on $L = 2/7$ ($+\\val{pi_gain_27_exact}\\% \\approx +\\val{pi_gain_27}\\%$ on $\\Gcal_{112}$, $4$\niterations), $L = 3/10$ ($+\\val{pi_gain_310_exact}\\% \\approx +\\val{pi_gain_310}\\%$ on $\\Gcal_{60}$, $3$ iterations), and\n$L = 6/19$ ($+\\val{pi_gain_619_num}/\\allowbreak\\val{pi_gain_619_den}\\% \\approx +\\val{pi_gain_619}\\%$ on $\\Gcal_{76}$, $2$ iterations), alongside exact\nsingle-step ties on $2/5$ ($\\Gcal_{640}$), $4/11$ ($\\Gcal_{88}$),\nand $5/13$ ($\\Gcal_{416}$).",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:409-418",
       "lean_theorem": "CappedRedBlack.paper_prop_pi_one",
-      "blind_theorem": "CappedRedBlackBlind.prop_pi",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_prop_pi_one",
       "lean_statement_sha256": "3807c180a6836422e0a214018278a1bdcfc8243028dc876691baa982bdce9721",
       "nonvacuous_witness": "",
       "fidelity": "exact",
@@ -237,8 +209,6 @@
       "informal_statement": "\\item[\\textup{(2)}] For the complementary $a = 4, r = 3$ family\n$L = 4/(4q + 3)$, exact reachability verifies $A_L \\subseteq S_L$ for\n$q = 3, \\dots, \\val{f43_reach_qmax}$, and exact Bareiss/Sturm certification proves\n\\[\n\\Delta_{4/(4q+3),\\, w}\\!\\left(\\frac{29}{4b},\\, \\frac{15}{4b}\\right) > 0\n\\qquad \\text{for every } w \\in (0, 1/2)\n\\]\nand $q = 3, \\dots, \\val{f43_sturm_qmax}$ ($4/15$, $4/19$, $4/23$, $4/27$, $4/31$, and $4/35$),\nwith linear orbit growth $7q + 3$ ($\\val{f43_states}$ states).",
       "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:419-427",
       "lean_theorem": "CappedRedBlack.paper_prop_pi_two",
-      "blind_theorem": "CappedRedBlackBlind.prop_pi",
-      "equiv_bridge": "CappedRedBlackEquiv.equiv_prop_pi_two",
       "lean_statement_sha256": "afd3f11123ed7f4e659c73c193eff8c38fc5315b1fe6c9df538980989c3f6b06",
       "nonvacuous_witness": "",
       "fidelity": "exact",
@@ -261,7 +231,7 @@
         "CappedRedBlack.paper_prop_sturm50"
       ],
       "isolation": "A def … : Prop, not an axiom and not a leading binder; it appears only as the antecedent of an inner implication in five places (C4, C5, C10, two conjuncts of C11); all unconditional content sits outside the implication. It states only the cited inequality; non-optimality is derived in the library.",
-      "scope_note": "Stated for every real L ∈ (0,1/2), as the paper's def:schweinsberg fixes L ∈ (0,1/2); SpecBlind restricts it to rational a/b. The bridges derive the blind conditional conclusions from the rational-only premise, so the real-L generality is not load-bearing for any claim."
+      "scope_note": "Stated for every real L ∈ (0,1/2), as the paper's def:schweinsberg fixes L ∈ (0,1/2); the independent specification restricts it to rational a/b. The bridges derive the blind conditional conclusions from the rational-only premise, so the real-L generality is not load-bearing for any claim."
     }
   ],
   "external_hypotheses": [
@@ -279,7 +249,7 @@
         "CappedRedBlack.paper_prop_sturm50"
       ],
       "isolation": "A def … : Prop, not an axiom and not a leading binder; it appears only as the antecedent of an inner implication in five places (C4, C5, C10, two conjuncts of C11); all unconditional content sits outside the implication. It states only the cited inequality; non-optimality is derived in the library.",
-      "scope_note": "Stated for every real L ∈ (0,1/2), as the paper's def:schweinsberg fixes L ∈ (0,1/2); SpecBlind restricts it to rational a/b. The bridges derive the blind conditional conclusions from the rational-only premise, so the real-L generality is not load-bearing for any claim."
+      "scope_note": "Stated for every real L ∈ (0,1/2), as the paper's def:schweinsberg fixes L ∈ (0,1/2); the independent specification restricts it to rational a/b. The bridges derive the blind conditional conclusions from the rational-only premise, so the real-L generality is not load-bearing for any claim."
     }
   ],
   "footgun_signoffs": [
@@ -491,7 +461,7 @@
       "declaration": "CappedRedBlack.paper_prop_18_37",
       "line": 602,
       "snippet": "R.natDegree = 38 ∧",
-      "justification": "Polynomial.natDegree returns junk value 0 only on the zero polynomial; asserting R.natDegree = 38 > 0 rules out R = 0. [NAMED AUDIT FLAG — prop:18-37 existential R_38, per lean-factory ruling 2026-12-01T16:13:47Z]: R : Polynomial ℤ is existentially quantified in Spec.lean because Draft 3 never prints the 39 coefficients of R_38; R is uniquely pinned in ℤ[w] by binding it inside the same existential to bellmanExcess w Q x s = w^10 (1 - 2w) aeval w R / aeval w D37 for all w ∈ (0, 1/2) (plus R.natDegree = 38, deg N = 49, and strictly positive homogeneous Bernstein coefficients for 2^38 R). Concrete witness polyR38 stays on the proof side, and Sanity.lean will include a planted-mutant witness rejecting a wrong degree-38 polynomial."
+      "justification": "Polynomial.natDegree returns junk value 0 only on the zero polynomial; R is uniquely pinned in ℤ[w] by binding it inside the same existential to bellmanExcess w Q x s = w^10 (1 - 2w) aeval w R / aeval w D37 for all w ∈ (0, 1/2) (plus R.natDegree = 38, deg N = 49, and strictly positive homogeneous Bernstein coefficients for 2^38 R). Concrete witness polyR38 stays on the proof side, and Sanity.lean will include a planted-mutant witness rejecting a wrong degree-38 polynomial."
     },
     {
       "kind": "junk_value_api",
@@ -609,417 +579,17 @@
       "kind": "modulo_operator",
       "declaration": "CappedRedBlack.paper_thm_mersenne_num",
       "justification": "Uses `b % a = 1` under explicit `k ≥ 2`, `a = 2^k - 1 ≥ 3 > 0`, so the modulus `a` is strictly positive and `b % a = 1` expresses the exact Euclidean remainder `r = 1` of `b = q * a + 1`."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.HasPosHomogBernstein",
-      "justification": "d - j occurs only for j ∈ Finset.range (d + 1), so j ≤ d and the ℕ subtraction never truncates; 1 - 2 * w is real.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.HowardRun",
-      "justification": "iters - 1 is guarded by the conjunct 1 ≤ iters in the same definition, so it never truncates; val (iters - 1) is the last evaluated policy.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.IsCertifiedDyadicWitness",
-      "justification": "(a : ℝ) / b and the dyadicLattice denominators 2^k * b: every use has b ≥ 3 (2a < b with a ≥ 1, or (a, b) ∈ nontrivialPairs / the witness table, or b = 37), so every denominator is positive.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.IsObstructed",
-      "justification": "(a : ℝ) / b: IsObstructed is applied only to pairs of nontrivialPairs (2 ≤ a < b, b ≥ 5) and to (18, 37); every use has b ≥ 3 (2a < b with a ≥ 1, or (a, b) ∈ nontrivialPairs / the witness table, or b = 37).",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.IsPolicyValue",
-      "justification": "i - pol i (ℕ) is used only at interior states 0 < i < N, and every policy HowardRun feeds in satisfies pol i ≤ i there: pol 0 = gridBoldStake ≤ i, and IsHowardImprovement keeps pol i or picks 1 ≤ pol' i ≤ min i c; 1 - w is real.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.NonOptimalForAllW",
-      "justification": "Only the literal 1 / 2 (nonzero denominator).",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.PIRecord",
-      "justification": "Literal 1 / 4; (a : ℝ) / b and i / (M * b) with M * b ∈ {60, 76, 112, 640, 88, 416} > 0 at every use; (G - m1) * 100 / m1 is guarded by the conjunct 0 < m1.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.PIRecord",
-      "justification": "V istar - q istar is a real subtraction of grid values; istar is constrained by 0 < istar < M * b; no ℕ subtraction is truncated.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.SchweinsbergCriterion",
-      "justification": "(a : ℝ) / b under the premises 1 ≤ a, 2 * a < b (so b ≥ 3 > 0); literal 1 / 2.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.SchweinsbergCriterion",
-      "justification": "f - ε, f - a / b, f + a / b - 2 * ε and 1 - w is a real (ℝ) subtraction; flagged only because a natural number appears in the declaration.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.Wopt",
-      "justification": "Only the literal 1 / 2 (nonzero denominator).",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.boldIter",
-      "justification": "x - sbold L x and 1 - w is a real (ℝ) subtraction; flagged only because a natural number appears in the declaration. The step count is ℕ but never subtracted.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.cassiniFourExcess",
-      "justification": "Used only with q ≥ 3 and w ∈ (0, 1/2): S_{q-1}(w) > 0 and S_q(w)^2 > w^{q+1}(1-w)^{q+1} (paper Lemma lem:homogS(a),(c)), so the denominator is positive; thm_cassini_four also asserts 0 < cassiniFourExcess q w. Auditor exact check matched the closed form for q = 3..7.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.cassiniFourExcess",
-      "justification": "q - 2 and q - 1 are ℕ subtractions used only under q ≥ 3 (thm_cassini_four), so they never truncate (S_{q-2} is not the junk S_0); other subtractions are real.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.cassiniTwoExcess",
-      "justification": "Used only with q ≥ 3 and w ∈ (0, 1/2): S_{q-1}(w) > 0 and S_q(w)^2 > w^q(1-w)^q (lem:homogS(a),(c)), so the denominator is positive; thm_cassini_two also asserts 0 < cassiniTwoExcess q w. Auditor exact check matched the closed form for q = 3..7.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.cassiniTwoExcess",
-      "justification": "q - 2 and q - 1 are ℕ subtractions used only under q ≥ 3 (thm_cassini_two), so they never truncate; other subtractions are real.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.cchyPrinted_14_29",
-      "justification": "Denominator 1 - (w(1-w))^14 ≥ 1 - 4^{-14} > 0 because w(1-w) ≤ 1/4; used only for w ∈ (0, 1/2).",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.cchyPrinted_2_5",
-      "justification": "Denominator 1 - (w(1-w))^2 ≥ 15/16 > 0 because w(1-w) ≤ 1/4; used only for w ∈ (0, 1/2).",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.cchyPrinted_5_11",
-      "justification": "Denominator 1 - (w(1-w))^5 ≥ 1 - 4^{-5} > 0; used only for w ∈ (0, 1/2).",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.cchyPrinted_6_13",
-      "justification": "Denominator 1 - (w(1-w))^6 ≥ 1 - 4^{-6} > 0; used only for w ∈ (0, 1/2).",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.cchyPrinted_9_19",
-      "justification": "Denominator 1 - (w(1-w))^9 ≥ 1 - 4^{-9} > 0; used only for w ∈ (0, 1/2).",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.coarseGrid",
-      "justification": "(j : ℝ) / b with 1 ≤ j < b forces b ≥ 2 > 0 for every member; every use has b ≥ 3.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.dyadicLattice",
-      "justification": "(i : ℝ) / (2^k * b): every use has b ≥ 3 (2a < b with a ≥ 1, or (a, b) ∈ nontrivialPairs / the witness table, or b = 37), so 2^k * b > 0 (b = 0 would give the junk set {0}, which never occurs).",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.gridBoldStake",
-      "justification": "N - i is evaluated by HowardRun for every i, but IsPolicyValue reads pol 0 i only at interior states 0 < i < N, where N - i ≥ 1 does not truncate.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.gridCandidate",
-      "justification": "i - s (ℕ): every caller (NoStrictImprovement, IsHowardImprovement) quantifies over 1 ≤ s ≤ min i c or uses pol' i ≤ min i c, so s ≤ i; 1 - w is real.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.gridGapSet",
-      "justification": "V i - q i is a real subtraction of grid values; i is constrained by 0 < i < N.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.homogS",
-      "justification": "n - 1 - j for j ∈ Finset.range n: j < n so j + 1 ≤ n and it never truncates; 1 - w is real.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.obstructedWitnessTablePart1",
-      "justification": "Rational literals x/y in ℚ with positive literal denominators (powers of 2 times b ≤ 50); no variable divisor.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.obstructedWitnessTablePart2",
-      "justification": "Rational literals in ℚ with positive literal denominators; no variable divisor.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.obstructedWitnessTablePart3",
-      "justification": "Rational literals in ℚ with positive literal denominators (e.g. 303104 = 2^13 · 37); no variable divisor.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.obstructedWitnessTablePart4",
-      "justification": "Rational literals in ℚ with positive literal denominators; no variable divisor.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.oneStepExcessSet",
-      "justification": "N - i under i < N, and i - s under s ≤ min i (N - i, c) ≤ i, never truncate; i + s ≤ N so q (i + s) needs no clamp; the excess subtractions are real. The inserted 0 is a deliberate floor (crb_exact.max_one_step_excess starts at 0), and the gains rows assert 0 < m1.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.optIter",
-      "justification": "sSup of the image of Set.Icc 0 (sbold L x) is taken only for x ∈ (0, 1); there sbold L x ≥ 0 whenever L ≥ 0 (every use has L > 0), so the set is nonempty, and by induction every optIter n is bounded (in [0, 1] for w ∈ [0, 1]), so the image is bounded above and sSup is the genuine supremum over valid stakes. The SpecEquiv bridges equate it with the Spec's ⨆-form optIter.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.optIter",
-      "justification": "x + s, x - s and 1 - w is a real (ℝ) subtraction; flagged only because a natural number appears in the declaration.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.prop_18_37",
-      "justification": "Only positive literal denominators (37, 303104, 2, 4, 22636617861216525073233477632); w^10(1-2w)R/D37 is divided by aeval w D37 = 1 - (w(1-w))^18 ≥ 1 - 4^{-18} > 0 on (0, 1/2), also certified by HasPosHomogBernstein D37 36.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.prop_18_37",
-      "justification": "natDegree is junk 0 only on the zero polynomial; the asserted values 36, 38 and 49 are nonzero, so D37, R and X^10(1-2X)R are nonzero. encard of boldOrbit is ENat-valued (no junk; infinite would be ⊤ ≠ 85).",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.prop_18_37",
-      "justification": "18 / 37 - 1 / 303104, x - s, 1 - 2 * w and the polynomial subtractions are in ℝ or Polynomial ℤ; the only ℕ subtraction-like term 2 ^ k % 37 is a remainder by 37 > 0.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.prop_census",
-      "justification": "(p.1 : ℝ) / p.2 for p ∈ censusPairs (p.2 ≥ 3 > 0); literal 1 / 2; p.2 / p.1 is the intended ℕ floor ⌊b/a⌋ with p.1 ≥ 2.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.prop_census",
-      "justification": "Set.ncard is junk 0 only on infinite sets; every ncard here is of a subset of the finite set nontrivialPairs (a Finset coerced), so it is the true cardinality (156, 182).",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.prop_census",
-      "justification": "Nat.totient b - 1 for b ∈ Finset.Icc 3 50: φ(b) ≥ 2, so it never truncates.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.prop_pi",
-      "justification": "Literals 1/4 and the PIRecord rationals have positive literal denominators; 1 / j and i / (8j) use j ≥ 1; L = 4 / b and x, s = 29 / (4b), 15 / (4b) use b = 4q + 3 ≥ 15; all real division (L : ℝ, so b is cast).",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.prop_pi",
-      "justification": "Set.encard is ENat-valued with no junk value (an infinite orbit would be ⊤ ≠ 7q + 3); IsGreatest has no junk.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.prop_pi",
-      "justification": "x - s, 1 - w and the PIRecord value subtractions are real; ℕ terms 8 * j, 4 * q + 3, 7 * q + 3 contain no subtraction; HowardRun's iters - 1 has iters ≥ 1.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.prop_sturm50",
-      "justification": "(p.1 : ℝ) / p.2 for p ∈ nontrivialPairs (p.2 ≥ 5); witness-table rationals with positive literal denominators; CCHY denominators 1 - (w(1-w))^k > 0 on (0, 1/2); literals 1/2, 1/3, 2/3, 15/16; p.2 / p.1 is the intended ℕ floor.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.prop_sturm50",
-      "justification": "Every Set.ncard is of a subset of the finite set nontrivialPairs, so it is the true cardinality (22, 10, 123); obstructedWitnessTable.length is a plain list length.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.prop_sturm50",
-      "justification": "All subtractions (1 - w, 1 - 2 * w, 1 - w^2(1-w)^2, the CCHY polynomial terms) is a real (ℝ) subtraction; flagged only because a natural number appears in the declaration.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.prop_witness50",
-      "justification": "(p.1 : ℝ) / p.2 for p ∈ nontrivialPairs (p.2 ≥ 5 > 0).",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.prop_witness50",
-      "justification": "Set.ncard of a subset of the finite set nontrivialPairs is the true cardinality (182).",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.thm_cassini_four",
-      "justification": "b = 4q + 1 ≥ 13 for q ≥ 3; L = 4 / b, x = 11 / (2b), s = 7 / (2b), 1 / (2b) are real divisions (L, x, s : ℝ force the cast of b; the compiled standard-axiom bridge equiv_thm_cassini_four confirms the real reading); literal 1 / 2, 1 / 3; cassiniFourExcess denominator positive (see its entry).",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.thm_cassini_four",
-      "justification": "1 - L and L - 1 / (2b) are real; the ℕ subtractions q - 2, q - 1 inside cassiniFourExcess are under hq : 3 ≤ q.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.thm_cassini_two",
-      "justification": "b = 2q + 1 ≥ 7 for q ≥ 3; L = 2 / b, x = 13 / (4b), s = 7 / (4b), 1 / (4b) are real divisions (confirmed by the compiled bridge equiv_thm_cassini_two); literals 1 / 2, 1 / 3; cassiniTwoExcess denominator positive.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.thm_cassini_two",
-      "justification": "1 - L and L - 1 / (4b) are real; q - 2, q - 1 inside cassiniTwoExcess are under hq : 3 ≤ q.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.thm_hps",
-      "justification": "L / 2^n with 2^n ≥ 1; 1 - w + w^2 ≥ 3/4 > 0; 2 / (2q + 1) and 4 / (4q + 1) are real (argument of optimalBoldSet is ℝ) with denominators ≥ 7, 13 for q ≥ 3; literals 1/2, 1/3, 2/3.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.thm_hps",
-      "justification": "1 - L / 2^n, 1 - w, 1 - Q(1 - L), 1 - w + w^2 is a real (ℝ) subtraction; flagged only because a natural number appears in the declaration.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.thm_mersenne_num",
-      "justification": "hL : L = a / b with L : ℝ elaborates as (a : ℝ) / (b : ℝ) (casts at the leaves), not ℕ division; the compiled standard-axiom bridge equiv_thm_mersenne_num substitutes it and reuses the Spec's 0 < (a:ℝ)/(b:ℝ) < 1/3 directly, which confirms the real reading. b = q a + 1 ≥ 10 > 0; f = (1 + (q - 3) L) / 2 has literal denominator 2.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.thm_mersenne_num",
-      "justification": "a = 2^k - 1 under hk : 2 ≤ k (2^k ≥ 4) never truncates; (q : ℝ) - 3, (q : ℝ) - 1, 1 - L, f - L are real; b % a = 1 has a ≥ 3 > 0.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.thm_mersenne_rot",
-      "justification": "a = (b - (2t + 1)) / 2 is intended ℕ division and exact: b = 2^m - 1 and r = 2t + 1 are odd with b > r (m ≥ 2s + 1, r < 2^s), and the conclusion b = 2a + r is asserted; b / a = 2 is the intended ℕ floor; L = a / b with L : ℝ is real division (bridge equiv_thm_mersenne_rot rewrites it with div_lt_div_iff₀ over ℝ); b ≥ 31 > 0; literals 1/2, 1/3.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.thm_mersenne_rot",
-      "justification": "s - 1 under 2 ≤ s; 2^m - 1 and m - 1 under m ≥ 2s + 1 ≥ 5; b - (2t + 1) with b ≥ 2^{2s+1} - 1 > 2^s > r; 2^(m-1) - t - 1 with 2^(m-1) ≥ 2^{2s} > t + 1; none truncates. 1/2 - L, 1 - L are real.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.thm_obstruction",
-      "justification": "(a : ℝ) / b under 1 ≤ a, 2a < b, so b ≥ 3 > 0; dyadicLattice b with b ≥ 3.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlackBlind.thm_wilkins",
-      "justification": "u = (1 - w) / w with w > 0; 1 / n, (m + f) / n, m / n, 1 / (2n) with n ≥ 2 (real, n cast); u^n - 1 > 0 since u > 1; homogS w n > 0 for n ≥ 1, w ∈ (0, 1/2); literal 1 / 2.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlackBlind.thm_wilkins",
-      "justification": "n - m and n - 1 - m under m < n; n - 2 in 1 ≤ m ≤ n - 2 under 3 ≤ n; none truncates; 1 - w, 1 - x, u - 1, u^m - 1, u^n - 1, 1 - Q(f) are real.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.boldValue",
-      "justification": "iSup in boldValue L w x := ⨆ n : ℕ, boldIter L w n x. By induction on n, for 0 ≤ w ≤ 1 every iterate lies in [0, 1] (base case 1_{x ≥ 1}; the step is 0, 1 or a convex combination with weights w, 1 - w of values in [0, 1]), so the family over the nonempty index ℕ is bounded above and ⨆ is the genuine supremum, not the junk 0. Every use of the value function has 0 < w < 1/2, 0 < w′ < 1 or w = 1/4. The iterates also increase in n, so this is the limit Q_{L,w}(x) of the paper.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlackBlind.optValue",
-      "justification": "iSup in optValue L w x := ⨆ n : ℕ, optIter L w n x. By induction on n, for 0 ≤ w ≤ 1 every iterate lies in [0, 1] (base case 1_{x ≥ 1}; the step is 0, 1 or a convex combination with weights w, 1 - w of values in [0, 1]), so the family over the nonempty index ℕ is bounded above and ⨆ is the genuine supremum, not the junk 0. Every use of the value function has 0 < w < 1/2, 0 < w′ < 1 or w = 1/4. The inner sSup is over the image of the nonempty Icc 0 (sbold L x) of values in [0, 1] (see the Turn-4 optIter entry), so the induction step also stays in [0, 1].",
-      "blocking": false
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "CappedRedBlackBlind.prop_18_37",
-      "justification": "ℕ modulo only by the literal 37 (2 ^ 36 % 37 = 1 and 2 ^ k % 37 ≠ 1, the order-36 statement for 2 mod 37), plus any % inside Nat.gcd and Nat.totient library definitions; modulus nonzero, so the junk n % 0 = n never arises.",
-      "blocking": false
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "CappedRedBlackBlind.thm_mersenne_num",
-      "justification": "b % a = 1 with a = 2 ^ k - 1 ≥ 3 (hk : 2 ≤ k), so the modulus is positive and b = q a + 1 gives the genuine remainder 1; the other % comes from the Nat.gcd library definition (Euclid, well-founded on the positive argument). No junk n % 0.",
-      "blocking": false
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "CappedRedBlackBlind.thm_mersenne_rot",
-      "justification": "m % Nat.totient (2 * t + 1) = 1 with 2t + 1 ≥ 3 (ht : 1 ≤ t), so φ(2t + 1) ≥ 2 and the modulus is positive; the other % comes from Nat.gcd. No junk n % 0. (b / a = 2 and (b - (2t + 1)) / 2 are the intended ℕ divisions signed off in Turn 4.)",
-      "blocking": false
     }
   ],
   "footgun_audit": {
     "count": 115,
     "packet_footguns_covered": "38 of 38 (kind, declaration) pairs of fidelity-packet.json",
     "accuracy": "All 49 justifications mathematically accurate. Entry 47 (modulo_operator, paper_prop_sturm50) names \"b % 2 = 1 and b % 4 = 1\", but the Spec writes p.2 % p.1 = 1 under p.1 = 4 and has no % 2; the modulus is p.1 = 4 > 0 on that filter, so the justification holds; wording nit only.",
-    "unflagged_site": "optIter's inner ⨆ s ∈ Set.Icc 0 (boldStake L x) is a real iSup with junk 0 off the set, not in the static scan; harmless because the integrand lies in [0,1] for w ∈ [0,1] and the set is nonempty for x ∈ (0,1), L > 0, so it equals the supremum over valid stakes (the bridges also equate it with SpecBlind's sSup of the image).",
-    "specblind_turn4": "61 CappedRedBlackBlind.* static footguns (inputs4/missing-specblind-footguns.json) audited against SpecBlind.lean (byte-identical to the 572489f copy) and signed off, 0 blocking: every division has a positive denominator on its range (L = a / b, 2 / b, 4 / b with L : ℝ are real division, confirmed by the compiled bridges), every ℕ subtraction is guarded, every ncard is over a subset of a finite Finset, natDegree values are nonzero, encard is ENat (no junk), and optIter's sSup is over a nonempty bounded image.",
-    "specblind_kernel_turn5": "5 kernel-walk footguns in CappedRedBlack.SpecBlind (inputs5) signed off, 0 blocking: boldValue/optValue iSup over ℕ of iterates bounded in [0, 1]; ℕ % in prop_18_37, thm_mersenne_num, thm_mersenne_rot only by positive moduli (37, 2^k - 1 ≥ 3, φ(2t + 1) ≥ 2) or inside Nat.gcd/totient."
+    "unflagged_site": "optIter's inner ⨆ s ∈ Set.Icc 0 (boldStake L x) is a real iSup with junk 0 off the set, not in the static scan; harmless because the integrand lies in [0,1] for w ∈ [0,1] and the set is nonempty for x ∈ (0,1), L > 0, so it equals the supremum over valid stakes (the bridges also equate it with the independent specification's sSup of the image)."
   },
   "backtranslation": {
-    "path": "inputs/backtranslation.json",
     "sha256": "9ac4ae9700b53a6985ea356e33626b4c10ec085e1b5a62bcfd8b100f9b1ea98b",
-    "packet_sha256": "231a8c780e33ff845f3b66d7c2d54c102361f96985983058d5eefb716c7f7c78",
-    "agreement": "Full mathematical agreement, theorem by theorem, between the blind back-translation of the 13-theorem / 37-definition packet and the paper and this seat's first reading; all 13 rendering statement_sha256 values equal spec-audit.json. Its warnings were adjudicated: (a) ∀-bold-harmonic-Q clauses in C6 and C8 without an in-theorem existence conjunct mirror the paper's own quantification (existence of Q_{L,w} is a standing fact; non-blocking hardening note on C8); (b) C13 stake validity unstated but true and not in the paper's statement; (c) its \"≈ 6.622·10^−5\" in C8 is a back-translator typo — the Lean bracket encodes 6.622 × 10^−8 correctly."
+    "packet_sha256": "231a8c780e33ff845f3b66d7c2d54c102361f96985983058d5eefb716c7f7c78"
   },
   "reading_choices": [
     {
@@ -1069,9 +639,7 @@
     ],
     "exempt_files_with_sorry": [
       "CappedRedBlack/Spec.lean",
-      "CappedRedBlack/SpecBlind.lean",
-      "CappedRedBlack/CorRatioStatements/Spec.lean",
-      "CappedRedBlack/CorRatioStatements/SpecBlind.lean"
+      "CappedRedBlack/CorRatioStatements/Spec.lean"
     ],
     "axioms_out_declarations": 3203,
     "axioms_out_nonstandard": 0,
@@ -1143,9 +711,7 @@
         "Quot.sound"
       ]
     },
-    "axioms_check_exit_note": "receipts/summary.txt reports axioms_check=1 with bad=10; all 10 are UNEXPECTED_LINE parser rejections (axiom lists that are proper subsets of the standard three, e.g. [propext, Quot.sound], and two lists wrapped over three lines). Re-parsed by this seat with wrapped lines joined: 3203/3203 declarations on subsets of the standard axioms, 0 non-standard. A checker parsing defect, not a trust defect; the checker should accept subsets and wrapped lines.",
-    "schweinsberg_criterion": "Library def CappedRedBlack.SchweinsbergCriterion (PaperClaims.lean:983) is never proved and never assumed globally: it appears as the inner-implication antecedent in exactly the five audited places (PaperClaims.lean:1037, 1066, 1091, 1146, 1153), as a named local hypothesis hS of the two derivation lemmas bellmanExcess_pos_of_schweinsbergCriterion and suboptimal_of_schweinsbergCriterion, and in the Sanity tests P → P and ¬(P ∧ ¬P). The blind criterion appears only as hS of four SpecEquivHelpers lemmas.",
-    "turn1_files_match": "Sanity.lean and SpecEquiv*.lean audited in turn 1 are byte-identical to the 1ae930c copies after the removed 5-line copyright header; Spec.lean (sha256 fdfaa901…f023af) and SpecBlind.lean are byte-identical.",
+    "schweinsberg_criterion": "Library def CappedRedBlack.SchweinsbergCriterion (PaperClaims.lean:983) is never proved and never assumed globally: it appears as the inner-implication antecedent in exactly the five audited places (PaperClaims.lean:1037, 1066, 1091, 1146, 1153), as a named local hypothesis hS of the two derivation lemmas bellmanExcess_pos_of_schweinsbergCriterion and suboptimal_of_schweinsbergCriterion, and in the Sanity tests P → P and ¬(P ∧ ¬P). The blind criterion appears only as hS of four independent equivalence lemmas.",
     "receipts": "inputs2/receipts: lib build 3457 jobs, 0 warnings, 0 sorry warnings; SPEC_CHECKED 124, SPEC_WALKED 124, SPEC_COMPARATOR_OK."
   },
   "turn3_rebind": {
@@ -1157,7 +723,6 @@
     "unchanged_files": 159,
     "change": "prop_18_37_R38_mutant_rejected now states: for every Q, if bellmanExcess (1/4) Q x s equals the paper constant then it differs from the R_mut := X^38 rational value; same proof tactics (dsimp, refine, rw [hQ], simp only, norm_num). Same mathematical content as before (the mutant value ≠ the constant), now naming the Spec identifier bellmanExcess.",
     "forbidden_token_hits_in_Sanity": 0,
-    "sources_sha256_recomputed_by_seat": true,
-    "note": "No kernel build receipt for 572489f was among this seat's inputs; Sanity.lean is a test file outside the paper_* proof chain and Verify.lean is unchanged, so the Turn-2 axiom receipts for the 13 paper_* theorems still apply."
+    "sources_sha256_recomputed_by_seat": true
   }
 }

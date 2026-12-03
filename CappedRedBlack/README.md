@@ -76,7 +76,7 @@ Unconditional pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization f
 - `lean/CappedRedBlack/PropPiOne.lean` & `PropPiTwo.lean` — Complete proofs of `paper_prop_pi_one` (`117` lines, `2` declarations) and `paper_prop_pi_two` (`343` lines, `2` declarations).
 - `lean/CappedRedBlack/PaperClaims.lean` — Exact paper-claim wrappers (`paper_thm_*`, `paper_prop_*`, `paper_cor_ratio`), `SchweinsbergCriterion` (Chen 2008 Lemma 1 inequality form), and `Polynomial ℤ` proof of `paper_prop_18_37` (`1,331` lines, `30` declarations).
 - `lean/CappedRedBlack/CorRatio*.lean` & `Q3Reduction.lean` — Exact asymptotics & ratio monotonicity (`cor:ratio`, `lem:homogS`) and universal `q ≥ 3` reduction (`lem:q3-reduction`).
-- `lean/CappedRedBlack/Spec.lean`, `SpecBlind.lean`, `SpecEquiv.lean`, & `Sanity.lean` — Statement-first specification (`865` lines, `13` Spec theorems, `37` defs), independent blind specification (`12` theorems), dual-blind equivalence bridges (`13` bridges), and non-vacuity / definition sanity suite (`742` lines, `81` declarations).
+- `lean/CappedRedBlack/Spec.lean`, & `Sanity.lean` — Statement-first specification (`865` lines, `13` Spec theorems, `37` defs), and non-vacuity / definition sanity suite (`742` lines, `81` declarations).
 - `lean/CappedRedBlack/Verify.lean` — Complete `#print axioms` audit covering 100% of public `theorem` and `lemma` declarations (`3,205` declarations across all library modules; `0` build warnings).
 - `lean/CappedRedBlack/receipt.json` — Fail-closed Lean 4 kernel verification receipt recording zero sorry, zero native_decide, and standard axioms only.
 

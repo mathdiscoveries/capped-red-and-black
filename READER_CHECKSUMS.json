@@ -1,0 +1,54 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "CappedRedBlack/README.md",
+      "source_sha256": "167f99c687dcf24b7003c63a6ae601648a6694e185f4e42af182a23ec616137e",
+      "source_lines": 137,
+      "reader_sha256": "ec996c1205c6a0b2b2e42f6435d2cfcda0367ffc6d54af96bb6de9016062e593",
+      "reader_lines": 137,
+      "summary": "1 internal workflow field removed"
+    },
+    {
+      "path": "CappedRedBlack/Sanity.lean",
+      "source_sha256": "590e566b5b34f9ef215f9a59edc78e29540e17f31fc75ab3f20cc1f251784cdd",
+      "source_lines": 741,
+      "reader_sha256": "33f340fb5907f1bca7b757c87eb8e7acf9ee90520862dcc948abfe2867fe963d",
+      "reader_lines": 741,
+      "summary": "excluded module imports rewritten"
+    },
+    {
+      "path": "CappedRedBlack/fidelity.json",
+      "source_sha256": "fd9faeb347fbfd7ba5100dbbbc2484e9e54b779146ea9fc993fe6bb9c450ebf0",
+      "source_lines": 1174,
+      "reader_sha256": "1767a25fd4174a45abcd3e887881915056bbad2433e532d2e9b91ac21aac9d39",
+      "reader_lines": 728,
+      "summary": "70 excluded-module rows removed; 24 internal workflow fields removed; 1 text field normalized"
+    },
+    {
+      "path": "CappedRedBlack/receipt.json",
+      "source_sha256": "d3fc8838f47e0c7b11ff48463894f39b8d627acf3cb31760e7a60ad078a712b5",
+      "source_lines": 29096,
+      "reader_sha256": "19bb4213270b036606b5207819d2594fd51834dff26692bb1012548ec832044a",
+      "reader_lines": 26719,
+      "summary": "121 excluded-module rows removed; 18 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "dd4bcfc9ad618fb111b77d93402a6ec11be013b53518b04d069af02f93ed752b",
+      "source_lines": 24,
+      "reader_sha256": "81c1b92f43731a208497e02ddb55e9beba771ad6d44647579109dad1dd2e4fdc",
+      "reader_lines": 26,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "tools/gen_cap.py",
+      "source_sha256": "81d8651753d0c22510752034b875f32fd526c812890ac89e245e54f45f2a7045",
+      "source_lines": 569,
+      "reader_sha256": "2f116bba3b4201b6077b15722d5337ed1853c010ed67b683b9b6af85e880f688",
+      "reader_lines": 569,
+      "summary": "local paths normalized"
+    }
+  ]
+}
