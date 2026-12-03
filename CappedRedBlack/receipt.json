@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "CappedRedBlack/Verify.lean",
   "declarations_verified": 3238,
   "axioms_stdout_sha256": "651dd242965efd2d1e525266eb16c5c5f4bb44eb51781fc5069350ca4dbb7c66",
@@ -11922,8 +11921,6 @@
         "statement": "CappedRedBlack.IsBestOneStepExcess (1 / 2) (1 / 4) 2 1 0"
       }
     ],
-    "bridges": [],
-    "omitted_internal_bridges": 13,
     "cited_hypotheses": [
       "CappedRedBlack.SchweinsbergCriterion"
     ],

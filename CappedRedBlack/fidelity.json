@@ -569,6 +569,7 @@
       "justification": "Uses `b % a = 1` under explicit `k ≥ 2`, `a = 2^k - 1 ≥ 3 > 0`, so the modulus `a` is strictly positive and `b % a = 1` expresses the exact Euclidean remainder `r = 1` of `b = q * a + 1`."
     }
   ],
+  "omitted_internal_footgun_signoffs": 66,
   "footgun_audit": {
     "count": 115,
     "packet_footguns_covered": "38 of 38 (kind, declaration) pairs of fidelity-packet.json",
