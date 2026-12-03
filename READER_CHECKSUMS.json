@@ -30,9 +30,9 @@
       "path": "CappedRedBlack/fidelity.json",
       "source_sha256": "3f9324092b4c90ac65d2821858e46909939cc58f7e535780dc9083dae3bfb56f",
       "source_lines": 1182,
-      "reader_sha256": "241f4af0408c3c570ea699ccde8e0c742c6fd4b2940d904000041ee030e86a0e",
-      "reader_lines": 712,
-      "summary": "69 excluded-module rows removed; 24 internal workflow fields removed; 1 shipped source digest/count field recomputed; 4 text fields normalized"
+      "reader_sha256": "5c4c2ec9569a13a1b09ce088800a9f1084351686c47d3adfc5b7d440ca08c900",
+      "reader_lines": 583,
+      "summary": "68 excluded-module rows removed; 21 internal workflow fields removed; 1 shipped source digest/count field recomputed; 4 text fields normalized"
     },
     {
       "path": "CappedRedBlack/receipt.json",
