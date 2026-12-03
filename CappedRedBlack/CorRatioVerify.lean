@@ -2,7 +2,7 @@ module
 
 public import CappedRedBlack.CorRatio
 
-/-! Axiom audit of the nine `CorRatio` theorems (the statements of `CorRatioStatements/Spec.lean`,
+/-! Axiom audit of the nine `CorRatio` theorems (the statements of `Challenge.lean`,
 proved): each depends on the three standard axioms only, and any further axiom
 dependency anywhere below them makes its guard fail. -/
 

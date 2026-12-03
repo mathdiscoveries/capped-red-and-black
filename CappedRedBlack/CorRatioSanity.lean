@@ -7,7 +7,7 @@ import Mathlib.Tactic
 
 set_option autoImplicit false
 
-/-! Tests of the `CorRatioStatements/Spec.lean` statements: the hypotheses of every theorem with
+/-! Tests of the `Challenge.lean` statements: the hypotheses of every theorem with
 binders are satisfiable (by the canonical bold-play value functions at `w = 1/4`),
 and `deltaTwo`, `deltaFour` and `ratio` take at `q = 3`, `w = 1/4` the values printed
 in the paper (`box_q3_d2 = 243/85664`, `box_q3_d4 = 81/86366`, ratio below

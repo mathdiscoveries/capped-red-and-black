@@ -2,661 +2,9 @@
   "status": "PASS",
   "pure_init_fast_path": false,
   "verify_file": "CappedRedBlack/Verify.lean",
-  "declarations_verified": 3205,
-  "axioms_stdout_sha256": "8fa68a48f75d5a0fb88cd160e199e60d505ae0ab97e18b14918d97e38c5465de",
+  "declarations_verified": 3238,
+  "axioms_stdout_sha256": "651dd242965efd2d1e525266eb16c5c5f4bb44eb51781fc5069350ca4dbb7c66",
   "kernel_bound": true,
-  "spec_footguns": [
-    {
-      "file": "Spec.lean",
-      "line": 129,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.CoarseGrid",
-      "snippet": "{x : ℝ | ∃ j : ℕ, 1 ≤ j ∧ j < b ∧ x = (j : ℝ) / (b : ℝ)}",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 125,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.DyadicOver",
-      "snippet": "{x : ℝ | ∃ (k : ℕ) (i : ℤ), x = (i : ℝ) / ((2 ^ k * b : ℕ) : ℝ)}",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 366,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.IsBestOneStepExcess",
-      "snippet": "v = bellmanExcess w (boldValue L w) ((i : ℝ) / (N : ℝ)) ((s : ℝ) / (N : ℝ))} e",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 372,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.IsGridGap",
-      "snippet": "v = gridOptValue w N c i - boldValue L w ((i : ℝ) / (N : ℝ))} g",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 372,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.IsGridGap",
-      "snippet": "v = gridOptValue w N c i - boldValue L w ((i : ℝ) / (N : ℝ))} g",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 289,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.SchweinsbergCriterion",
-      "snippet": "∀ L w f : ℝ, 0 < L → L < 1 / 2 → w ∈ Set.Ioo (0 : ℝ) (1 / 2) →",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 96,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.boldIter",
-      "snippet": "(1 - w) * boldIter L w n (x - boldStake L x)",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.boldValue",
-      "details": [
-        "iSup"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.gridOptIter",
-      "details": [
-        "iSup"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.gridOptValue",
-      "details": [
-        "iSup"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.gridPolicyValue",
-      "details": [
-        "iSup"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 304,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.gridStakeValue",
-      "snippet": "w * V (min N (i + s)) + (1 - w) * V (i - s)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 261,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.homogS",
-      "snippet": "∑ j ∈ Finset.range n, w ^ j * (1 - w) ^ (n - 1 - j)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 347,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.howardPolicy",
-      "snippet": "Nat.rec (motive := fun _ : ℕ => ℕ → ℕ) (fun i : ℕ => min i (min (N - i) c))",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 270,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.optIter",
-      "snippet": "(w * optIter L w n (x + s) + (1 - w) * optIter L w n (x - s))",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.optValue",
-      "details": [
-        "iSup"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 589,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "snippet": "let L : ℝ := (18 : ℝ) / 37",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 599,
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "api": ".natDegree",
-      "snippet": "D37.natDegree = 36 ∧",
-      "details": [
-        ".natDegree",
-        "Polynomial.natDegree"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "modulo_operator",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "details": [
-        "HMod.hMod",
-        "HMod.hMod at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 592,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "snippet": "let D37 : Polynomial ℤ := 1 - Polynomial.X ^ 18 * (1 - Polynomial.X) ^ 18",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 652,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_census",
-      "snippet": "p ∈ coprimePairsFinset50 ∧ 1 / 2 < (p.1 : ℝ) / (p.2 : ℝ)) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Nat",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 650,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_census",
-      "snippet": "∑ b ∈ Finset.Icc 3 50, (Nat.totient b - 1) = 724 ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 814,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_pi_one",
-      "snippet": "HowardIterations (1 / 4) (8 * j) 8 1 ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 822,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_pi_one",
-      "snippet": "(g - e) / e * 100 = 187200 / 10063 ∧",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 852,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_pi_two",
-      "snippet": "CoarseGrid (4 * q + 3) ⊆ ReachableOneSubL (4 / ((4 * q + 3 : ℕ) : ℝ))) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 861,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_pi_two",
-      "snippet": "∃ y ∈ ({x, x + s, x - s} : Set ℝ), Relation.ReflTransGen (BoldStep L) y z) ∧",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 717,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_sturm50",
-      "snippet": "p ∈ nontrivialZone50 ∧ CoarseGrid p.2 ⊆ ReachableOneSubL ((p.1 : ℝ) / (p.2 : ℝ))) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Nat",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "modulo_operator",
-      "declaration": "CappedRedBlack.paper_prop_sturm50",
-      "details": [
-        "HMod.hMod",
-        "HMod.hMod at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 763,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_sturm50",
-      "snippet": "w ^ 5 * (1 - w) ^ 7 * (1 - 2 * w) / (1 - (w * (1 - w)) ^ 2) ∧",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 686,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_witness50",
-      "snippet": "(CoarseGrid p.2 \\ ReachableOneSubL ((p.1 : ℝ) / (p.2 : ℝ))).Nonempty) ∧",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 691,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_witness50",
-      "snippet": "(f ∈ Set.Ioo L (1 - L) ∧ f - L ∈ ReachableOneSubL L ∧ f + L ∉ ReachableOneSubL L) ∧",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 424,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_cassini_four",
-      "snippet": "(hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 432,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_cassini_four",
-      "snippet": "x'_q ∈ Set.Ioo L' (1 - L') ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 397,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_cassini_two",
-      "snippet": "(hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 405,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_cassini_two",
-      "snippet": "x_q ∈ Set.Ioo L (1 - L) ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 506,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_hps",
-      "snippet": "(∀ L w : ℝ, 0 < L → L ≤ 1 / 2 → w ∈ Set.Ioo (0 : ℝ) 1 →",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 509,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_hps",
-      "snippet": "Q (1 - L / (2 : ℝ) ^ n) = 1 - (1 - w) ^ n * (1 - Q (1 - L))) ∧",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 453,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-      "snippet": "let L : ℝ := (a : ℝ) / (b : ℝ)",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Nat",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "CappedRedBlack.Spec",
-      "line": null,
-      "kind": "modulo_operator",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-      "details": [
-        "HMod.hMod",
-        "HMod.hMod at Nat"
-      ],
-      "source": "kernel",
-      "sources": [
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 451,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-      "snippet": "let a : ℕ := 2 ^ k - 1",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 482,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
-      "snippet": "let L : ℝ := (a : ℝ) / (b : ℝ)",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Nat",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 474,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
-      "snippet": "(∃! s : ℕ, 2 ≤ s ∧ 2 ^ (s - 1) < r ∧ r < 2 ^ s) ∧",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 380,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_obstruction",
-      "snippet": "let L : ℝ := (a : ℝ) / (b : ℝ)",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 385,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_obstruction",
-      "snippet": "¬ ∃ f ∈ Set.Ioo L (1 - L),",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 536,
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_wilkins",
-      "snippet": "theorem paper_thm_wilkins {n : ℕ} (hn : 2 ≤ n) {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 537,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_wilkins",
-      "snippet": "let u : ℝ := (1 - w) / w",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Spec.lean",
-      "line": 227,
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.rowCoprime",
-      "snippet": "(Finset.Icc 2 (b - 1)).filter (fun a => Nat.beq (Nat.gcd a b) 1)",
-      "details": [
-        "HSub.hSub at Nat"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    }
-  ],
   "fidelity": {
     "ok": true,
     "file": "fidelity.json",
@@ -672,10 +20,9 @@
       "different": 0,
       "unformalized": 0
     },
-    "auditors_count": 1,
+    "auditors_count": 2,
     "errors": []
   },
-  "fidelity_evidence_sha256": "b54987ddbc5a739432d59b3f21f320151d7de46892e77c17692e8e70d6141228",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3883,7 +3230,40 @@
       "CappedRedBlack.optValue_le_unconstrained": "∀ {L w : Real},   Real.instLE.le 0 L →     Real.instLE.le 0 w →       Real.instLE.le w (1 / 2) →         ∀ (x : Real), Real.instLE.le (CappedRedBlack.optValue L w x) (CappedRedBlack.boldValue (1 / 2) w x)",
       "CappedRedBlack.wilkins_boldValue_eq_optValue": "∀ {n : Nat},   instLENat.le 2 n →     ∀ {w : Real},       Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →         ∀ (x : Real),           Eq (CappedRedBlack.boldValue (instHDiv.hDiv 1 n.cast) w x)             (CappedRedBlack.optValue (instHDiv.hDiv 1 n.cast) w x)",
       "CappedRedBlack.wilkins_nonuniqueness_decomp": "∀ {n m : Nat},   instLENat.le 2 n →     instLTNat.lt m n →       ∀ {w f : Real},         Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →           Set.instMembership.mem (Set.Icc 0 1) f →             Eq (CappedRedBlack.boldValue (instHDiv.hDiv 1 n.cast) w (instHDiv.hDiv (instHAdd.hAdd m.cast f) n.cast))               (instHAdd.hAdd                 (instHMul.hMul (CappedRedBlack.boldValue (1 / 2) w f)                   (CappedRedBlack.boldValue (instHDiv.hDiv 1 n.cast) w (instHDiv.hDiv (instHAdd.hAdd m 1).cast n.cast)))                 (instHMul.hMul (instHSub.hSub 1 (CappedRedBlack.boldValue (1 / 2) w f))                   (CappedRedBlack.boldValue (instHDiv.hDiv 1 n.cast) w (instHDiv.hDiv m.cast n.cast))))",
-      "CappedRedBlack.wilkins_nonunique_optimal_stake": "∀ {n m : Nat},   instLENat.le 3 n →     instLENat.le 1 m →       instLENat.le (instHAdd.hAdd m 2) n →         ∀ {w : Real},           Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →             have x := instHDiv.hDiv (instHAdd.hAdd m.cast (1 / 2)) n.cast;             have s := instHDiv.hDiv 1 (instHMul.hMul 2 n.cast);             And (CappedRedBlack.IsValidStake (instHDiv.hDiv 1 n.cast) x s)               (And (Real.instLT.lt s (CappedRedBlack.boldStake (instHDiv.hDiv 1 n.cast) x))                 (Eq (CappedRedBlack.bellmanExcess w (CappedRedBlack.boldValue (instHDiv.hDiv 1 n.cast) w) x s) 0))"
+      "CappedRedBlack.wilkins_nonunique_optimal_stake": "∀ {n m : Nat},   instLENat.le 3 n →     instLENat.le 1 m →       instLENat.le (instHAdd.hAdd m 2) n →         ∀ {w : Real},           Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →             have x := instHDiv.hDiv (instHAdd.hAdd m.cast (1 / 2)) n.cast;             have s := instHDiv.hDiv 1 (instHMul.hMul 2 n.cast);             And (CappedRedBlack.IsValidStake (instHDiv.hDiv 1 n.cast) x s)               (And (Real.instLT.lt s (CappedRedBlack.boldStake (instHDiv.hDiv 1 n.cast) x))                 (Eq (CappedRedBlack.bellmanExcess w (CappedRedBlack.boldValue (instHDiv.hDiv 1 n.cast) w) x s) 0))",
+      "CappedRedBlack.CorRatioProofs.a_pos": "∀ {w : Real}, Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w → Real.instLT.lt 0 (instHSub.hSub 1 (instHMul.hMul 2 w))",
+      "CappedRedBlack.CorRatioProofs.c_lt_one": "∀ {w : Real}, Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w → Real.instLT.lt (instHMul.hMul w (instHSub.hSub 1 w)) 1",
+      "CappedRedBlack.CorRatioProofs.d2_eq": "∀ {w : Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       ∀ {Q : Real → Real},         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w Q →           Eq (CappedRedBlack.CorRatioProofs.d2 Q q w)             (instHDiv.hDiv               (instHMul.hMul                 (instHMul.hMul                   (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 2)))                   (instHSub.hSub 1 (instHMul.hMul 2 w)))                 (CappedRedBlack.homogS (instHSub.hSub q 2) w))               (instHMul.hMul (CappedRedBlack.homogS (instHSub.hSub q 1) w)                 (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)                   (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) q)))))",
+      "CappedRedBlack.CorRatioProofs.d2_eq_g2": "∀ {w : Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       ∀ {Q : Real → Real},         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w Q →           Eq (CappedRedBlack.CorRatioProofs.d2 Q q w)             (instHMul.hMul               (instHMul.hMul (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 3) (instHSub.hSub 1 w))                 (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q))               (CappedRedBlack.CorRatioProofs.g2 w q))",
+      "CappedRedBlack.CorRatioProofs.d2_isEquivalent": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (Q : Nat → Real → Real),       (∀ (q : Nat),           instLENat.le 3 q →             CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q q)) →         Asymptotics.IsEquivalent Filter.atTop (fun q => CappedRedBlack.CorRatioProofs.d2 (Q q) q w) fun q =>           instHMul.hMul (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 3) (instHSub.hSub 1 w))             (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q)",
+      "CappedRedBlack.CorRatioProofs.d2_pos": "∀ {w : Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       ∀ {Q : Real → Real},         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w Q →           Real.instLT.lt 0 (CappedRedBlack.CorRatioProofs.d2 Q q w)",
+      "CappedRedBlack.CorRatioProofs.d4_eq": "∀ {w : Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       ∀ {Q : Real → Real},         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w Q →           Eq (CappedRedBlack.CorRatioProofs.d4 Q q w)             (instHDiv.hDiv               (instHMul.hMul                 (instHMul.hMul                   (instHMul.hMul (instHPow.hPow w (instHAdd.hAdd q 1))                     (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 1)))                   (instHSub.hSub 1 (instHMul.hMul 2 w)))                 (CappedRedBlack.homogS (instHSub.hSub q 2) w))               (instHMul.hMul (CappedRedBlack.homogS (instHSub.hSub q 1) w)                 (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)                   (instHMul.hMul (instHPow.hPow w (instHAdd.hAdd q 1))                     (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 1))))))",
+      "CappedRedBlack.CorRatioProofs.d4_eq_g4": "∀ {w : Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       ∀ {Q : Real → Real},         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w Q →           Eq (CappedRedBlack.CorRatioProofs.d4 Q q w)             (instHMul.hMul               (instHMul.hMul (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 3) w)                 (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q))               (CappedRedBlack.CorRatioProofs.g4 w q))",
+      "CappedRedBlack.CorRatioProofs.d4_isEquivalent": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (Q : Nat → Real → Real),       (∀ (q : Nat),           instLENat.le 3 q →             CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q q)) →         Asymptotics.IsEquivalent Filter.atTop (fun q => CappedRedBlack.CorRatioProofs.d4 (Q q) q w) fun q =>           instHMul.hMul (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 3) w)             (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q)",
+      "CappedRedBlack.CorRatioProofs.d4_pos": "∀ {w : Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       ∀ {Q : Real → Real},         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w Q →           Real.instLT.lt 0 (CappedRedBlack.CorRatioProofs.d4 Q q w)",
+      "CappedRedBlack.CorRatioProofs.e2_eq": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (q : Nat),       Eq         (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q)) 2)           (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 2)             (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q)))         (instHDiv.hDiv           (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 2)             (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)               (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) q))))           (instHPow.hPow (instHPow.hPow (instHSub.hSub 1 w) q) 2))",
+      "CappedRedBlack.CorRatioProofs.e4_eq": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (q : Nat),       Eq         (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q)) 2)           (instHMul.hMul             (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 2)               (instHMul.hMul w (instHSub.hSub 1 w)))             (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q)))         (instHDiv.hDiv           (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHMul.hMul 2 w)) 2)             (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)               (instHMul.hMul (instHPow.hPow w (instHAdd.hAdd q 1))                 (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 1)))))           (instHPow.hPow (instHPow.hPow (instHSub.hSub 1 w) q) 2))",
+      "CappedRedBlack.CorRatioProofs.homogS_nonneg": "∀ {w : Real} (n : Nat), Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w → Real.instLE.le 0 (CappedRedBlack.homogS n w)",
+      "CappedRedBlack.CorRatioProofs.lem_homogS": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     And (∀ (n : Nat), instLENat.le 1 n → Real.instLT.lt 0 (CappedRedBlack.homogS n w))       (And         (∀ (n : Nat),           Eq (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul 2 w)) (CappedRedBlack.homogS n w))             (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 w) n) (instHPow.hPow w n)))         (And           (∀ (n : Nat),             instLENat.le 1 n →               And                 (Eq (CappedRedBlack.homogS n w)                   (instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 w) (CappedRedBlack.homogS (instHSub.hSub n 1) w))                     (instHPow.hPow w (instHSub.hSub n 1))))                 (Eq (CappedRedBlack.homogS n w)                   (instHAdd.hAdd (instHMul.hMul w (CappedRedBlack.homogS (instHSub.hSub n 1) w))                     (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub n 1)))))           (And             (∀ (n : Nat),               instLENat.le 2 n →                 And                   (Eq (instHSub.hSub (CappedRedBlack.homogS (instHSub.hSub n 1) w) (CappedRedBlack.homogS n w))                     (instHMul.hMul (instHMul.hMul w (instHSub.hSub 1 w)) (CappedRedBlack.homogS (instHSub.hSub n 2) w)))                   (Eq                     (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS (instHSub.hSub n 1) w) 2)                       (instHMul.hMul (CappedRedBlack.homogS n w) (CappedRedBlack.homogS (instHSub.hSub n 2) w)))                     (instHMul.hMul (instHPow.hPow w (instHSub.hSub n 2))                       (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub n 2)))))             (And               (∀ (m : Nat),                 instLENat.le 2 m →                   And                     (Real.instLE.le                       (instHAdd.hAdd (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub m 1))                         (instHMul.hMul w (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub m 2))))                       (CappedRedBlack.homogS m w))                     (And                       (Eq                         (instHAdd.hAdd (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub m 1))                           (instHMul.hMul w (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub m 2))))                         (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub m 2)))                       (And                         (Real.instLT.lt (instHMul.hMul (instHPow.hPow w m) (instHPow.hPow (instHSub.hSub 1 w) m))                           (instHPow.hPow (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub m 2)) 2))                         (Real.instLT.lt (instHMul.hMul (instHPow.hPow w m) (instHPow.hPow (instHSub.hSub 1 w) m))                           (instHPow.hPow (CappedRedBlack.homogS m w) 2)))))               (And                 (∀ (q : Nat),                   Real.instLT.lt                     (instHMul.hMul (instHPow.hPow w (instHAdd.hAdd q 1))                       (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 1)))                     (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) q)))                 (∀ (N : Nat) (f : Nat → Real),                   instLENat.le 1 N →                     (∀ (k : Nat),                         instLENat.le 1 k →                           instLENat.le k (instHSub.hSub N 1) →                             Eq (f k)                               (instHAdd.hAdd (instHMul.hMul w (f (instHAdd.hAdd k 1)))                                 (instHMul.hMul (instHSub.hSub 1 w) (f (instHSub.hSub k 1))))) →                       ∀ (k : Nat),                         instLENat.le k N →                           Eq (f k)                             (instHDiv.hDiv                               (instHAdd.hAdd                                 (instHMul.hMul                                   (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 w) k)                                     (CappedRedBlack.homogS (instHSub.hSub N k) w))                                   (f 0))                                 (instHMul.hMul                                   (instHMul.hMul (instHPow.hPow w (instHSub.hSub N k)) (CappedRedBlack.homogS k w))                                   (f N)))                               (CappedRedBlack.homogS N w))))))))",
+      "CappedRedBlack.CorRatioProofs.lem_homogS_difference": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (N : Nat) (f g : Nat → Real),       (∀ (k : Nat),           instLENat.le 1 k →             instLENat.le k (instHSub.hSub N 1) →               Eq (f k)                 (instHAdd.hAdd (instHMul.hMul w (f (instHAdd.hAdd k 1)))                   (instHMul.hMul (instHSub.hSub 1 w) (f (instHSub.hSub k 1))))) →         (∀ (k : Nat),             instLENat.le 1 k →               instLENat.le k (instHSub.hSub N 1) →                 Eq (g k)                   (instHAdd.hAdd (instHMul.hMul w (g (instHAdd.hAdd k 1)))                     (instHMul.hMul (instHSub.hSub 1 w) (g (instHSub.hSub k 1))))) →           Eq (f 0) (g 0) →             Eq (f N) (g N) →               And (And (Eq (instHSub.hSub (f 0) (g 0)) 0) (Eq (instHSub.hSub (f N) (g N)) 0))                 (∀ (k : Nat),                   instLTNat.lt k N →                     Eq                       (instHSub.hSub (instHSub.hSub (f (instHAdd.hAdd k 1)) (g (instHAdd.hAdd k 1)))                         (instHSub.hSub (f k) (g k)))                       (instHMul.hMul (instHPow.hPow (instHDiv.hDiv (instHSub.hSub 1 w) w) k)                         (instHSub.hSub (f 1) (g 1))))",
+      "CappedRedBlack.CorRatioProofs.one_sub_rho_pow": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (n : Nat),       Eq (instHSub.hSub 1 (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) n))         (instHDiv.hDiv (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul 2 w)) (CappedRedBlack.homogS n w))           (instHPow.hPow (instHSub.hSub 1 w) n))",
+      "CappedRedBlack.CorRatioProofs.paper_lem_homogS": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     And       (And (Real.instLT.lt 0 w)         (And (Real.instLT.lt w (1 / 2))           (And (Real.instLT.lt (1 / 2) (instHSub.hSub 1 w)) (Real.instLT.lt (instHSub.hSub 1 w) 1))))       (And         (And (∀ (n : Nat), instLENat.le 1 n → Real.instLT.lt 0 (CappedRedBlack.homogS n w))           (And             (∀ (n : Nat),               Eq (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul 2 w)) (CappedRedBlack.homogS n w))                 (instHSub.hSub (instHPow.hPow (instHSub.hSub 1 w) n) (instHPow.hPow w n)))             (∀ (n : Nat),               instLENat.le 1 n →                 And                   (Eq (CappedRedBlack.homogS n w)                     (instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 w) (CappedRedBlack.homogS (instHSub.hSub n 1) w))                       (instHPow.hPow w (instHSub.hSub n 1))))                   (Eq (CappedRedBlack.homogS n w)                     (instHAdd.hAdd (instHMul.hMul w (CappedRedBlack.homogS (instHSub.hSub n 1) w))                       (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub n 1)))))))         (And           (∀ (n : Nat),             instLENat.le 2 n →               And                 (Eq (instHSub.hSub (CappedRedBlack.homogS (instHSub.hSub n 1) w) (CappedRedBlack.homogS n w))                   (instHMul.hMul (instHMul.hMul w (instHSub.hSub 1 w)) (CappedRedBlack.homogS (instHSub.hSub n 2) w)))                 (Eq                   (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS (instHSub.hSub n 1) w) 2)                     (instHMul.hMul (CappedRedBlack.homogS n w) (CappedRedBlack.homogS (instHSub.hSub n 2) w)))                   (instHMul.hMul (instHPow.hPow w (instHSub.hSub n 2))                     (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub n 2)))))           (And             (And               (∀ (q : Nat),                 instLENat.le 3 q →                   And                     (Real.instLT.lt (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) q))                       (instHPow.hPow (CappedRedBlack.homogS q w) 2))                     (Real.instLT.lt                       (instHMul.hMul (instHPow.hPow w (instHAdd.hAdd q 1))                         (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 1)))                       (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) q))))               (∀ (q : Nat),                 instLENat.le 3 q →                   Real.instLT.lt                     (instHMul.hMul (instHPow.hPow w (instHSub.hSub q 1))                       (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub q 1)))                     (instHPow.hPow (CappedRedBlack.homogS (instHSub.hSub q 1) w) 2)))             (∀ (N : Nat) (f : Nat → Real),               instLENat.le 1 N →                 (∀ (k : Nat),                     instLENat.le 1 k →                       instLENat.le k (instHSub.hSub N 1) →                         Eq (f k)                           (instHAdd.hAdd (instHMul.hMul w (f (instHAdd.hAdd k 1)))                             (instHMul.hMul (instHSub.hSub 1 w) (f (instHSub.hSub k 1))))) →                   ∀ (k : Nat),                     instLENat.le k N →                       Eq (f k)                         (instHDiv.hDiv                           (instHAdd.hAdd                             (instHMul.hMul                               (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 w) k)                                 (CappedRedBlack.homogS (instHSub.hSub N k) w))                               (f 0))                             (instHMul.hMul                               (instHMul.hMul (instHPow.hPow w (instHSub.hSub N k)) (CappedRedBlack.homogS k w)) (f N)))                           (CappedRedBlack.homogS N w))))))",
+      "CappedRedBlack.CorRatioProofs.pow_le_homogS": "∀ {w : Real} {n : Nat},   instLENat.le 1 n →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       Real.instLE.le (instHPow.hPow (instHSub.hSub 1 w) n) (CappedRedBlack.homogS n w)",
+      "CappedRedBlack.CorRatioProofs.pow_pred_le_homogS": "∀ {w : Real} {n : Nat},   instLENat.le 1 n →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       Real.instLE.le (instHPow.hPow (instHSub.hSub 1 w) (instHSub.hSub n 1)) (CappedRedBlack.homogS n w)",
+      "CappedRedBlack.CorRatioProofs.rho_lt_one": "∀ {w : Real}, Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w → Real.instLT.lt (instHDiv.hDiv w (instHSub.hSub 1 w)) 1",
+      "CappedRedBlack.CorRatioProofs.rho_mem_Ioo": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     Set.instMembership.mem (Set.Ioo 0 1) (instHDiv.hDiv w (instHSub.hSub 1 w))",
+      "CappedRedBlack.CorRatioProofs.rho_pos": "∀ {w : Real}, Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w → Real.instLT.lt 0 (instHDiv.hDiv w (instHSub.hSub 1 w))",
+      "CappedRedBlack.CorRatioProofs.rho_sub_rt_bound": "∀ {w : Real} {Q₂ Q₄ : Nat → Real → Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q₂ q) →         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q₄ q) →           And             (Real.instLT.lt 0               (instHSub.hSub (instHDiv.hDiv w (instHSub.hSub 1 w)) (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w q)))             (Real.instLE.le               (instHSub.hSub (instHDiv.hDiv w (instHSub.hSub 1 w)) (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w q))               (instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q))",
+      "CappedRedBlack.CorRatioProofs.rho_sub_rt_isBigO": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (Q₂ Q₄ : Nat → Real → Real),       (∀ (q : Nat),           instLENat.le 3 q →             CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q₂ q)) →         (∀ (q : Nat),             instLENat.le 3 q →               CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q₄ q)) →           Asymptotics.IsBigO Filter.atTop             (fun q => instHSub.hSub (instHDiv.hDiv w (instHSub.hSub 1 w)) (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w q))             fun q => instHPow.hPow (instHDiv.hDiv w (instHSub.hSub 1 w)) q",
+      "CappedRedBlack.CorRatioProofs.rt_eq": "∀ {w : Real} {Q₂ Q₄ : Nat → Real → Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q₂ q) →         CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q₄ q) →           Eq (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w q)             (instHMul.hMul (instHDiv.hDiv w (instHSub.hSub 1 w))               (instHDiv.hDiv                 (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)                   (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) q)))                 (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)                   (instHMul.hMul (instHPow.hPow w (instHAdd.hAdd q 1))                     (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 1))))))",
+      "CappedRedBlack.CorRatioProofs.rt_eq_and_mem": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (Q₂ Q₄ : Nat → Real → Real),       (∀ (q : Nat),           instLENat.le 3 q →             CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q₂ q)) →         (∀ (q : Nat),             instLENat.le 3 q →               CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q₄ q)) →           ∀ {q : Nat},             instLENat.le 3 q →               And                 (Eq (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w q)                   (instHMul.hMul (instHDiv.hDiv w (instHSub.hSub 1 w))                     (instHDiv.hDiv                       (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)                         (instHMul.hMul (instHPow.hPow w q) (instHPow.hPow (instHSub.hSub 1 w) q)))                       (instHSub.hSub (instHPow.hPow (CappedRedBlack.homogS q w) 2)                         (instHMul.hMul (instHPow.hPow w (instHAdd.hAdd q 1))                           (instHPow.hPow (instHSub.hSub 1 w) (instHAdd.hAdd q 1)))))))                 (Set.instMembership.mem (Set.Ioo 0 (instHDiv.hDiv w (instHSub.hSub 1 w)))                   (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w q))",
+      "CappedRedBlack.CorRatioProofs.rt_lt_succ": "∀ {w : Real} {Q₂ Q₄ : Nat → Real → Real} {q : Nat},   instLENat.le 3 q →     Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →       (∀ (q : Nat),           instLENat.le 3 q →             CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q₂ q)) →         (∀ (q : Nat),             instLENat.le 3 q →               CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q₄ q)) →           Real.instLT.lt (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w q)             (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w (instHAdd.hAdd q 1))",
+      "CappedRedBlack.CorRatioProofs.rt_strictMonoOn": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (Q₂ Q₄ : Nat → Real → Real),       (∀ (q : Nat),           instLENat.le 3 q →             CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q₂ q)) →         (∀ (q : Nat),             instLENat.le 3 q →               CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q₄ q)) →           StrictMonoOn (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w) (Set.Ici 3)",
+      "CappedRedBlack.CorRatioProofs.rt_tendsto": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     ∀ (Q₂ Q₄ : Nat → Real → Real),       (∀ (q : Nat),           instLENat.le 3 q →             CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 2 (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)) w (Q₂ q)) →         (∀ (q : Nat),             instLENat.le 3 q →               CappedRedBlack.IsBoldHarmonic (instHDiv.hDiv 4 (instHAdd.hAdd (instHMul.hMul 4 q.cast) 1)) w (Q₄ q)) →           Filter.Tendsto (CappedRedBlack.CorRatioProofs.rt Q₂ Q₄ w) Filter.atTop             (nhds (instHDiv.hDiv w (instHSub.hSub 1 w)))",
+      "CappedRedBlack.CorRatioProofs.strictMonoOn_Ici_of_lt_succ'": "∀ {f : Nat → Real} {n : Nat},   (∀ (q : Nat), instLENat.le n q → Real.instLT.lt (f q) (f (instHAdd.hAdd q 1))) → StrictMonoOn f (Set.Ici n)",
+      "CappedRedBlack.CorRatioProofs.tendsto_g2": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     Filter.Tendsto (CappedRedBlack.CorRatioProofs.g2 w) Filter.atTop (nhds 1)",
+      "CappedRedBlack.CorRatioProofs.tendsto_g4": "∀ {w : Real},   Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w →     Filter.Tendsto (CappedRedBlack.CorRatioProofs.g4 w) Filter.atTop (nhds 1)",
+      "CappedRedBlack.CorRatioProofs.wb_pos": "∀ {w : Real}, Set.instMembership.mem (Set.Ioo 0 (1 / 2)) w → Real.instLT.lt 0 (instHSub.hSub 1 w)"
     },
     "trusted_definition_surface": [
       "CappedRedBlack.BoldStep (CappedRedBlack.SchweinsbergTrap)",
@@ -10883,6 +10263,16 @@
       "CappedRedBlack.CorRatio.limTwo._proof_1 (CappedRedBlack.CorRatio)",
       "CappedRedBlack.CorRatio.ratio (CappedRedBlack.CorRatio)",
       "CappedRedBlack.CorRatio.rho (CappedRedBlack.CorRatio)",
+      "CappedRedBlack.CorRatioProofs.d2 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.d2._proof_1 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.d2._proof_2 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.d2._proof_3 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.d2._proof_4 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.d4 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.d4._proof_1 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.g2 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.g4 (CappedRedBlack.CorRatioProofs)",
+      "CappedRedBlack.CorRatioProofs.rt (CappedRedBlack.CorRatioProofs)",
       "CappedRedBlack.DyadicLevel (CappedRedBlack.SchweinsbergTrap)",
       "CappedRedBlack.DyadicOver (CappedRedBlack.SchweinsbergTrap)",
       "CappedRedBlack.HowardIterations (CappedRedBlack.GridMdp)",
@@ -11132,15 +10522,13 @@
       "CappedRedBlack.zpolyToPoly._f (CappedRedBlack.PaperClaims)",
       "CappedRedBlack.zpolyToPoly.match_1 (CappedRedBlack.PaperClaims)"
     ],
-    "custom_definition_count": 7245,
+    "custom_definition_count": 7255,
     "spec_comparator_checked": 124,
-    "spec_mismatches": [],
-    "stderr_tail": ""
+    "spec_mismatches": []
   },
   "kernel_fidelity": {
     "ok": true,
     "errors": [],
-    "spec_module": "CappedRedBlack.Spec",
     "statements": {
       "CappedRedBlack.paper_thm_obstruction": "∀ {a b : ℕ},\n  1 ≤ a →\n    2 * a < b →\n      have L := ↑a / ↑b;\n      (0 < L ∧ L < 1 / 2) ∧ CappedRedBlack.ReachableOneSubL L ⊆ CappedRedBlack.DyadicOver b ∩ Set.Ioo 0 1 ∧ (CappedRedBlack.CoarseGrid b ⊆ CappedRedBlack.ReachableOneSubL L → CappedRedBlack.ReachableOneSubL L = CappedRedBlack.DyadicOver b ∩ Set.Ioo 0 1 ∧ ¬∃ f ∈ Set.Ioo L (1 - L), f - L ∈ CappedRedBlack.ReachableOneSubL L ∧ f + L ∉ CappedRedBlack.ReachableOneSubL L)",
       "CappedRedBlack.paper_thm_cassini_two": "∀ {q : ℕ},\n  3 ≤ q →\n    ∀ {w : ℝ},\n      w ∈ Set.Ioo 0 (1 / 2) →\n        have b := 2 * ↑q + 1;\n        have L := 2 / b;\n        have x_q := 13 / (4 * b);\n        have s_q := 7 / (4 * b);\n        (0 < L ∧ L < 1 / 3) ∧ CappedRedBlack.CoarseGrid (2 * q + 1) ⊆ CappedRedBlack.ReachableOneSubL L ∧ (∀ (f : ℝ), ¬CappedRedBlack.IsSchweinsbergWitness L f) ∧ x_q ∈ Set.Ioo L (1 - L) ∧ s_q = L - 1 / (4 * b) ∧ s_q < CappedRedBlack.boldStake L x_q ∧ CappedRedBlack.IsBoldHarmonic L w (CappedRedBlack.boldValue L w) ∧ ∀ (Q : ℝ → ℝ), CappedRedBlack.IsBoldHarmonic L w Q → CappedRedBlack.bellmanExcess w Q x_q s_q = w ^ q * (1 - w) ^ (q + 2) * (1 - 2 * w) * CappedRedBlack.homogS (q - 2) w / (CappedRedBlack.homogS (q - 1) w * (CappedRedBlack.homogS q w ^ 2 - w ^ q * (1 - w) ^ q)) ∧ 0 < CappedRedBlack.bellmanExcess w Q x_q s_q",
@@ -11268,413 +10656,6 @@
       "CappedRedBlack.gridPolicyIter",
       "CappedRedBlack.howardPolicy",
       "CappedRedBlack.howardImprove"
-    ],
-    "footguns": [
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.CoarseGrid",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.DyadicOver",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.IsBestOneStepExcess",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.IsGridGap",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.SchweinsbergCriterion",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "CappedRedBlack.boldValue",
-        "details": [
-          "iSup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "CappedRedBlack.gridOptIter",
-        "details": [
-          "iSup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "CappedRedBlack.gridOptValue",
-        "details": [
-          "iSup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "CappedRedBlack.gridPolicyValue",
-        "details": [
-          "iSup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.gridStakeValue",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.homogS",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.howardPolicy",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "CappedRedBlack.optValue",
-        "details": [
-          "iSup"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_prop_18_37",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "CappedRedBlack.paper_prop_18_37",
-        "details": [
-          "Polynomial.natDegree"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "modulo_operator",
-        "declaration": "CappedRedBlack.paper_prop_18_37",
-        "details": [
-          "HMod.hMod",
-          "HMod.hMod at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.paper_prop_18_37",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_prop_census",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Nat",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.paper_prop_census",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_prop_pi_one",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_prop_pi_two",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_prop_sturm50",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Nat",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "modulo_operator",
-        "declaration": "CappedRedBlack.paper_prop_sturm50",
-        "details": [
-          "HMod.hMod",
-          "HMod.hMod at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_prop_witness50",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_thm_cassini_four",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.paper_thm_cassini_four",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_thm_cassini_two",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.paper_thm_cassini_two",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_thm_hps",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Nat",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "modulo_operator",
-        "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-        "details": [
-          "HMod.hMod",
-          "HMod.hMod at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Nat",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_thm_obstruction",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "CappedRedBlack.paper_thm_wilkins",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.paper_thm_wilkins",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "CappedRedBlack.Spec",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "CappedRedBlack.rowCoprime",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      }
     ],
     "orphan_instances": [],
     "sanity_theorems": [
@@ -12941,202 +11922,17 @@
         "statement": "CappedRedBlack.IsBestOneStepExcess (1 / 2) (1 / 4) 2 1 0"
       }
     ],
-    "bridges": [
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_thm_obstruction"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_thm_obstruction",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_thm_cassini_two"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_thm_cassini_two",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_thm_wilkins"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_thm_wilkins",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_prop_18_37"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_prop_18_37",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_thm_mersenne_rot"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_thm_mersenne_rot",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_thm_hps"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_thm_hps",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_prop_sturm50"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_prop_sturm50",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_prop_pi_one"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_prop_pi_one",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_prop_pi_two"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_prop_pi_two",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_thm_cassini_four"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_thm_cassini_four",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_thm_mersenne_num"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_thm_mersenne_num",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_prop_census"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_prop_census",
-        "to": []
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "from": [
-          "CappedRedBlack.paper_prop_witness50"
-        ],
-        "kind": "implication",
-        "name": "CappedRedBlackEquiv.equiv_prop_witness50",
-        "to": []
-      }
-    ],
-    "packet_sha256": "231a8c780e33ff845f3b66d7c2d54c102361f96985983058d5eefb716c7f7c78",
+    "bridges": [],
+    "omitted_internal_bridges": 13,
     "cited_hypotheses": [
       "CappedRedBlack.SchweinsbergCriterion"
     ],
     "cited_binders": {}
   },
   "target": "CappedRedBlack",
-  "spec_file": "CappedRedBlack/Spec.lean",
   "sanity_file": "CappedRedBlack/Sanity.lean",
-  "source_doc": "lean/sources/hughes-capped-red-and-black-draft3.tex",
   "source_files": 160,
-  "sources_sha256": "9f31da33104566498ad4c7c6fecac5c5cf399e98f7bab1d0bfe96fd542a7f1af",
+  "sources_sha256": "6ab26560f9cea2809d859c621435cc2b69522e4d82dccb0d9f4c8755ff12d5a6",
   "per_file_sha256": {
     "CappedRedBlack.lean": "1193802ad9dfcfc405840e659528c32689f7d26913a36cb4054250295c29ff86",
     "CappedRedBlack/Basic.lean": "98ff129b6c24fd9e60a33c202b3f9429e5c0b53d29b63a0db7d52535cee849fc",
@@ -13266,13 +12062,12 @@
     "CappedRedBlack/Caps/Cap9_50.lean": "1532a279bdfd0312e7500c94832d666b549506c92463c379b33513c9ffba832f",
     "CappedRedBlack/CassiniExcess.lean": "adf40fef15ab4f37205d3bcc2d76e7fd2c687deafb982028b70d0541be39a7cf",
     "CappedRedBlack/CorRatio.lean": "a114d31d93bff4833b826b990bbfdbb6875ae03909727887bfcbf657da961bd7",
-    "CappedRedBlack/CorRatioBridge.lean": "3351d6f935baf47e003d8ece36749c4d19654c7446ebb3e66842b85690ccbe70",
+    "CappedRedBlack/CorRatioBridge.lean": "3735a20fb8e876bb37ecde75e8a0401a55ee80a3d7ded60d12eaf75a74842305",
     "CappedRedBlack/CorRatioProofs.lean": "ee22e1fefcf6590f2f0473a7cc9e4a97ffff7d36831bbe7169e2fae49d515fed",
-    "CappedRedBlack/CorRatioSanity.lean": "3e5b51f0421f24fc3a0e233726b347747be9659bec0e9ac5d24e6b0600e8971b",
-    "CappedRedBlack/CorRatioStatements/Spec.lean": "df5d46e117722763fa5580e9c5af29fef4a4d97e3455eacb1e337879e1ff57d1",
-    "CappedRedBlack/CorRatioVerify.lean": "79e993c64289eb06f039de3b2fd682a0e574f4ea2fa5c9125ad356635e737d3f",
+    "CappedRedBlack/CorRatioSanity.lean": "6065be60a3c65ba532856c365f56a1ee6ec27aa121176dcbb520fe558e83e474",
+    "CappedRedBlack/CorRatioVerify.lean": "8d448c700bb648f02ccc7a7ed6e0e074ce09775c41394bbe75a073910ca68e84",
     "CappedRedBlack/FourOverFourQPlusOne.lean": "e078314c5c623302a4cdbd0676329447dabfbec3f37e1e80df9c13e7968f0c43",
-    "CappedRedBlack/GridMdp.lean": "115d24cbfaa24eb9978713abbf387878b731200b20e3ce7a8706daaec8de7f60",
+    "CappedRedBlack/GridMdp.lean": "b870f411550390a1da0b0d93bb3f81d4f0d55a2bbed266f36e81c611e4c7570d",
     "CappedRedBlack/HpsMeasureAndPersistence.lean": "74a315a1bca61f29d05ce1b5ba54c0ae53872fb575a8ec5ceb9cba08c6599608",
     "CappedRedBlack/MersenneFamilies.lean": "a3fc460fe62e234b7967f22b78338ceeebdd0987795a0b56f37dc9b1d516a23f",
     "CappedRedBlack/PaperClaims.lean": "f7565ca94fcdf421a2a51cad269bcc2400c59334a6f04f61037537aefe7aa3a7",
@@ -13285,15 +12080,14 @@
     "CappedRedBlack/PropPiOne.lean": "aa4a119054bdc4e5d2dd514333d74485531e63e27e6f923e3316ac65690cd05d",
     "CappedRedBlack/PropPiTwo.lean": "cc9d0d10000641c88438503f2db8c4dccbf16247bc07f4fd61f4b482bcc2bdb8",
     "CappedRedBlack/Q3Reduction.lean": "621703a1019cc48bb2884a98e657abf65b2fd120924140511ca89688eedc0df4",
-    "CappedRedBlack/Sanity.lean": "590e566b5b34f9ef215f9a59edc78e29540e17f31fc75ab3f20cc1f251784cdd",
+    "CappedRedBlack/Sanity.lean": "0de69c42121f4389fa8e90245ccb7e14f695380a82901ec0e71d4cee7fdfff34",
     "CappedRedBlack/SchweinsbergTrap.lean": "981d063b0b5c7aad5b0c706cad037ba009b96ccdf1584f758b8a010089888464",
-    "CappedRedBlack/Spec.lean": "6378cd5a9e8ce805408730dd2c89cb309c9382e4c3f82e2da01c3c728dd4df76",
     "CappedRedBlack/Sturm50.lean": "d661d28c2883da823404c1c055794b68f50cd047d28baf74218dbbe5a225ed92",
-    "CappedRedBlack/Verify.lean": "d0d9103b3f6ba7b6f4b720cc5286b75911231a61f2d0e2d780e65523b9261261",
+    "CappedRedBlack/Verify.lean": "e4108d4348de5c8065f748ba1a2da8e372a67cc197db446734576935862df148",
     "CappedRedBlack/WilkinsOptimality.lean": "6201f6c1ea218ac15ec28c0318bb4c550f152c89eed0c3578ac70ac1276b6491"
   },
   "inputs_sha256": {
-    "CappedRedBlack/Verify.lean": "d0d9103b3f6ba7b6f4b720cc5286b75911231a61f2d0e2d780e65523b9261261",
+    "CappedRedBlack/Verify.lean": "e4108d4348de5c8065f748ba1a2da8e372a67cc197db446734576935862df148",
     "CappedRedBlack.lean": "1193802ad9dfcfc405840e659528c32689f7d26913a36cb4054250295c29ff86",
     "CappedRedBlack/Basic.lean": "98ff129b6c24fd9e60a33c202b3f9429e5c0b53d29b63a0db7d52535cee849fc",
     "CappedRedBlack/CapCert.lean": "2730f074f48688f5c6f7096076be99865234bd1a92bab68a2d9f534e88bfeb03",
@@ -13422,12 +12216,12 @@
     "CappedRedBlack/Caps/Cap9_50.lean": "1532a279bdfd0312e7500c94832d666b549506c92463c379b33513c9ffba832f",
     "CappedRedBlack/CassiniExcess.lean": "adf40fef15ab4f37205d3bcc2d76e7fd2c687deafb982028b70d0541be39a7cf",
     "CappedRedBlack/CorRatio.lean": "a114d31d93bff4833b826b990bbfdbb6875ae03909727887bfcbf657da961bd7",
-    "CappedRedBlack/CorRatioBridge.lean": "3351d6f935baf47e003d8ece36749c4d19654c7446ebb3e66842b85690ccbe70",
+    "CappedRedBlack/CorRatioBridge.lean": "3735a20fb8e876bb37ecde75e8a0401a55ee80a3d7ded60d12eaf75a74842305",
     "CappedRedBlack/CorRatioProofs.lean": "ee22e1fefcf6590f2f0473a7cc9e4a97ffff7d36831bbe7169e2fae49d515fed",
-    "CappedRedBlack/CorRatioSanity.lean": "3e5b51f0421f24fc3a0e233726b347747be9659bec0e9ac5d24e6b0600e8971b",
-    "CappedRedBlack/CorRatioVerify.lean": "79e993c64289eb06f039de3b2fd682a0e574f4ea2fa5c9125ad356635e737d3f",
+    "CappedRedBlack/CorRatioSanity.lean": "6065be60a3c65ba532856c365f56a1ee6ec27aa121176dcbb520fe558e83e474",
+    "CappedRedBlack/CorRatioVerify.lean": "8d448c700bb648f02ccc7a7ed6e0e074ce09775c41394bbe75a073910ca68e84",
     "CappedRedBlack/FourOverFourQPlusOne.lean": "e078314c5c623302a4cdbd0676329447dabfbec3f37e1e80df9c13e7968f0c43",
-    "CappedRedBlack/GridMdp.lean": "115d24cbfaa24eb9978713abbf387878b731200b20e3ce7a8706daaec8de7f60",
+    "CappedRedBlack/GridMdp.lean": "b870f411550390a1da0b0d93bb3f81d4f0d55a2bbed266f36e81c611e4c7570d",
     "CappedRedBlack/HpsMeasureAndPersistence.lean": "74a315a1bca61f29d05ce1b5ba54c0ae53872fb575a8ec5ceb9cba08c6599608",
     "CappedRedBlack/MersenneFamilies.lean": "a3fc460fe62e234b7967f22b78338ceeebdd0987795a0b56f37dc9b1d516a23f",
     "CappedRedBlack/PaperClaims.lean": "f7565ca94fcdf421a2a51cad269bcc2400c59334a6f04f61037537aefe7aa3a7",
@@ -24480,122 +23274,8 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
-    "CappedRedBlack/CorRatioStatements/Spec.lean": {
-      "code_sha256": "b0183731a546be55c4a217e5057b5615d3d6197858bf27967e0029b4f91bed6a",
-      "code_lines": 122,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          21,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          26,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
     "CappedRedBlack/CorRatioVerify.lean": {
-      "code_sha256": "79e993c64289eb06f039de3b2fd682a0e574f4ea2fa5c9125ad356635e737d3f",
+      "code_sha256": "8d448c700bb648f02ccc7a7ed6e0e074ce09775c41394bbe75a073910ca68e84",
       "code_lines": 22,
       "doc_slots": [
         [
@@ -26097,265 +24777,6 @@
       "unclosed_comment": false,
       "unclosed_string": false
     },
-    "CappedRedBlack/Spec.lean": {
-      "code_sha256": "0f6497da5bc8396d0ce71406df853e3f441a471adc05025ddb5063203d5d265e",
-      "code_lines": 563,
-      "doc_slots": [
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          45,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          140,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          146,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          152,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          160,
-          false,
-          "decl_doc"
-        ],
-        [
-          162,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          171,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "mod_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "decl_doc"
-        ],
-        [
-          187,
-          false,
-          "decl_doc"
-        ],
-        [
-          189,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          248,
-          false,
-          "decl_doc"
-        ],
-        [
-          267,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          301,
-          false,
-          "decl_doc"
-        ],
-        [
-          319,
-          false,
-          "decl_doc"
-        ],
-        [
-          357,
-          false,
-          "decl_doc"
-        ],
-        [
-          401,
-          false,
-          "decl_doc"
-        ],
-        [
-          431,
-          false,
-          "decl_doc"
-        ],
-        [
-          443,
-          false,
-          "decl_doc"
-        ],
-        [
-          520,
-          false,
-          "decl_doc"
-        ],
-        [
-          548,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
     "CappedRedBlack/Sturm50.lean": {
       "code_sha256": "20f5cca9626bb8c388dcb5f9ab4db6ad0a5f8ab01634bc04603bad03ac9c0519",
       "code_lines": 1075,
@@ -26436,8 +24857,8 @@
       "unclosed_string": false
     },
     "CappedRedBlack/Verify.lean": {
-      "code_sha256": "cf6cc4e35acb601aeaaace15f90201582211ce5b8d36d8f7048e09478f681b8c",
-      "code_lines": 3207,
+      "code_sha256": "e78834b7069df66f4feeda9062a34b4ca6801ff8f69eef8179b8cafee4d55e34",
+      "code_lines": 3240,
       "doc_slots": [
         [
           2,
@@ -26608,13 +25029,11 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
     "file": "Sanity.lean",
-    "spec_file": "Spec.lean",
     "theorems": [
       "CappedRedBlackSanity.paper_thm_obstruction_nonvacuous",
       "CappedRedBlackSanity.paper_thm_cassini_two_nonvacuous",

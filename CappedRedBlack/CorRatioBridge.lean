@@ -6,7 +6,7 @@ public import CappedRedBlack.CorRatio
 
 set_option autoImplicit false
 
-/-! The four definitions that `CorRatioStatements/Spec.lean` restates are the library's, by `rfl`. -/
+/-! The four definitions that `Challenge.lean` restates are the library's, by `rfl`. -/
 
 @[expose] public section
 

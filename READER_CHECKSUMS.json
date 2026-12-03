@@ -4,35 +4,43 @@
   "files": [
     {
       "path": "CappedRedBlack/README.md",
-      "source_sha256": "167f99c687dcf24b7003c63a6ae601648a6694e185f4e42af182a23ec616137e",
+      "source_sha256": "984043e8f04017d3dd38f9211f77b26be3c2084994b716b0e6000b6cb8d46c4c",
       "source_lines": 137,
-      "reader_sha256": "ec996c1205c6a0b2b2e42f6435d2cfcda0367ffc6d54af96bb6de9016062e593",
+      "reader_sha256": "07cda8f397720c39726be1c4f679ca2684491f58a0767de90c12aef4ef1041a1",
       "reader_lines": 137,
       "summary": "1 internal workflow field removed"
     },
     {
       "path": "CappedRedBlack/Sanity.lean",
-      "source_sha256": "590e566b5b34f9ef215f9a59edc78e29540e17f31fc75ab3f20cc1f251784cdd",
+      "source_sha256": "0de69c42121f4389fa8e90245ccb7e14f695380a82901ec0e71d4cee7fdfff34",
       "source_lines": 741,
-      "reader_sha256": "33f340fb5907f1bca7b757c87eb8e7acf9ee90520862dcc948abfe2867fe963d",
+      "reader_sha256": "d2edda5fd9b4ac44ea8d76ec0a158f35dbc3230bbd5e224813bdb772f366aa5d",
       "reader_lines": 741,
       "summary": "excluded module imports rewritten"
     },
     {
+      "path": "CappedRedBlack/fidelity-packet.json",
+      "source_sha256": "3e0790a0ba70cb142ffd86231cc98d8fb69c168bfc1a503d8df5271ba16dfd5c",
+      "source_lines": 691,
+      "reader_sha256": "9835ad1912fa77ae77d3fe30bdd03b679f2193e0f2180d82816966463cd6f7f7",
+      "reader_lines": 689,
+      "summary": "3 internal workflow fields removed"
+    },
+    {
       "path": "CappedRedBlack/fidelity.json",
-      "source_sha256": "fd9faeb347fbfd7ba5100dbbbc2484e9e54b779146ea9fc993fe6bb9c450ebf0",
-      "source_lines": 1174,
-      "reader_sha256": "1767a25fd4174a45abcd3e887881915056bbad2433e532d2e9b91ac21aac9d39",
-      "reader_lines": 728,
-      "summary": "70 excluded-module rows removed; 24 internal workflow fields removed; 1 text field normalized"
+      "source_sha256": "3f9324092b4c90ac65d2821858e46909939cc58f7e535780dc9083dae3bfb56f",
+      "source_lines": 1182,
+      "reader_sha256": "11c7c0f8813e54ca29872451308c7bf5739322cf9d193599b6387217eef3e9fc",
+      "reader_lines": 709,
+      "summary": "69 excluded-module rows removed; 24 internal workflow fields removed; 3 text fields normalized"
     },
     {
       "path": "CappedRedBlack/receipt.json",
-      "source_sha256": "d3fc8838f47e0c7b11ff48463894f39b8d627acf3cb31760e7a60ad078a712b5",
-      "source_lines": 29096,
-      "reader_sha256": "19bb4213270b036606b5207819d2594fd51834dff26692bb1012548ec832044a",
-      "reader_lines": 26719,
-      "summary": "121 excluded-module rows removed; 18 internal workflow fields removed"
+      "source_sha256": "843d372e0662ec3f70d2b485460d2dee210e782370f4eeddb367096f5df58a0f",
+      "source_lines": 29143,
+      "reader_sha256": "cff58abd3da94671b62f4bf12d9ddff00fec5bc3a26b43c86e9fb74afe7c817d",
+      "reader_lines": 25138,
+      "summary": "1 excluded-module row removed; 33 internal workflow fields removed"
     },
     {
       "path": "README.md",
@@ -41,6 +49,14 @@
       "reader_sha256": "81c1b92f43731a208497e02ddb55e9beba771ad6d44647579109dad1dd2e4fdc",
       "reader_lines": 26,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "eb8f50abe75b1ac444fc88829d9317faf21199f54641182fa79c26157d69f0dd",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
     },
     {
       "path": "tools/gen_cap.py",

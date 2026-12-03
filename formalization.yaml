@@ -95,7 +95,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated review)"
-  notes: "Checked via CappedRedBlack/Verify.lean (3,205 public declarations; zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+  notes: "Checked via CappedRedBlack/Verify.lean (3,238 public declarations; zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "CappedRedBlack"

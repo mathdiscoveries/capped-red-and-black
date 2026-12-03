@@ -10,7 +10,7 @@ import Mathlib.Tactic
 Formalizes the finite-grid Markov decision problem `G_N = {i / N : 0 ≤ i ≤ N}` of
 Proposition `prop:pi`:
 
-1. **Frozen Grid MDP Definitions (`Spec.lean` lines 302–373, character for character):**
+1. **Frozen Grid MDP Definitions (matching `Challenge.lean`, character for character):**
    `gridStakeValue`, `gridOptIter`, `gridOptValue`, `gridPolicyIter`, `gridPolicyValue`,
    `howardImprove`, `howardPolicy`, `HowardIterations`, `IsBestOneStepExcess`, `IsGridGap`.
 2. **Contraction & Uniqueness:**
@@ -34,7 +34,7 @@ Proposition `prop:pi`:
 
 namespace CappedRedBlack
 
-/-! ## 1. Frozen Grid MDP Definitions (`Spec.lean` lines 302–373) -/
+/-! ## 1. Frozen Grid MDP Definitions (matching `Challenge.lean`) -/
 
 /-- One-step value at state `i` of the stake `s` against the value vector `V`. -/
 def gridStakeValue (w : ℝ) (N : ℕ) (V : ℕ → ℝ) (i s : ℕ) : ℝ :=

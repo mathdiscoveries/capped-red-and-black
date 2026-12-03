@@ -7,10 +7,10 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Sanity & Planted-Mutant Tests for `CappedRedBlack/Spec.lean`
+# Sanity & Planted-Mutant Tests for `Challenge.lean`
 
 Non-vacuity witnesses for every parameterized Spec theorem, affirmative and negative
-(planted-mutant) tests for every custom definition in `Spec.lean`, the printed-value
+(planted-mutant) tests for every custom definition in `Challenge.lean`, the printed-value
 checks for `isNonSchw50` and `schwCert50` (ruling item 6), and the planted-mutant
 rejection witness for `paper_prop_18_37`'s existential `R_38` binding (ruling 16:13Z).
 Zero `sorry`, zero `native_decide`, standard axioms only.

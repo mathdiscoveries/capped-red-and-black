@@ -2,19 +2,20 @@
   "schema_version": 2,
   "target": "CappedRedBlack",
   "spec_commit": "0f6c11c",
-  "sources_sha256": "9f31da33104566498ad4c7c6fecac5c5cf399e98f7bab1d0bfe96fd542a7f1af",
+  "sources_sha256": "6ab26560f9cea2809d859c621435cc2b69522e4d82dccb0d9f4c8755ff12d5a6",
   "sources_commit": "907a5f2",
-  "packet_sha256": "231a8c780e33ff845f3b66d7c2d54c102361f96985983058d5eefb716c7f7c78",
-  "first_reading_sha256": "f4a75cf9a19511146b46c31fe98aab5b8218cd54590134f8ffe5caec81f8e1b3",
   "auditors": [
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "f4a75cf9a19511146b46c31fe98aab5b8218cd54590134f8ffe5caec81f8e1b3"
+      "blocking_reds": 0
+    },
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0
     }
   ],
   "scope": {
-    "summary": "Statement-fidelity and proof-trust audit of CappedRedBlack Spec.lean (commit 0f6c11c): 13 theorems for the paper's 12 main claims (prop:pi split into C12 and C13), 37 definitions, SchweinsbergCriterion isolation, 49 footgun sign-offs and 13 independent equivalence bridges. All 13 claims exact; 4 of them (C4, C5, C10, and the conditional conjuncts of C11) carry SchweinsbergCriterion as an inner premise.",
+    "summary": "Statement-fidelity and proof-trust audit of CappedRedBlack the frozen specification (source-only) (commit 0f6c11c): 13 theorems for the paper's 12 main claims (prop:pi split into C12 and C13), 37 definitions, SchweinsbergCriterion isolation, 49 footgun sign-offs and 13 independent equivalence bridges. All 13 claims exact; 4 of them (C4, C5, C10, and the conditional conjuncts of C11) carry SchweinsbergCriterion as an inner premise.",
     "disclosures": [
       "sources/chen2008-lemma1.md is marked [to check] because Chen–Chung–Hsiau–Yao (2008, JAP 45(2), doi:10.1239/jap/1231340231) is paywalled on Cambridge Core; the Lemma 1 inequality form was checked against Draft 3 lines 599–606 and Schweinsberg (2005, arXiv:math/0412362).",
       "This auditor did not build, run Lean, run lake, or run check-lean."
@@ -32,8 +33,7 @@
       "lean_statement_sha256": "d9bcfd57f5e71fd9f9c3309ff85f1aa3b8f104f7a25a6d59133fc5bba2f6c3c0",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_obstruction_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact. Binders a b : ℕ, 1 ≤ a, 2a < b, L = a/b (no coprimality, as in the paper). (1) ReachableOneSubL L ⊆ DyadicOver b ∩ (0,1); (2) CoarseGrid b ⊆ S_L → S_L = DyadicOver b ∩ (0,1) ∧ no f ∈ (L,1−L) with f−L ∈ S_L, f+L ∉ S_L (inline form of IsSchweinsbergWitness). Extra conjunct 0 < L < 1/2 is a consequence. ReachableOneSubL uses non-absorbing steps with both endpoints in (0,1) = the paper's →_L; DyadicOver uses i : ℤ, k : ℕ = 𝒟_b; b ≥ 3 so no DyadicOver 0 junk. Back-translation agrees clause for clause."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C2",
@@ -46,8 +46,7 @@
       "lean_statement_sha256": "d12e5390251a4ea05233d128c879ce78e7a0b92917f1ac06be4982eccdb8e3d0",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_cassini_two_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact. q ≥ 3, w ∈ (0,1/2), b = 2q+1, L = 2/b, x_q = 13/(4b), s_q = 7/(4b): 0 < L < 1/3, A_L ⊆ S_L, no witness, x_q ∈ (L,1−L), s_q = L − 1/(4b), s_q < s_bold(x_q), Q_{L,w} bold-harmonic (the paper's \"in particular\"), and for every bold-harmonic Q the closed form w^q w̄^{q+2}(1−2w)S_{q−2}/(S_{q−1}(S_q² − w^q w̄^q)) and positivity. homogS = eq:homogS (S_0 = 0); q − 2, q − 1 do not truncate. Auditor exact-arithmetic check (work/check.py): closed form equals the orbit-solved excess for q = 3..7 at w = 1/4, 1/7, 2/5 (15/15)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C3",
@@ -60,8 +59,7 @@
       "lean_statement_sha256": "a1d997704fe09b4ee3dbcd42753da00b6895780fc2b1bb3a59808472f9076261",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_cassini_four_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact. Same shape as C2 with b' = 4q+1 (cast of ℕ), L' = 4/b', x' = 11/(2b'), s' = 7/(2b') = L' − 1/(2b'), closed form w^{q+1}w̄^{q+1}(1−2w)S_{q−2}/(S_{q−1}(S_q² − w^{q+1}w̄^{q+1})) for every bold-harmonic Q, positivity, and IsBoldHarmonic for Q_{L',w}. Auditor exact check: closed form equals the orbit excess for q = 3..7 at three w (15/15)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C4",
@@ -75,7 +73,6 @@
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_mersenne_num_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact under the single cited premise. k ≥ 2, q ≥ 3, a = 2^k − 1, b = qa + 1, L = a/b, f_L = (1 + (q−3)L)/2. Unconditional: 0 < L < 1/3, b / a = q, b % a = 1 (r = 1), Coprime a b, (q−1)L ∉ S_L, f_L ∈ (L,1−L), f_L − L ∈ S_L, f_L + L ∉ S_L. Conditional, as an inner implication: SchweinsbergCriterion → ∀ w ∈ (0,1/2), ∃ x ∈ (0,1), Q_{L,w}(x) < U_{L,w}(x) = \"non-optimal for every w\". Matches the paper's Scope tier \"Lean 4 given Schweinsberg's Proposition 2.1\". The bridge re-derives the conclusion from the blind (rational-L) form of the criterion, so the Spec's real-L generality of the premise is not load-bearing.",
       "cited_hypotheses_used": [
         "CappedRedBlack.SchweinsbergCriterion"
       ]
@@ -92,7 +89,6 @@
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_mersenne_rot_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact under the single cited premise. t ≥ 1, r = 2t+1; ∃! s ≥ 2 with 2^{s−1} < r < 2^s; for that s: infinitely many valid m; every m ≡ 1 [MOD φ(r)], m ≥ 2s+1, valid; for every valid m: a = (b − r)/2, b = 2a + r, L = a/(2a + r), 1/3 < L < 1/2, gcd(a,b) = 1, 1/2 ∈ (L,1−L), 1/2 − L ∈ S_L, 1/2 + L ∉ S_L; SchweinsbergCriterion → non-optimality for every w. \"∀ s with the property\" is equivalent to \"the unique s\" given the ∃! conjunct; ℕ subtractions do not truncate (b = 2a + r is asserted in ℕ).",
       "cited_hypotheses_used": [
         "CappedRedBlack.SchweinsbergCriterion"
       ]
@@ -108,8 +104,7 @@
       "lean_statement_sha256": "8e76e3f307e9098b6b84f87add79914ab9cd267a28c7146c249060b15a8b4161",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact; binder-free (no witness needed). (1) L ∈ (0,1/2], w ∈ (0,1): Q(L/2^n) = w^n Q(L), Q(1 − L/2^n) = 1 − (1−w)^n(1 − Q(1−L)) for every bold-harmonic Q and n; Continuous (boldValue L w) on ℝ. (2) L ≥ 1/3, w ∈ (0,1): Q(1/3) = w²/(1−w+w²), Q(2/3) = w/(1−w+w²) (checked by hand); L ≥ 1/3, w ∈ (0,1/2): 1/3, 2/3 ∈ B_{w,L}. (3) L ∈ (0,1/3], w ∈ (0,1/2): one valid stake with positive excess of Q_{L,w} at x₀ ∈ (0,1) ⇒ volume B_{w,L} = 0; and both families have vol = 0 for all q ≥ 3, w. Parts (1)–(2) quantify over bold-harmonic Q exactly as the paper does; existence of such Q (Q_{L,w}) is the paper's standing fact after def:harmonic, not part of this claim (back-translator vacuity note, non-blocking)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C7",
@@ -122,8 +117,7 @@
       "lean_statement_sha256": "d6bd4339b3ada7f45874c5eac77dc3f2106cf12ff7fd6da0ed9b37b673e9d233",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_wilkins_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact. n ≥ 2, w ∈ (0,1/2), u = w̄/w; 1 < u. (1) Δ_{1/2} ≤ 0 on x ∈ [0,1], 0 ≤ s ≤ min(x,1−x); Q_L = Q_{1/2} = U_L for all L ≥ 1/2, x ∈ ℝ; Q_{1/2,w'} bold-harmonic, |·| ≤ 1, unique bounded bold-harmonic for every w' ∈ (0,1). (2) both forms of Wilkins eq. (4) for m < n, f ∈ [0,1] (auditor checked their equality via u^n − 1 = (1−2w)S_n/w^n); grid values for m ≤ n; uniqueness for (1/n, w'). (3) Q_{1/n} = U_{1/n} on ℝ, B_{w,1/n} = (0,1), eq:wilkins-nonuniq, and for n ≥ 3, 1 ≤ m ≤ n−2 the valid sub-bold stake 1/(2n) at (m+1/2)/n with zero excess. n − m, n − 1 − m, n − 2 do not truncate."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C8",
@@ -136,8 +130,7 @@
       "lean_statement_sha256": "135d6c3f9f58ed8e178b287127f6bcbf5d7fd95e9d08cfc723e455b45ff4657e",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact; binder-free. ord_37(2) = 36; A_{18/37} ⊆ S; no witness; x ∈ (18/37, 19/37); 303104 = 2^13·37; s = 18/37 − 1/303104 < s_bold(x), valid; deg D_37 = 36; ∃ R ∈ ℤ[X] with deg R = 38, deg X^10(1−2X)R = 49, R, D_37 > 0 on (0,1/2), Δ = w^10(1−2w)R/D_37 > 0 for every bold-harmonic Q and w ∈ (0,1/2), positive ℕ Bernstein coefficients of 2^38 R and 2^36 D_37; an 85-element closed forward orbit (closure + reachability characterise it exactly); exact value at w = 1/4 with a bracket for ≈ 6.622 × 10^−8. R is pinned by the identity on an interval (named R_38 flag resolved; Sanity rejects the planted mutant X^38). Auditor exact check: 85-state orbit, exact w = 1/4 value, positivity at w = 1/7, 2/5. Hardening suggestion (non-blocking): add IsBoldHarmonic (18/37) w (boldValue (18/37) w) as C2/C3 do, so the ∀Q clauses visibly apply to Q_{L,w} inside this theorem. Back-translation renders \"≈ 6.622·10^−5\" — a back-translator typo; the Lean bracket 66215e−12 < Δ < 66225e−12 is right."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C9",
@@ -150,8 +143,7 @@
       "lean_statement_sha256": "403e627dcb4f9800a199213614e38878d0dbf3f6921bc3d05b5fd1336c29c3d1",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact; binder-free. Every census set is pinned to its meaning by an iff (coprime pairs; 1/2 < a/b; 0 < a/b < 1/2; A_L ⊆ S_L over real reachability; A_L \\ S_L ≠ ∅), so the lookup table isNonSchw50 cannot carry a wrong census; counts 724 = Σ(φ(b)−1), 386, 338, 209, 129, 156, 182; partitions; W_opt = (0,1/2) on the 386; no witness on the 156. Auditor recount (work/census.py, integer reachability): all counts reproduced and the isNonSchw50 table equals the computed obstructed set (156/156)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C10",
@@ -165,7 +157,6 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact under the single cited premise; binder-free. |schweinsberg50| = 182 with its iff; for each pair the explicit f = fNum/(2^k b) read from schwCert50 is a witness (unconditional), and SchweinsbergCriterion → W_opt(a/b) = ∅. Stronger than \"∃ f\" (it names the paper's explicit witness); a wrong or default table entry (f = 0) would make the statement unprovable, not vacuous.",
       "cited_hypotheses_used": [
         "CappedRedBlack.SchweinsbergCriterion"
       ]
@@ -182,7 +173,6 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "notes": "Exact; binder-free. 156 = 22 + 10 + 1 + 123; each of the 123 has x, s ∈ D_b, 0 < s < s_bold(x) with Δ > 0 for every w ∈ (0,1/2) (one stake for all w); W_opt = ∅ on the 156 obstructed caps unconditionally and on all 338 under SchweinsbergCriterion; vol B = 0 for all w on obstructed q ≥ 3 caps unconditionally and on all 209 q ≥ 3 caps under the criterion; {1/3, 2/3} ⊆ B on all 129 q = 2 caps; the five CCHY rows: valid stakes, exact excess = printed formula (2/5, 5/11, 9/19) or omitted positive factor × printed formula (6/13, 14/29), all positive. The conditional split follows the paper's Scope paragraph (unobstructed caps rest on prop:witness50). Omitted, correctly: the bibliographic split \"128 prior + 210 here\". Auditor exact check: all five CCHY identities hold exactly at w = 1/4, 1/7, 2/5 with orbit sizes 38, 68, 75, 63, 68. Sign-off 47 wording (\"b % 2\", \"b % 4\") does not match the Spec text (p.2 % p.1 under p.1 = 4); its justification is still correct (non-blocking).",
       "cited_hypotheses_used": [
         "CappedRedBlack.SchweinsbergCriterion"
       ]
@@ -198,8 +188,7 @@
       "lean_statement_sha256": "3807c180a6836422e0a214018278a1bdcfc8243028dc876691baa982bdce9721",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact; binder-free. Grid MDP on G_N with overshoot clamped at N, cap index c = M a. 1/j, j = 1..6 on G_{8j}: one Howard iteration and grid-optimal value = Q_{1/j,1/4} at every grid point (zero gap). 2/7 (G_112, c = 32, 4 it.), 3/10 (G_60, c = 18, 3), 6/19 (G_76, c = 24, 2): 0 < e < g with exact gains 187200/10063, 300/13, 90369460570725/83455116190004 and brackets for ≈ 18.6 %, 23.1 %, 1.08 %. Ties 2/5 (G_640), 4/11 (G_88), 5/13 (G_416): g = e > 0. Gain (g − e)/e·100 = crb_exact.pi_summary boost (checked for 2/7 against the table). HowardIterations: sweeps 1..n−1 change some interior stake, sweep n none, final rule attains gridOptValue; howardImprove switches only on strict improvement, smallest maximiser. The bridge proves the blind prop_pi using the library proofs of both pi theorems (standard axioms)."
+      "counts_as_lean": true
     },
     {
       "claim_id": "C13",
@@ -212,8 +201,7 @@
       "lean_statement_sha256": "afd3f11123ed7f4e659c73c193eff8c38fc5315b1fe6c9df538980989c3f6b06",
       "nonvacuous_witness": "",
       "fidelity": "exact",
-      "counts_as_lean": true,
-      "notes": "Exact; binder-free. A_L ⊆ S_L for 4/(4q+3), q = 3..25; for q = 3..8 positive excess of Q_{L,w} at (29/(4b), 15/(4b)) for every w ∈ (0,1/2) and the forward orbit (pinned by an iff) has exactly 7q + 3 states. Stake validity is not asserted, nor in the paper's statement; it holds (15 < 16, 15 < 29, 15 ≤ 4b − 29). Auditor exact check: orbit sizes 24..59 = 7q + 3 and positivity at three w for q = 3..8."
+      "counts_as_lean": true
     }
   ],
   "cited_hypotheses": [
@@ -587,10 +575,6 @@
     "accuracy": "All 49 justifications mathematically accurate. Entry 47 (modulo_operator, paper_prop_sturm50) names \"b % 2 = 1 and b % 4 = 1\", but the Spec writes p.2 % p.1 = 1 under p.1 = 4 and has no % 2; the modulus is p.1 = 4 > 0 on that filter, so the justification holds; wording nit only.",
     "unflagged_site": "optIter's inner ⨆ s ∈ Set.Icc 0 (boldStake L x) is a real iSup with junk 0 off the set, not in the static scan; harmless because the integrand lies in [0,1] for w ∈ [0,1] and the set is nonempty for x ∈ (0,1), L > 0, so it equals the supremum over valid stakes (the bridges also equate it with the independent specification's sSup of the image)."
   },
-  "backtranslation": {
-    "sha256": "9ac4ae9700b53a6985ea356e33626b4c10ec085e1b5a62bcfd8b100f9b1ea98b",
-    "packet_sha256": "231a8c780e33ff845f3b66d7c2d54c102361f96985983058d5eefb716c7f7c78"
-  },
   "reading_choices": [
     {
       "choice": "prop:pi is split into paper_prop_pi_one (grid problems at w = 1/4) and paper_prop_pi_two (the 4/(4q+3) family), so 13 Spec theorems cover 12 claims.",
@@ -637,10 +621,7 @@
       "ofReduceBool",
       "trustCompiler"
     ],
-    "exempt_files_with_sorry": [
-      "CappedRedBlack/Spec.lean",
-      "CappedRedBlack/CorRatioStatements/Spec.lean"
-    ],
+    "exempt_files_with_sorry": [],
     "axioms_out_declarations": 3203,
     "axioms_out_nonstandard": 0,
     "axioms_out_sorryAx": false,

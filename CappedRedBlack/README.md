@@ -77,7 +77,7 @@ Unconditional pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization f
 - `lean/CappedRedBlack/PaperClaims.lean` — Exact paper-claim wrappers (`paper_thm_*`, `paper_prop_*`, `paper_cor_ratio`), `SchweinsbergCriterion` (Chen 2008 Lemma 1 inequality form), and `Polynomial ℤ` proof of `paper_prop_18_37` (`1,331` lines, `30` declarations).
 - `lean/CappedRedBlack/CorRatio*.lean` & `Q3Reduction.lean` — Exact asymptotics & ratio monotonicity (`cor:ratio`, `lem:homogS`) and universal `q ≥ 3` reduction (`lem:q3-reduction`).
 - `lean/CappedRedBlack/Spec.lean`, & `Sanity.lean` — Statement-first specification (`865` lines, `13` Spec theorems, `37` defs), and non-vacuity / definition sanity suite (`742` lines, `81` declarations).
-- `lean/CappedRedBlack/Verify.lean` — Complete `#print axioms` audit covering 100% of public `theorem` and `lemma` declarations (`3,205` declarations across all library modules; `0` build warnings).
+- `lean/CappedRedBlack/Verify.lean` — Complete `#print axioms` audit covering 100% of public `theorem` and `lemma` declarations (`3,238` declarations across all library modules; `0` build warnings).
 - `lean/CappedRedBlack/receipt.json` — Fail-closed Lean 4 kernel verification receipt recording zero sorry, zero native_decide, and standard axioms only.
 
 ## Theorem-to-Lean Mapping
@@ -123,7 +123,7 @@ From the repository root (note: run `lake` from inside `lean/` so `elan` resolve
 ## Trust Boundary
 
 1. **Pure-Kernel Standard Axioms Only:**
-   - Every theorem and lemma in `CappedRedBlack` compiles with zero warnings, zero `sorry`, zero `admit`, zero custom `axiom`, zero `opaque`/`partial`, zero `unsafe`/`implemented_by`/`@[extern]`, and zero `native_decide` (`allow_native_decide: false`). Every declaration audited in `Verify.lean` (`3,205` public declarations) uses at most Lean's three standard axioms `{propext, Classical.choice, Quot.sound}`.
+   - Every theorem and lemma in `CappedRedBlack` compiles with zero warnings, zero `sorry`, zero `admit`, zero custom `axiom`, zero `opaque`/`partial`, zero `unsafe`/`implemented_by`/`@[extern]`, and zero `native_decide` (`allow_native_decide: false`). Every declaration audited in `Verify.lean` (`3,238` public declarations) uses at most Lean's three standard axioms `{propext, Classical.choice, Quot.sound}`.
 2. **100% Unconditionally Proved in the Lean Kernel:**
    - Global existence, monotonicity, and global continuity (`continuous_boldValue`) of `boldValue L w`, finite-orbit uniqueness, unconstrained `L ≥ 1/2` excessiveness and equivalence, and full Wilkins (1972) `L = 1/n` (`n ≥ 2`) eq. (4), global uniqueness, optimality (`boldValue (1/n) w = optValue (1/n) w` where `optValue` is the finite-horizon Bellman supremum / least excessive function `≥ 1_{[1, ∞)}`), and p. 570 non-uniqueness (`Basic.lean`, `WilkinsOptimality.lean`, `HpsMeasureAndPersistence.lean`).
    - Theorem 1 (`S_L ⊆ 𝒟_b ∩ (0, 1)` and `A_L ⊆ S_L →` complete failure of Schweinsberg's Reachability Criterion), the complete `724`-pair `2 ≤ a < b ≤ 50` coprime census (`386` fence + `156` `A_L ⊆ S_L` + `182` `A_L \ S_L ≠ ∅`), and explicit certified real `IsSchweinsbergWitness ((a : ℝ) / b) f` witnesses for all `182` Schweinsberg caps up to `b ≤ 50` (`SchweinsbergTrap.lean`).
