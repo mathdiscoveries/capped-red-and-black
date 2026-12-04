@@ -38,9 +38,9 @@
       "path": "CappedRedBlack/receipt.json",
       "source_sha256": "843d372e0662ec3f70d2b485460d2dee210e782370f4eeddb367096f5df58a0f",
       "source_lines": 29143,
-      "reader_sha256": "06d5f67d67c2786ef044db69c2653068927a9f6199ff09075990d01744bf276e",
-      "reader_lines": 25136,
-      "summary": "35 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
+      "reader_sha256": "d34d33ebd27151e871146f01a980dcfc00b63f3bb6b00927ed2172aa27b7e4be",
+      "reader_lines": 25134,
+      "summary": "37 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
     },
     {
       "path": "README.md",
