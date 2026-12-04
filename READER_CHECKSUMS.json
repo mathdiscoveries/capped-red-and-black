@@ -28,17 +28,17 @@
     },
     {
       "path": "CappedRedBlack/fidelity.json",
-      "source_sha256": "6b0c0fcf46c54a817847ee42f5c250dd814de354c68792c1cea246a1b7077442",
-      "source_lines": 1182,
-      "reader_sha256": "a6ff17c49981c417b046883207860a1199ede17737d545a54f9044c831de2f79",
-      "reader_lines": 582,
-      "summary": "69 excluded-module rows removed; 21 internal workflow fields removed; 1 shipped source digest/count field recomputed; 4 text fields normalized"
+      "source_sha256": "f56b6fea45b6e3a5877d932b35e5c1b82c4af6ec490bdcc38aa2c4591b502764",
+      "source_lines": 1190,
+      "reader_sha256": "9148dee009ec9f368146e032404aa586a61678b73ef0933f5bbb533173a359ac",
+      "reader_lines": 585,
+      "summary": "70 excluded-module rows removed; 21 internal workflow fields removed; 1 shipped source digest/count field recomputed; 4 text fields normalized"
     },
     {
       "path": "CappedRedBlack/receipt.json",
-      "source_sha256": "843d372e0662ec3f70d2b485460d2dee210e782370f4eeddb367096f5df58a0f",
+      "source_sha256": "c5a73eb04315062fff2c9b58093456859105cb2e63260f752129d5bb03b27aa2",
       "source_lines": 29143,
-      "reader_sha256": "d34d33ebd27151e871146f01a980dcfc00b63f3bb6b00927ed2172aa27b7e4be",
+      "reader_sha256": "5b7a4f9ec4d6bda00bed70007d7c6a6cc2c0a42d045a53c780e147b0167835d1",
       "reader_lines": 25134,
       "summary": "37 internal workflow fields removed; 2 shipped source digest/count fields recomputed"
     },

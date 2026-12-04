@@ -12,12 +12,15 @@
     {
       "verdict": "PASS",
       "blocking_reds": 0
+    },
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0
     }
   ],
   "scope": {
     "summary": "Statement-fidelity and proof-trust audit of CappedRedBlack the frozen specification (source-only) (commit 0f6c11c): 13 theorems for the paper's 12 main claims (prop:pi split into C12 and C13), 37 definitions, SchweinsbergCriterion isolation, 49 footgun sign-offs and 13 independent equivalence bridges. All 13 claims exact; 4 of them (C4, C5, C10, and the conditional conjuncts of C11) carry SchweinsbergCriterion as an inner premise.",
     "disclosures": [
-      "sources/chen2008-lemma1.md records the verbatim primary-text verification of Chen–Chung–Hsiau–Yao (2008, JAP 45(4), 1024–1038, doi:10.1239/jap/1231340231), read in full via the Cambridge Core Bronze Open Access PDF (Section 2 & Lemma 1, p. 1026), confirming the displayed inequality and real-L quantification of SchweinsbergCriterion alongside Draft 3 lines 599–606 and Schweinsberg (2005, arXiv:math/0412362).",
       "This auditor did not build, run Lean, run lake, or run check-lean."
     ]
   },
@@ -210,7 +213,7 @@
       "class": "external_literature_not_in_mathlib",
       "atomic": true,
       "source_file": "sources/chen2008-lemma1.md",
-      "citation": "J. Schweinsberg, \"Improving on bold play when the gambler is restricted\", Journal of Applied Probability 42 (2005), 321–333, doi:10.1239/jap/1118777173, arXiv:math/0412362: Proposition 2.1 (parts 1–2) with Section 2.5; in the inequality form of M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, \"On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit\", Journal of Applied Probability 45 (2008), no. 4, 1024–1038, doi:10.1239/jap/1231340231, Section 2 and Lemma 1 (p. 1026; read in full via Cambridge Core Bronze Open Access PDF, matching the displayed inequality and real-L quantification verbatim, alongside the open-access arXiv copy of Schweinsberg 2005).",
+      "citation": "J. Schweinsberg, \"Improving on bold play when the gambler is restricted\", Journal of Applied Probability 42 (2005), 321–333, doi:10.1239/jap/1118777173, arXiv:math/0412362, Proposition 2.1 (parts 1–2) and Section 2.5. M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, \"On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit\", Journal of Applied Probability 45 (2008), no. 4, 1024–1038, doi:10.1239/jap/1231340231. Section 2, p. 1026, gives the strict one-step inequality immediately before Lemma 1 for real 0 < L < 1/2 and 0 < w < 1/2. Lemma 1 draws the non-optimality consequence in eq. (1).",
       "barrier": "Mathlib has no theory of the left Hölder increments of the bold-play value function: Schweinsberg (2005) Section 2.3 needs a coupling of two gamblers on common coin flips, a supermartingale along stopping times (Proposition 2.7, Lemmas 2.3–2.8) and martingale convergence, none of which exists for this process in Mathlib.",
       "used_by": [
         "CappedRedBlack.paper_thm_mersenne_num",
@@ -228,7 +231,7 @@
       "class": "external_literature_not_in_mathlib",
       "atomic": true,
       "source_file": "sources/chen2008-lemma1.md",
-      "citation": "J. Schweinsberg, \"Improving on bold play when the gambler is restricted\", Journal of Applied Probability 42 (2005), 321–333, doi:10.1239/jap/1118777173, arXiv:math/0412362: Proposition 2.1 (parts 1–2) with Section 2.5; in the inequality form of M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, \"On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit\", Journal of Applied Probability 45 (2008), no. 4, 1024–1038, doi:10.1239/jap/1231340231, Section 2 and Lemma 1 (p. 1026; read in full via Cambridge Core Bronze Open Access PDF, matching the displayed inequality and real-L quantification verbatim, alongside the open-access arXiv copy of Schweinsberg 2005).",
+      "citation": "J. Schweinsberg, \"Improving on bold play when the gambler is restricted\", Journal of Applied Probability 42 (2005), 321–333, doi:10.1239/jap/1118777173, arXiv:math/0412362, Proposition 2.1 (parts 1–2) and Section 2.5. M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, \"On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit\", Journal of Applied Probability 45 (2008), no. 4, 1024–1038, doi:10.1239/jap/1231340231. Section 2, p. 1026, gives the strict one-step inequality immediately before Lemma 1 for real 0 < L < 1/2 and 0 < w < 1/2. Lemma 1 draws the non-optimality consequence in eq. (1).",
       "barrier": "Mathlib has no theory of the left Hölder increments of the bold-play value function: Schweinsberg (2005) Section 2.3 needs a coupling of two gamblers on common coin flips, a supermartingale along stopping times (Proposition 2.7, Lemmas 2.3–2.8) and martingale convergence, none of which exists for this process in Mathlib.",
       "used_by": [
         "CappedRedBlack.paper_thm_mersenne_num",
