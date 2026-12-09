@@ -136,3 +136,5 @@ alignment:
       informal: "Lemma 22 (Universal q >= 3 witness reduction): for L = a/(qa+r) with q >= 3 and 1 <= r < a, f_L = (1 + (q-3)L)/2 lies in (L, 1-L) with f_L - L in S_L and 2(f_L + L) - 1 = (q-1)L in A_L, so (q-1)L not in S_L makes f_L a Schweinsberg witness."
     - name: "isBoldHarmonicOn_unique_closed_finset"
       informal: "Lemma 23 (Finite-orbit maximum principle and uniqueness): for 0 < w < 1, any two functions bold-harmonic on a finite subset S of (0, 1) closed under non-absorbing bold steps from which every state reaches absorption agree identically on S."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to J. Ernest Wilkins, D. C. Heath, J. Schweinsberg, and M.-R. Chen and cited authors in sources."
