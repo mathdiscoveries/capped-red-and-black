@@ -7,9 +7,8 @@ public import CappedRedBlack.CorRatioProofs
 
 set_option autoImplicit false
 
-/-! Frozen statements of Corollary `cor:ratio` (exact asymptotics and monotone ratio
-between the two Cassini families) and Lemma `lem:homogS` of the paper
-`papers/capped-red-and-black/draft3`.
+/-! Frozen statements of Corollary 5 (`cor:ratio`, exact asymptotics and monotone ratio
+between the two Cassini families) and Lemma 20 (`lem:homogS`) of the companion manuscript.
 
 The paper writes `Δ^{(2)}_{q, w} := Δ_{2/(2q+1), w}(x_q, s_q; Q)` and
 `Δ^{(4)}_{q, w} := Δ_{4/(4q+1), w}(x'_q, s'_q; Q)` and states in Theorems
@@ -19,7 +18,8 @@ bold-harmonic `Q`. The corollary is stated here for every choice of a bold-harmo
 library proves it bold-harmonic as `CappedRedBlack.isBoldHarmonic_boldValue`), so it
 does not depend on that choice.
 
-The file imports only Mathlib. `homogS`, `boldStake`, `IsBoldHarmonic` and
+This file imports Mathlib together with `CappedRedBlack.CorRatioProofs` (the standalone
+Mathlib-only import surface is `Challenge.lean`). `homogS`, `boldStake`, `IsBoldHarmonic` and
 `bellmanExcess` restate, word for word, the definitions of the same names in
 `CappedRedBlack.CassiniExcess` and `CappedRedBlack.Basic`. Real division by zero is
 zero and natural subtraction truncates at zero; every subtraction below is on a range
@@ -172,7 +172,7 @@ theorem lem_homogS_difference {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) (
         (f (k + 1) - g (k + 1)) - (f k - g k) = ((1 - w) / w) ^ k * (f 1 - g 1) := by
   exact CorRatioProofs.lem_homogS_difference hw N f g hf hg h0 hN
 
-/-- `lem:homogS` as Draft 3 (at 3fd555d) prints it, clause for clause: for
+/-- Lemma 20 (`lem:homogS`), clause for clause: for
 `w ∈ (0, 1/2)`, `0 < w < 1/2 < w̄ < 1`; (a) and (b) as in `lem_homogS`; (c)
 `S_q² > w^q w̄^q > w^{q+1} w̄^{q+1}` and `S_{q-1}² > w^{q-1} w̄^{q-1}` for all
 `q ≥ 3`; (d) the interpolation formula for `N ≥ 1`. -/

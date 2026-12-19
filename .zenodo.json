@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Obstructions, Two Closed-Form Cassini Families, Wilkins Optimality, Measure-Zero Dichotomy, and Complete Phase Diagram through Denominator 50 for Capped Red-and-Black",
-  "description": "Lean 4 + Mathlib formalization for capped red-and-black: 9 of 13 main results proved unconditionally in Lean (+ 4 conditional given Schweinsberg's Proposition 2.1), plus Corollary 5 and supporting Lemmas 20-23 (18 compared theorems; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/capped-red-and-black",
+  "title": "Obstructions, Two Closed-Form Cassini Families, Measure-Zero Dichotomy, and Complete Phase Diagram through Denominator 50 for Capped Red-and-Black",
+  "description": "Lean 4 + Mathlib formalization for capped red-and-black: 9 of 13 main results proved unconditionally in Lean (+ 4 conditional given Schweinsberg's Proposition 2.1), plus Corollary 5 and supporting Lemmas 20-23 (18 compared theorems prepared in comparator.json for Palomar Comparator verification against Challenge.lean on submission, which remains pending and is not hashed by the local receipt; Solution.lean and the 3,281 library declarations of CappedRedBlack/Verify.lean use zero sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound], whereas Challenge.lean intentionally contains 18 sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/capped-red-and-black",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -50,6 +50,96 @@
     },
     {
       "identifier": "https://doi.org/10.1239/jap/1231340231",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/S0021900200004952",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/1967408",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0002-9947-1943-0007929-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1090/S0025-5718-1968-0226829-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/aap/1113402400",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/jap/1165505196",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/jap/1175267173",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/jap/1214950356",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1239/jap/1238592115",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1515/integers-2012-0043",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.30757/ALEA.v20-07",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/3212483",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF00535184",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF00535498",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0304-4149(00)00069-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-540-78783-9_9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/17442508.2011.552980",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.7282/T3Q81D89",
       "relation": "references",
       "resource_type": "publication-article"
     }

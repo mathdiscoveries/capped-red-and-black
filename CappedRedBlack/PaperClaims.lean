@@ -7,6 +7,7 @@ public import CappedRedBlack.WilkinsOptimality
 public import CappedRedBlack.FourOverFourQPlusOne
 public import CappedRedBlack.HpsMeasureAndPersistence
 public import CappedRedBlack.Sturm50
+public import CappedRedBlack.Sturm50Table
 public import CappedRedBlack.PropPiOne
 public import CappedRedBlack.PropPiTwo
 public import CappedRedBlack.CorRatio
@@ -666,15 +667,19 @@ lemma aeval_bernSum_poly (bs : List ℕ) (w : ℝ) :
   intro j _
   simp [map_mul, map_pow, map_sub, map_natCast, map_ofNat]
 
-/-- Paper label `prop:18-37` (Exact resolution of the least open primitive-root cap
-`L = 18/37`). `ord_{37}(2) = 36`, `A_{18/37} ⊆ S_{18/37}` and no Schweinsberg witness exists;
+/-- Paper label `prop:18-37` (Exact resolution of `L = 18/37`, the least open cap
+in the `L = (p - 1) / (2p)` primitive-root family beyond the five preceding
+Chen–Chung–Hsiau–Yao 2008 Table 1 examples `2/5, 5/11, 6/13, 9/19, 14/29`).
+`ord_{37}(2) = 36`, `A_{18/37} ⊆ S_{18/37}` and no Schweinsberg witness exists;
 at `x = 151543/303104 ∈ (18/37, 19/37)` (`303104 = 2^13 · 37`) and strictly sub-bold stake
-`s = 147455/303104 = 18/37 - 1/303104 < s_bold(x)`, every bold-harmonic `Q` satisfies, for
-all `w ∈ (0, 1/2)`, `Δ_{18/37, w}(x, s) = w^{10} (1 - 2w) R_{38}(w) / D_{37}(w) > 0`, where
-`D_{37}(w) = 1 - w^{18} (1 - w)^{18}` (degree `36`), `R_{38} ∈ ℤ[w]` has degree `38` and the
-numerator `N = w^{10} (1 - 2w) R_{38}` has degree `49`; certified over the closed `85`-state
+`s = 147455/303104 = 18/37 - 1/303104 < s_bold(x)`, the theorem establishes the existence
+of a degree-`38` integer polynomial `R ∈ ℤ[w]` (witnessed below by `zpolyToPoly polyR38`,
+named `R_{38}` in the paper) such that `N = w^{10} (1 - 2w) R` has degree `49` and every
+bold-harmonic `Q` satisfies, for all `w ∈ (0, 1/2)`,
+`Δ_{18/37, w}(x, s) = w^{10} (1 - 2w) R(w) / D_{37}(w) > 0`, where
+`D_{37}(w) = 1 - w^{18} (1 - w)^{18}` (degree `36`), certified over the closed `85`-state
 bold-play orbit via strictly positive homogeneous Bernstein coefficients for
-`2^{38} R_{38}(w)` and `2^{36} D_{37}(w)` on `[0, 1/2]`; and the exact midpoint value
+`2^{38} R(w)` and `2^{36} D_{37}(w)` on `[0, 1/2]`; and the exact midpoint value
 `Δ_{18/37, 1/4}(x, s) = 1498983009192499007349 / 22636617861216525073233477632 ≈ 6.622 × 10^{-8}`. -/
 theorem paper_prop_18_37 :
     let L : ℝ := (18 : ℝ) / 37
@@ -1114,7 +1119,7 @@ theorem paper_prop_witness50 :
   exact (ne_of_lt hlt) hxB.2
 
 /-- Paper label `prop:sturm50` (Certified obstructed caps `b ≤ 50` and exact `ℤ[w]` audit of
-CCHY Table 1). Combines `sturm50_unconditional` (all 156 obstructed caps + 123 dyadic
+CCHY Table 1). Combines `sturm50_unconditional` (all 156 obstructed caps + 123 dyadic-over-`b`
 witnesses + 5 CCHY Table 1 rational identities) with `SchweinsbergCriterion` over the 182
 unobstructed caps (`paper_prop_witness50`). -/
 theorem paper_prop_sturm50 :
@@ -1133,13 +1138,19 @@ theorem paper_prop_sturm50 :
       (p.1 = 4 ∧ p.2 % p.1 = 1 ∧ 3 ≤ p.2 / p.1) ∨ p = (18, 37))).card = 33 ∧
     (nonSchweinsberg50.filter (fun p => ¬ (p.1 = 2 ∧ 3 ≤ p.2 / p.1) ∧
       ¬ (p.1 = 4 ∧ p.2 % p.1 = 1 ∧ 3 ≤ p.2 / p.1) ∧ p ≠ (18, 37))).card = 123 ∧
-    -- each of the remaining `123` has an explicit dyadic witness, positive on `(0, 1/2)`
+    -- each of the remaining `123` has its explicit dyadic-over-`b` witness in `sturmWitness50`,
+    -- positive on `(0, 1/2)`
+    sturmWitness50.length = 123 ∧
     (∀ p ∈ nonSchweinsberg50, ¬ (p.1 = 2 ∧ 3 ≤ p.2 / p.1) →
       ¬ (p.1 = 4 ∧ p.2 % p.1 = 1 ∧ 3 ≤ p.2 / p.1) → p ≠ (18, 37) →
-      ∃ x s : ℝ, x ∈ DyadicOver p.2 ∧ s ∈ DyadicOver p.2 ∧
-        0 < s ∧ s < boldStake ((p.1 : ℝ) / (p.2 : ℝ)) x ∧
+      ∃ x s : ℚ, (p.1, p.2, x, s) ∈ sturmWitness50) ∧
+    (∀ a b : ℕ, ∀ x s : ℚ, (a, b, x, s) ∈ sturmWitness50 →
+      (a, b) ∈ nonSchweinsberg50 ∧ ¬ (a = 2 ∧ 3 ≤ b / a) ∧
+        ¬ (a = 4 ∧ b % a = 1 ∧ 3 ≤ b / a) ∧ (a, b) ≠ (18, 37) ∧
+        (x : ℝ) ∈ DyadicOver b ∧ (s : ℝ) ∈ DyadicOver b ∧
+        0 < (s : ℝ) ∧ (s : ℝ) < boldStake ((a : ℝ) / (b : ℝ)) (x : ℝ) ∧
         ∀ w ∈ Set.Ioo (0 : ℝ) (1 / 2),
-          0 < bellmanExcess w (boldValue ((p.1 : ℝ) / (p.2 : ℝ)) w) x s) ∧
+          0 < bellmanExcess w (boldValue ((a : ℝ) / (b : ℝ)) w) (x : ℝ) (s : ℝ)) ∧
     -- hence all `338` nontrivial caps have `W_opt = ∅`
     nontrivialZone50.card = 338 ∧
     (∀ p ∈ nonSchweinsberg50,
@@ -1203,7 +1214,7 @@ theorem paper_prop_sturm50 :
       0 < bellmanExcess w (boldValue (6 / 13) w) (26295 / 53248) (24575 / 53248) ∧
       0 < bellmanExcess w (boldValue (9 / 19) w) (19503 / 38912) (18431 / 38912) ∧
       0 < bellmanExcess w (boldValue (14 / 29) w) (29105 / 59392) (28671 / 59392) := by
-  obtain ⟨hnt, hns, h156, h22, h10, h1, h33, h123, hrem, h338, hWobs, h209, hVobs,
+  obtain ⟨hnt, hns, h156, h22, h10, h1, h33, h123, -, h338, hWobs, h209, hVobs,
     h129, hq2, hv1, hv2, hv3, hv4, hv5, hcchy⟩ := sturm50_unconditional
   have hpart : ∀ p ∈ nontrivialZone50, p ∈ nonSchweinsberg50 ∨ p ∈ schweinsberg50 := by
     intro p hp
@@ -1211,7 +1222,8 @@ theorem paper_prop_sturm50 :
       (paper_prop_census).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1
     rw [← hunion, Finset.mem_union] at hp
     exact hp
-  refine ⟨hnt, hns, h156, h22, h10, h1, h33, h123, hrem, h338, hWobs, ?_, h209, hVobs, ?_,
+  refine ⟨hnt, hns, h156, h22, h10, h1, h33, h123, sturmWitness50_length, sturmWitness50_covers,
+    sturmWitness50_valid, h338, hWobs, ?_, h209, hVobs, ?_,
     h129, hq2, hv1, hv2, hv3, hv4, hv5, hcchy⟩
   · intro hS p hp
     rcases hpart p hp with hp_obs | hp_sw

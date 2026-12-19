@@ -2,8 +2,9 @@ module
 
 public import CappedRedBlack.CorRatio
 
-/-! Axiom audit of the nine `CorRatio` theorems (the statements of `Challenge.lean`,
-proved): each depends on the three standard axioms only, and any further axiom
+/-! Axiom audit of the ten `CappedRedBlack.CorRatio` library declarations below (checking neither
+`Challenge.lean` placeholders nor the two `Solution.lean` Comparator wrappers `cor_ratio` and
+`paper_lem_homogS`): each depends on the three standard axioms only, and any further axiom
 dependency anywhere below them makes its guard fail. -/
 
 /--

@@ -10,6 +10,7 @@ public import CappedRedBlack.HpsMeasureAndPersistence
 public import CappedRedBlack.CapCert
 public import CappedRedBlack.GridMdp
 public import CappedRedBlack.Sturm50
+public import CappedRedBlack.Sturm50Table
 public import CappedRedBlack.PropPiOne
 public import CappedRedBlack.PropPiTwo
 public import CappedRedBlack.PaperClaims

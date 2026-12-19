@@ -6,7 +6,7 @@ import Mathlib.Tactic
 
 set_option autoImplicit false
 
-/-! Lemma `lem:q3-reduction` of Draft 3 (Universal `q ≥ 3` witness reduction), every
+/-! Lemma 22 (`lem:q3-reduction`, Universal `q ≥ 3` witness reduction), every
 clause: for `L = a/(qa + r)` with `q ≥ 3` and `1 ≤ r < a`, and `f_L := (1 + (q - 3)L)/2`,
 `f_L ∈ (L, 1 - L)`, `f_L - L ∈ S_L`, `2(f_L + L) - 1 = (q - 1)L ∈ A_L`, and whenever
 `(q - 1)L ∉ S_L`, `f_L` is a Schweinsberg witness for `L`. The library's

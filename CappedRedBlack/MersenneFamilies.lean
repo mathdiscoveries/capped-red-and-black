@@ -7,26 +7,27 @@ public import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Tactic
 
 /-!
-# Lemma 3', Theorems 3 & 4 (Mersenne Trap Families), and Proposition 1 (`L = 18/37`)
+# Lemma 22 (`lem:q3-reduction`), Theorems 6 & 7 (Mersenne Trap Families), and Proposition 10 (`L = 18/37`)
 
-Formalizes the odd-remainder infinite families and the open primitive-root prime
-certificate (`docs/audacious/capped-red-and-black/theoretician/m1-report.md` §§2, 3.3):
+Formalizes the odd-remainder infinite families (Theorems 6–7, `thm:mersenne-num`,
+`thm:mersenne-rot`) and the primitive-root prime certificate for `L = 18/37`
+(Proposition 10, `prop:18-37`):
 
-1. **Lemma 3' (`universal_q_ge_three_reduction`):**
+1. **Lemma 22 (`lem:q3-reduction`, `universal_q_ge_three_reduction`):**
    - Universal `q ≥ 3` reduction (`1 ≤ r < a`, `b = q * a + r`, `L = a / b`,
      `f_L = (1 + (q - 3) * L) / 2`): proves `f_L ∈ (L, 1 - L)`, `f_L - L ∈ S_L`,
      and `(q - 1) * L ∉ S_L → IsSchweinsbergWitness L f_L`.
-2. **Theorem 3 (`mersenne_numerator_schweinsberg_family`):**
+2. **Theorem 6 (`thm:mersenne-num`, `mersenne_numerator_schweinsberg_family`):**
    - For every `k ≥ 2` and `q ≥ 3` (`a = 2^k - 1`, `b = q * a + 1`, `L = a / b`),
      proves `Nat.Coprime a b`, `(q - 1) * L ∉ S_L` via the closed trap `mersenneTrap k q`,
      and `IsSchweinsbergWitness L ((1 + (q - 3) * L) / 2)`.
-3. **Theorem 4 (`mersenne_bit_rotation_odd_r_family`,
+3. **Theorem 7 (`thm:mersenne-rot`, `mersenne_bit_rotation_odd_r_family`,
    `infinitely_many_coprime_mersenne_exponents`):**
    - Cyclic `m`-bit rotation `cycRot m r j`, `m`-bit binary popcount `popcountM`
      invariance (`popcountM_cycRot`) and complement separation (`popcountM_target_lt_complement`),
      Euler-totient infinitude of valid Mersenne exponents `m ≥ 2 * s + 1` with
      `Nat.Coprime r (2^m - 1)` for every odd `r ≥ 3`, and `IsSchweinsbergWitness L (1 / 2)`.
-4. **Proposition 1 (`L = 18/37` Unconditional All-`w ∈ (0, 1/2)` Resolution):**
+4. **Proposition 10 (`prop:18-37`, `L = 18/37` Unconditional All-`w ∈ (0, 1/2)` Resolution):**
    - Certifies `CoarseGrid 37 ⊆ S_{18/37}` (`no_schweinsberg_18_37`), exact rational
      formula `bellmanExcess w Q (151543/303104) (147455/303104) = w^{10} (1 - 2w) R_{38}(w) / D_{37}(w)`
      across all `IsBoldHarmonic (18/37) w Q` via the 85-state finite-orbit uniqueness
@@ -41,9 +42,9 @@ namespace CappedRedBlack
 
 open scoped BigOperators
 
-/-! ## 1. Lemma 3': Universal `q ≥ 3` Reduction -/
+/-! ## 1. Lemma 22 (`lem:q3-reduction`): Universal `q ≥ 3` Reduction -/
 
-/-- Lemma 3' (`m1-report.md` §3.3): For `q ≥ 3` and `1 ≤ r < a` (`b = q * a + r`,
+/-- Lemma 22 (`lem:q3-reduction`): For `q ≥ 3` and `1 ≤ r < a` (`b = q * a + r`,
 `L = a / b`), `f_L = (1 + (q - 3) * L) / 2` satisfies `f_L ∈ (L, 1 - L)`,
 `f_L - L ∈ ReachableOneSubL L`, and `(q - 1) * L ∉ S_L → IsSchweinsbergWitness L f_L`. -/
 theorem universal_q_ge_three_reduction {q a r : ℕ}
@@ -190,7 +191,7 @@ theorem universal_q_ge_three_reduction {q a r : ℕ}
       rw [hy_eq] at hstep hy_tail
       exact hnot ⟨hstep.2.1, hy_tail⟩
 
-/-! ## 2. Theorem 3: Infinite Two-Parameter Mersenne-Numerator Family (`q ≥ 3`) -/
+/-! ## 2. Theorem 6 (`thm:mersenne-num`): Infinite Two-Parameter Mersenne-Numerator Family (`q ≥ 3`) -/
 
 /-- Explicit trap set `B_trap = {t a / b : 1 ≤ t ≤ q - 1} ∪ {(b - 2^j) / b : 0 ≤ j < k}`
 for `a = 2^k - 1`, `b = q * a + 1`. -/
@@ -201,7 +202,7 @@ def mersenneTrap (k q : ℕ) : Set ℝ :=
     (∃ t : ℕ, 1 ≤ t ∧ t ≤ q - 1 ∧ x = ((t * a : ℕ) : ℝ) / (b : ℝ)) ∨
     (∃ j : ℕ, j < k ∧ x = ((b - 2 ^ j : ℕ) : ℝ) / (b : ℝ))}
 
-/-- Theorem 3 (`m1-report.md` §3.3): For all `k ≥ 2` and `q ≥ 3` (`a = 2^k - 1`,
+/-- Theorem 6 (`thm:mersenne-num`): For all `k ≥ 2` and `q ≥ 3` (`a = 2^k - 1`,
 `b = q * a + 1`, `L = a / b`), `Nat.Coprime a b`, `(q - 1) * L ∉ S_L`, and
 `f_L = (1 + (q - 3) * L) / 2` is an unconditional `IsSchweinsbergWitness L f_L`. -/
 theorem mersenne_numerator_schweinsberg_family {k q : ℕ} (hk : 2 ≤ k) (hq : 3 ≤ q) :
@@ -396,7 +397,7 @@ theorem mersenne_numerator_schweinsberg_family {k q : ℕ} (hk : 2 ≤ k) (hq : 
   have hred := universal_q_ge_three_reduction hq le_rfl (by omega : 1 < a)
   exact ⟨hcop, hnot_reach, hred.2.2 hnot_reach⟩
 
-/-! ## 3. Theorem 4: Mersenne-Denominator Bit-Rotation Family (`q = 2`, Every Odd `r ≥ 3`) -/
+/-! ## 3. Theorem 7 (`thm:mersenne-rot`): Mersenne-Denominator Bit-Rotation Family (`q = 2`, Every Odd `r ≥ 3`) -/
 
 /-- Cyclic `m`-bit left rotation of `r < 2^m` by `j` bit positions (`0 ≤ j ≤ m`). -/
 def cycRot (m r j : ℕ) : ℕ :=
@@ -594,7 +595,7 @@ theorem popcountM_cycRot {m r j : ℕ} (hj : j ≤ m) (hr : r < 2 ^ m) :
     exact Finset.sum_range_add _ u j
   exact hrhs.symm
 
-/-- Explicit popcount separation (`m1-report.md` lines 184–185):
+/-- Explicit popcount separation (Theorem 7, `thm:mersenne-rot`):
 `popcountM m (b - a) ≤ s < s + 1 ≤ popcountM m (b - cycRot m r j)`. -/
 theorem popcountM_target_lt_complement {t s m j : ℕ}
     (_ht : 1 ≤ t) (hs : 2 ≤ s)
@@ -880,7 +881,7 @@ lemma cycRot_step_mod {m r j : ℕ} (hm : 2 ≤ m) (hr : r < 2 ^ m) (hj : j < m)
     have hdecomp : 2 * cycRot m r j = b * 1 + (2 * cycRot m r j - b) := by omega
     conv_lhs => rw [hdecomp, Nat.mul_add_mod, Nat.mod_eq_of_lt hlt2b]
 
-/-- Theorem 4 (`m1-report.md` §3.3): For every odd `r = 2t + 1 ≥ 3` (`t ≥ 1`),
+/-- Theorem 7 (`thm:mersenne-rot`): For every odd `r = 2t + 1 ≥ 3` (`t ≥ 1`),
 `2^{s-1} < r < 2^s` (`s ≥ 2`), and every `m ≥ 2s + 1` with `Nat.Coprime r (2^m - 1)`,
 setting `b = 2^m - 1`, `a = 2^{m-1} - t - 1`, and `L = a / b`, we have `b = 2 * a + r`,
 `Nat.Coprime a b`, `1 / 3 < L < 1 / 2`, and `IsSchweinsbergWitness L (1 / 2)`. -/
@@ -1139,7 +1140,7 @@ theorem mersenne_bit_rotation_odd_r_family {t s m : ℕ}
 
   exact ⟨hb_eq, hcop_ab, ⟨hL_third, hL_half⟩, ⟨hf_ioo, hf_minus, hf_plus⟩⟩
 
-/-- Infinitude of valid Mersenne exponents `m` in Theorem 4: for every odd `r ≥ 3` and
+/-- Infinitude of valid Mersenne exponents `m` in Theorem 7 (`thm:mersenne-rot`): for every odd `r ≥ 3` and
 every `s : ℕ`, `{m : ℕ | 2 * s + 1 ≤ m ∧ Nat.Coprime r (2^m - 1)}` is infinite
 (witnessed by `m_k = (k + 2s + 1) * φ(r) + 1` via Euler's theorem). -/
 theorem infinitely_many_coprime_mersenne_exponents {r : ℕ}
@@ -1177,7 +1178,7 @@ theorem infinitely_many_coprime_mersenne_exponents {r : ℕ}
     change Nat.Coprime r (2 ^ (K * Nat.totient r + 1) - 1)
     rw [Nat.Coprime, Nat.gcd_rec, hrem, Nat.gcd_one_left]
 
-/-! ## 4. Proposition 1: Unconditional All-`w ∈ (0, 1/2)` Resolution of `L = 18/37` -/
+/-! ## 4. Proposition 10 (`prop:18-37`): Unconditional All-`w ∈ (0, 1/2)` Resolution of `L = 18/37` -/
 
 /-- `A_{18/37} ⊆ S_{18/37}` (`2` is a primitive root modulo `37`). -/
 theorem coarseGrid_subset_18_37 :
@@ -2250,7 +2251,7 @@ lemma orbit37_eq_modelQ37 {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
     Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr hi, rfl⟩
   rw [huniq _ hi_mem, modelQ37_eval_idx hw (by omega)]
 
-/-- Proposition 1(a): Exact symbolic rational formula for the 1-step Bellman excess of
+/-- Proposition 10(a) (`prop:18-37`): Exact symbolic rational formula for the 1-step Bellman excess of
 `L = 18/37` at `(151543/303104, 147455/303104)` across ALL `w ∈ (0, 1/2)` and ALL
 `Q : ℝ → ℝ` satisfying `IsBoldHarmonic (18/37) w Q`. -/
 theorem bellmanExcess_18_37_eq_rat {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
@@ -2282,7 +2283,7 @@ theorem bellmanExcess_18_37_eq_rat {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 
   field_simp
   linarith
 
-/-- Proposition 1(b): Exact midpoint Bellman excess at `w = 1 / 4` (`m1-report.md` line 61). -/
+/-- Proposition 10(b) (`prop:18-37`): Exact midpoint Bellman excess at `w = 1 / 4`. -/
 theorem bellmanExcess_18_37_at_quarter {Q : ℝ → ℝ}
     (hQ : IsBoldHarmonic ((18 : ℝ) / 37) (1 / 4) Q) :
     bellmanExcess (1 / 4) Q ((151543 : ℝ) / 303104) ((147455 : ℝ) / 303104) =
@@ -2307,7 +2308,7 @@ theorem bellmanExcess_18_37_at_quarter {Q : ℝ → ℝ}
   rw [hr_val, hd_val]
   norm_num
 
-/-- Proposition 1(c): Unconditional strict positivity across ALL `w ∈ (0, 1/2)` and ALL
+/-- Proposition 10(c) (`prop:18-37`): Unconditional strict positivity across ALL `w ∈ (0, 1/2)` and ALL
 `Q : ℝ → ℝ` satisfying `IsBoldHarmonic (18/37) w Q`, settling the first open primitive-root
 prime beyond Chen–Chung–Hsiau–Yao (2008). -/
 theorem bellmanExcess_18_37_pos {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))

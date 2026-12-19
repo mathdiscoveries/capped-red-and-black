@@ -143,7 +143,7 @@ and all five rows of Chen–Chung–Hsiau–Yao (2008), Table 1:
    and `nonSchweinsberg50` (`156 = 22 + 10 + 1 + 123`).
 2. **All `123` remaining obstructed caps (`sturm50_remaining_123_witnesses`):** every
    obstructed cap `a/b` outside `2/(2q+1)` (`q ≥ 3`), `4/(4q+1)` (`q ≥ 3`), and `18/37` has
-   an explicit dyadic witness `(x, s)` with strictly positive Bellman excess on all of
+   an explicit dyadic-over-`b` witness `(x, s)` with strictly positive Bellman excess on all of
    `(0, 1/2)`, certified in `CappedRedBlack/Caps/Cap<a>_<b>.lean`.
 3. **Unconditional `W_opt = ∅`, `vol(B_{w, L}) = 0` (`q ≥ 3`), and `{1/3, 2/3} ⊆ B_{w, L}`
    (`q = 2`):** unifying all `156` obstructed caps (`22 + 10 + 1 + 123`) via `CassiniExcess`,

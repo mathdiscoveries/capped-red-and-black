@@ -1,5 +1,4 @@
 module
-
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Degree.Defs
@@ -14,56 +13,23 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.MonotoneConvergence
-
 set_option autoImplicit false
-
-/-!
-# Palomar Challenge: Capped Red-and-Black
-
-Self-contained statements of all 18 Lean-formalized theorems, propositions, corollaries, and
-supporting lemmas of *Obstructions, Two Closed-Form Cassini Families, Wilkins Optimality,
-Measure-Zero Dichotomy, and Complete Phase Diagram through Denominator 50 for Capped
-Red-and-Black*, importing Mathlib only:
-
-- Theorems 2, 3, 4, 6, 7, 8, 9 (`paper_thm_obstruction`, `paper_thm_cassini_two`,
-  `paper_thm_cassini_four`, `paper_thm_mersenne_num`, `paper_thm_mersenne_rot`,
-  `paper_thm_hps`, `paper_thm_wilkins`)
-- Corollary 5 (`cor_ratio`)
-- Propositions 10, 11, 12, 13, 14, 15 (`paper_prop_18_37`, `paper_prop_census`,
-  `paper_prop_witness50`, `paper_prop_sturm50`, `paper_prop_pi_one`, `paper_prop_pi_two`)
-- Supporting Lemmas 20, 21, 22, 23 (`paper_lem_homogS`,
-  `trap_disjoint_reachableOneSubL`, `paper_lem_q3_reduction`,
-  `isBoldHarmonicOn_unique_closed_finset`)
-
-`SchweinsbergCriterion` is the one cited classical analytic premise (Schweinsberg 2005,
-Proposition 2.1 and Section 2.5; Chen, Chung, Hsiau and Yao 2008, Lemma 1); it is a
-definition, not an axiom, and appears as an explicit inner implication premise in the four
-statements that use it. All remaining 14 statements are unconditional.
--/
-
+/-! # Palomar Challenge: Capped Red-and-Black Self-contained statements of all 18 Lean-formalized theorems, propositions, corollaries, and supporting lemmas of *Obstructions, Two Closed-Form Cassini Families, Measure-Zero Dichotomy, and Complete Phase Diagram through Denominator 50 for Capped Red-and-Black* (including the Lean 4 formalization of Wilkins' reciprocal-limit optimality theorem at `L = 1/n`), importing Mathlib only: - Theorems 2, 3, 4, 6, 7, 8, 9 (`paper_thm_obstruction`, `paper_thm_cassini_two`, `paper_thm_cassini_four`, `paper_thm_mersenne_num`, `paper_thm_mersenne_rot`, `paper_thm_hps`, `paper_thm_wilkins`) - Corollary 5 (`cor_ratio`) - Propositions 10, 11, 12, 13, 14, 15 (`paper_prop_18_37`, `paper_prop_census`, `paper_prop_witness50`, `paper_prop_sturm50`, `paper_prop_pi_one`, `paper_prop_pi_two`) - Supporting Lemmas 20, 21, 22, 23 (`paper_lem_homogS`, `trap_disjoint_reachableOneSubL`, `paper_lem_q3_reduction`, `isBoldHarmonicOn_unique_closed_finset`) `SchweinsbergCriterion` is the one cited classical analytic premise (Schweinsberg 2005, Proposition 2.1 and Section 2.5; Chen, Chung, Hsiau and Yao 2008, Lemma 1); it is a definition, not an axiom, and appears as an explicit inner implication premise in the four statements that use it. All remaining 14 statements are unconditional. -/
 @[expose] public section
-
 namespace CappedRedBlack
-
 open MeasureTheory
-
 /-- The capped bold-play stake `s_bold(L, x) = min(x, 1 - x, L)`. -/
 def boldStake (L x : ℝ) : ℝ :=
   min x (min (1 - x) L)
-
 /-- Admissibility of a stake `s` at fortune `x` under house limit `L` (stopping at `{0, 1}`). -/
 def IsValidStake (L x s : ℝ) : Prop :=
   0 ≤ s ∧ s ≤ x ∧ s ≤ 1 - x ∧ s ≤ L
-
-/-- `Q : ℝ → ℝ` is bold-harmonic for house limit `L` and win probability `w` if it
-takes boundary values `0` on `(-∞, 0]` and `1` on `[1, ∞)` and satisfies the one-step
-bold-play harmonic equation on `(0, 1)`. -/
+/-- `Q : ℝ → ℝ` is bold-harmonic for house limit `L` and win probability `w` if it takes boundary values `0` on `(-∞, 0]` and `1` on `[1, ∞)` and satisfies the one-step bold-play harmonic equation on `(0, 1)`. -/
 def IsBoldHarmonic (L w : ℝ) (Q : ℝ → ℝ) : Prop :=
   (∀ x ≤ 0, Q x = 0) ∧
   (∀ x ≥ 1, Q x = 1) ∧
   (∀ x ∈ Set.Ioo (0 : ℝ) 1,
     Q x = w * Q (x + boldStake L x) + (1 - w) * Q (x - boldStake L x))
-
 /-- `n`-step hitting probability of `[1, ∞)` before `(-∞, 0]` under capped bold play. -/
 noncomputable def boldIter (L w : ℝ) : ℕ → ℝ → ℝ
   | 0, x => if 1 ≤ x then 1 else 0
@@ -72,51 +38,39 @@ noncomputable def boldIter (L w : ℝ) : ℕ → ℝ → ℝ
       else if 1 ≤ x then 1
       else w * boldIter L w n (x + boldStake L x) +
         (1 - w) * boldIter L w n (x - boldStake L x)
-
 /-- Canonical Dubins–Savage bold-play value function `Q_{L, w}(x) = sup_n boldIter L w n x`. -/
 noncomputable def boldValue (L w : ℝ) (x : ℝ) : ℝ :=
   ⨆ n : ℕ, boldIter L w n x
-
 /-- One bold-play transition from `x ∈ (0, 1)` to any state `y : ℝ` (including absorbing `{0, 1}`). -/
 def BoldStepAll (L x y : ℝ) : Prop :=
   x ∈ Set.Ioo (0 : ℝ) 1 ∧ (y = x + boldStake L x ∨ y = x - boldStake L x)
-
 /-- `x` can reach the absorbing complement `{y | y ≤ 0 ∨ 1 ≤ y}` in finitely many bold steps. -/
 def ReachesAbsorption (L x : ℝ) : Prop :=
   ∃ y : ℝ, (y ≤ 0 ∨ 1 ≤ y) ∧ Relation.ReflTransGen (BoldStepAll L) x y
-
 /-- Localized bold-harmonicity on a subset `S ⊆ (0, 1)` with standard boundary values. -/
 def IsBoldHarmonicOn (L w : ℝ) (S : Set ℝ) (Q : ℝ → ℝ) : Prop :=
   (∀ x ≤ 0, Q x = 0) ∧
   (∀ x ≥ 1, Q x = 1) ∧
   (∀ x ∈ S, Q x = w * Q (x + boldStake L x) + (1 - w) * Q (x - boldStake L x))
-
 /-- One-step Bellman excess `Δ_{w, Q}(x, s) = w Q(x + s) + (1 - w) Q(x - s) - Q(x)`. -/
 def bellmanExcess (w : ℝ) (Q : ℝ → ℝ) (x s : ℝ) : ℝ :=
   w * Q (x + s) + (1 - w) * Q (x - s) - Q x
-
 /-- Non-absorbing bold-play step inside `(0, 1)`. -/
 def BoldStep (L x y : ℝ) : Prop :=
   x ∈ Set.Ioo (0 : ℝ) 1 ∧ y ∈ Set.Ioo (0 : ℝ) 1 ∧
     (y = x + boldStake L x ∨ y = x - boldStake L x)
-
 /-- `S_L`: fortunes in `(0, 1)` from which `1 - L` is reachable via non-absorbing bold steps. -/
 def ReachableOneSubL (L : ℝ) : Set ℝ :=
   {x ∈ Set.Ioo (0 : ℝ) 1 | Relation.ReflTransGen (BoldStep L) x (1 - L)}
-
 /-- `𝒟_b`: the dyadic-over-`b` rational lattice `{i / (2^k * b) | k : ℕ, i : ℤ}`. -/
 def DyadicOver (b : ℕ) : Set ℝ :=
   {x : ℝ | ∃ (k : ℕ) (i : ℤ), x = (i : ℝ) / ((2 ^ k * b : ℕ) : ℝ)}
-
 /-- `A_L`: the coarse `1 / b` grid `{j / b | 1 ≤ j < b}` inside `(0, 1)`. -/
 def CoarseGrid (b : ℕ) : Set ℝ :=
   {x : ℝ | ∃ j : ℕ, 1 ≤ j ∧ j < b ∧ x = (j : ℝ) / (b : ℝ)}
-
-/-- Schweinsberg's Reachability Criterion witness:
-`f ∈ (L, 1 - L)` with `f - L ∈ S_L` and `f + L ∉ S_L`. -/
+/-- Schweinsberg's Reachability Criterion witness: `f ∈ (L, 1 - L)` with `f - L ∈ S_L` and `f + L ∉ S_L`. -/
 def IsSchweinsbergWitness (L f : ℝ) : Prop :=
   f ∈ Set.Ioo L (1 - L) ∧ f - L ∈ ReachableOneSubL L ∧ f + L ∉ ReachableOneSubL L
-
 def isNonSchw50 (a b : ℕ) : Bool :=
   match b with
   | 5 => match a with | 2 => true | _ => false
@@ -157,7 +111,6 @@ def isNonSchw50 (a b : ℕ) : Bool :=
   | 49 => match a with | 2 | 4 | 6 | 8 | 10 | 11 | 12 | 16 | 17 | 18 | 19 => true | _ => false
   | 50 => match a with | 9 | 13 => true | _ => false
   | _ => false
-
 def schwCert50 (a b : ℕ) : List ℕ × ℕ × ℕ × ℕ × ℕ × List ℕ :=
   match b with
   | 7 => match a with | 3 => ([3, 5, 6], 1, 7, 3, 7, [6, 10, 12, 13]) | _ => ([], 0, 0, 0, 0, [])
@@ -205,45 +158,36 @@ def schwCert50 (a b : ℕ) : List ℕ × ℕ × ℕ × ℕ × ℕ × List ℕ :=
   | 49 => match a with | 3 => ([3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 47, 48], 0, 44, 28, 268427264, [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 47, 48]) | 5 => ([1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23, 25, 26, 27, 28, 30, 31, 32, 33, 35, 36, 37, 38, 40, 41, 42, 43, 45, 46, 47, 48], 1, 79, 14, 16320, [2, 4, 6, 8, 10, 12, 16, 20, 22, 26, 30, 32, 36, 40, 42, 46, 50, 52, 56, 60, 62, 66, 70, 72, 76, 80, 82, 86, 89, 90, 92, 94, 96]) | 9 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 48], 1, 67, 6, 60, [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 30, 32, 34, 36, 38, 42, 46, 48, 50, 52, 54, 56, 60, 64, 66, 68, 70, 72, 74, 78, 82, 84, 85, 86, 88, 90, 92, 94, 96]) | 13 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48], 1, 49, 2, 3, [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 44, 48, 50, 52, 54, 58, 62, 66, 70, 74, 75, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94, 96]) | 15 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48], 1, 49, 2, 3, [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 66, 70, 72, 74, 76, 78, 79, 80, 82, 84, 86, 88, 90, 92, 94, 96]) | 20 => ([1, 2, 4, 7, 8, 11, 14, 15, 16, 17, 19, 21, 22, 27, 28, 30, 32, 33, 34, 35, 38, 41, 42, 45, 47, 48], 0, 25, 12, 935, [1, 2, 4, 7, 8, 11, 14, 15, 16, 17, 19, 21, 22, 27, 28, 30, 32, 33, 34, 35, 38, 41, 42, 45, 47, 48]) | 22 => ([7, 14, 21, 28, 35, 42], 1, 47, 17, 41247, [42, 70, 84, 91]) | 23 => ([7, 14, 21, 28, 35, 42], 2, 97, 8, 159, [84, 140, 168, 182, 189]) | 24 => ([3, 5, 6, 7, 10, 12, 13, 14, 17, 19, 20, 21, 24, 26, 27, 28, 31, 33, 34, 35, 38, 40, 41, 42, 45, 47, 48], 1, 49, 21, 181951, [6, 10, 12, 20, 24, 26, 34, 38, 40, 48, 52, 54, 62, 66, 68, 76, 80, 82, 90, 94, 96, 97]) | _ => ([], 0, 0, 0, 0, [])
   | 50 => match a with | 3 => ([1, 2, 3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 25, 27, 28, 30, 31, 33, 34, 36, 37, 39, 40, 42, 43, 45, 46, 48, 49], 1, 89, 28, 268427264, [2, 4, 6, 8, 12, 14, 18, 20, 24, 26, 30, 32, 36, 38, 42, 44, 48, 50, 54, 56, 60, 62, 66, 68, 72, 74, 78, 80, 84, 86, 90, 92, 95, 96, 98]) | 7 => ([3, 5, 6, 7, 10, 12, 13, 14, 17, 19, 20, 21, 24, 26, 27, 28, 31, 33, 34, 35, 38, 40, 41, 42, 44, 45, 46, 47, 48, 49], 0, 37, 11, 2032, [3, 5, 6, 10, 12, 17, 19, 24, 26, 31, 33, 38, 40, 44, 45, 47]) | 11 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], 1, 61, 4, 14, [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 38, 40, 42, 44, 46, 50, 54, 58, 60, 62, 64, 66, 68, 72, 76, 80, 82, 83, 84, 86, 88, 90, 92, 94, 96, 98]) | 17 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], 2, 101, 2, 3, [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 72, 76, 80, 88, 96, 104, 112, 120, 128, 136, 138, 140, 144, 148, 152, 156, 160, 164, 168, 169, 172, 176, 180, 184, 188, 192, 196]) | 19 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], 2, 107, 2, 3, [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 132, 136, 144, 152, 156, 160, 164, 166, 168, 172, 176, 180, 183, 184, 188, 192, 196]) | 21 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], 2, 113, 2, 3, [20, 40, 80, 104, 120, 152, 160, 176, 188, 194, 197]) | 23 => ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], 3, 211, 3, 7, [80, 160, 240, 320, 360, 380, 390, 395]) | _ => ([], 0, 0, 0, 0, [])
   | _ => ([], 0, 0, 0, 0, [])
-
 /-- Coprime numerators `2 ≤ a < b` for a fixed denominator `b` (`≤ 48` elements). -/
 def rowCoprime (b : ℕ) : Finset ℕ :=
   (Finset.Icc 2 (b - 1)).filter (fun a => Nat.beq (Nat.gcd a b) 1)
-
 /-- Embed `row : Finset ℕ` into `Finset (ℕ × ℕ)` at second coordinate `b`. -/
 def pairAtB (b : ℕ) (row : Finset ℕ) : Finset (ℕ × ℕ) :=
   row.map ⟨fun a => (a, b), fun _ _ h => (Prod.mk.inj h).1⟩
-
 /-- All coprime pairs `(a, b)` with `2 ≤ a < b ≤ 50`. -/
 def coprimePairsFinset50 : Finset (ℕ × ℕ) :=
   (Finset.Icc 3 50).biUnion (fun b => pairAtB b (rowCoprime b))
-
 /-- Unconstrained-equivalence fence `2 * a > b` (`L > 1/2`) for `b ≤ 50`. -/
 def unconstrainedFence50 : Finset (ℕ × ℕ) :=
   (Finset.Icc 3 50).biUnion (fun b =>
     pairAtB b ((rowCoprime b).filter (fun a => Nat.ble (b + 1) (2 * a))))
-
 /-- Nontrivial house-limit zone `2 * a < b` (`0 < L < 1/2`) for `b ≤ 50`. -/
 def nontrivialZone50 : Finset (ℕ × ℕ) :=
   (Finset.Icc 3 50).biUnion (fun b =>
     pairAtB b ((rowCoprime b).filter (fun a => Nat.ble (2 * a + 1) b)))
-
 /-- Non-Schweinsberg subset (`A_L ⊆ S_L`) of `nontrivialZone50`. -/
 def nonSchweinsberg50 : Finset (ℕ × ℕ) :=
   (Finset.Icc 3 50).biUnion (fun b =>
     pairAtB b ((rowCoprime b).filter (fun a =>
       Nat.ble (2 * a + 1) b && isNonSchw50 a b)))
-
 /-- Schweinsberg subset (`A_L \ S_L ≠ ∅`) of `nontrivialZone50`. -/
 def schweinsberg50 : Finset (ℕ × ℕ) :=
   (Finset.Icc 3 50).biUnion (fun b =>
     pairAtB b ((rowCoprime b).filter (fun a =>
       Nat.ble (2 * a + 1) b && !isNonSchw50 a b)))
-
 /-- `S_n(w) = ∑_{j=0}^{n-1} w^j (1 - w)^{n - 1 - j}`. -/
 def homogS (n : ℕ) (w : ℝ) : ℝ :=
   ∑ j ∈ Finset.range n, w ^ j * (1 - w) ^ (n - 1 - j)
-
 /-- `n`-step optimal hitting probability `V_n(x)` under house limit `L` and win probability `w`. -/
 noncomputable def optIter (L w : ℝ) : ℕ → ℝ → ℝ
   | 0, x => if 1 ≤ x then 1 else 0
@@ -252,71 +196,44 @@ noncomputable def optIter (L w : ℝ) : ℕ → ℝ → ℝ
       else if 1 ≤ x then 1
       else ⨆ s ∈ Set.Icc (0 : ℝ) (boldStake L x),
         (w * optIter L w n (x + s) + (1 - w) * optIter L w n (x - s))
-
-/-- Optimal hitting probability `U_{L, w}(x) = sup_n V_n(x)` over all finite-horizon
-(equivalently all measurable) capped strategies. -/
+/-- Optimal hitting probability `U_{L, w}(x) = sup_n V_n(x)` over all finite-horizon (equivalently all measurable) capped strategies. -/
 noncomputable def optValue (L w : ℝ) (x : ℝ) : ℝ :=
   ⨆ n : ℕ, optIter L w n x
-
 /-- `B_{w, L}`: the set of fortunes in `(0, 1)` where capped bold play is optimal. -/
 def optimalBoldSet (L w : ℝ) : Set ℝ :=
   {x ∈ Set.Ioo (0 : ℝ) 1 | boldValue L w x = optValue L w x}
-
-/-- **Atomic external hypothesis** (cited, not formalized): Schweinsberg's criterion,
-Schweinsberg (2005), Proposition 2.1 with Section 2.5, as quoted via Chen, Chung, Hsiau and
-Yao (2008), Lemma 1. For `0 < L < 1/2`, `w ∈ (0, 1/2)`, and a Schweinsberg witness `f`
-(`f ∈ (L, 1 - L)`, `f - L ∈ S_L`, `f + L ∉ S_L`), there exists `ε₀ > 0` such that for every
-`ε ∈ (0, ε₀)`, `w * Q_{L, w}(f + L - 2ε) + (1 - w) * Q_{L, w}(f - L) > Q_{L, w}(f - ε)`.
-Non-optimality (by staking `L - ε` at `f - ε`) is derived in the library from this inequality
-and `suboptimalBoldSet_of_bellmanExcess_pos`, never folded into the cited premise. -/
+/-- **Atomic external hypothesis** (cited, not formalized): Schweinsberg's criterion, Schweinsberg (2005), Proposition 2.1 with Section 2.5, as quoted via Chen, Chung, Hsiau and Yao (2008), Lemma 1. For `0 < L < 1/2`, `w ∈ (0, 1/2)`, and a Schweinsberg witness `f` (`f ∈ (L, 1 - L)`, `f - L ∈ S_L`, `f + L ∉ S_L`), there exists `ε₀ > 0` such that for every `ε ∈ (0, ε₀)`, `w * Q_{L, w}(f + L - 2ε) + (1 - w) * Q_{L, w}(f - L) > Q_{L, w}(f - ε)`. Non-optimality (by staking `L - ε` at `f - ε`) is derived in the library from this inequality and `suboptimalBoldSet_of_bellmanExcess_pos`, never folded into the cited premise. -/
 def SchweinsbergCriterion : Prop :=
   ∀ L w f : ℝ, 0 < L → L < 1 / 2 → w ∈ Set.Ioo (0 : ℝ) (1 / 2) →
     IsSchweinsbergWitness L f →
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε ∈ Set.Ioo (0 : ℝ) ε₀,
       boldValue L w (f - ε) <
         w * boldValue L w (f + L - 2 * ε) + (1 - w) * boldValue L w (f - L)
-
-/-! ## The grid Markov decision problem of `prop:pi`
-
-The grid `G_N = {i / N : 0 ≤ i ≤ N}` is indexed by `i ∈ {0, …, N}`; a cap `L = a / b` on
-`G_{M b}` has cap index `c = M a`. States `0` and `N` are absorbing. At an interior state
-`i` the stakes are `s ∈ {1, …, min i c}`; a win moves to `min N (i + s)`, so a stake that
-overshoots `1` is allowed and is clamped at `N`, and a loss moves to `i - s`. -/
-
+/-! ## The grid Markov decision problem of `prop:pi` The grid `G_N = {i / N : 0 ≤ i ≤ N}` is indexed by `i ∈ {0, …, N}`; a cap `L = a / b` on `G_{M b}` has cap index `c = M a`. States `0` and `N` are absorbing. At an interior state `i` the stakes are `s ∈ {1, …, min i c}`; a win moves to `min N (i + s)`, so a stake that overshoots `1` is allowed and is clamped at `N`, and a loss moves to `i - s`. -/
 /-- One-step value at state `i` of the stake `s` against the value vector `V`. -/
 def gridStakeValue (w : ℝ) (N : ℕ) (V : ℕ → ℝ) (i s : ℕ) : ℝ :=
   w * V (min N (i + s)) + (1 - w) * V (i - s)
-
-/-- `n`-step optimal probability of reaching `N` before `0` on the grid, over all stake
-rules with stakes in `{1, …, min i c}` (overshoot stakes included). -/
+/-- `n`-step optimal probability of reaching `N` before `0` on the grid, over all stake rules with stakes in `{1, …, min i c}` (overshoot stakes included). -/
 noncomputable def gridOptIter (w : ℝ) (N c : ℕ) (n : ℕ) : ℕ → ℝ :=
   Nat.rec (motive := fun _ : ℕ => ℕ → ℝ) (fun i : ℕ => if N ≤ i then (1 : ℝ) else 0)
     (fun (_ : ℕ) (V : ℕ → ℝ) (i : ℕ) =>
       if i = 0 then (0 : ℝ)
       else if N ≤ i then 1
       else ⨆ s ∈ Finset.Icc (1 : ℕ) (min i c), gridStakeValue w N V i s) n
-
 /-- The grid-optimal value `V(i) = sup_n gridOptIter w N c n i`. -/
 noncomputable def gridOptValue (w : ℝ) (N c : ℕ) (i : ℕ) : ℝ :=
   ⨆ n : ℕ, gridOptIter w N c n i
-
-/-- `n`-step probability of reaching `N` before `0` on the grid under the stationary stake
-rule `pol`. -/
+/-- `n`-step probability of reaching `N` before `0` on the grid under the stationary stake rule `pol`. -/
 noncomputable def gridPolicyIter (w : ℝ) (N : ℕ) (pol : ℕ → ℕ) (n : ℕ) : ℕ → ℝ :=
   Nat.rec (motive := fun _ : ℕ => ℕ → ℝ) (fun i : ℕ => if N ≤ i then (1 : ℝ) else 0)
     (fun (_ : ℕ) (V : ℕ → ℝ) (i : ℕ) =>
       if i = 0 then (0 : ℝ)
       else if N ≤ i then 1
       else gridStakeValue w N V i (pol i)) n
-
 /-- The value `sup_n gridPolicyIter w N pol n i` of the stationary stake rule `pol`. -/
 noncomputable def gridPolicyValue (w : ℝ) (N : ℕ) (pol : ℕ → ℕ) (i : ℕ) : ℝ :=
   ⨆ n : ℕ, gridPolicyIter w N pol n i
-
-/-- One Howard improvement sweep at state `i`: scan the stakes `s = 1, …, min i c` in
-increasing order, starting from the current stake `pol i` and its value, and move to `s`
-whenever its one-step value against the value of `pol` is strictly larger than the best
-value so far. -/
+/-- One Howard improvement sweep at state `i`: scan the stakes `s = 1, …, min i c` in increasing order, starting from the current stake `pol i` and its value, and move to `s` whenever its one-step value against the value of `pol` is strictly larger than the best value so far. -/
 noncomputable def howardImprove (w : ℝ) (N c : ℕ) (pol : ℕ → ℕ) (i : ℕ) : ℕ :=
   ((List.range' 1 (min i c)).foldl
     (fun (best : ℝ × ℕ) (s : ℕ) =>
@@ -324,39 +241,27 @@ noncomputable def howardImprove (w : ℝ) (N c : ℕ) (pol : ℕ → ℕ) (i : �
         (gridStakeValue w N (gridPolicyValue w N pol) i s, s)
       else best)
     (gridPolicyValue w N pol i, pol i)).2
-
-/-- The stake rule after `k` Howard improvement sweeps, starting from capped bold play
-`i ↦ min(i, N - i, c)`. -/
+/-- The stake rule after `k` Howard improvement sweeps, starting from capped bold play `i ↦ min(i, N - i, c)`. -/
 noncomputable def howardPolicy (w : ℝ) (N c : ℕ) (k : ℕ) : ℕ → ℕ :=
   Nat.rec (motive := fun _ : ℕ => ℕ → ℕ) (fun i : ℕ => min i (min (N - i) c))
     (fun (_ : ℕ) (pol : ℕ → ℕ) => howardImprove w N c pol) k
-
-/-- Howard policy iteration from capped bold play takes exactly `n` iterations: each of the
-first `n - 1` sweeps changes the stake at some interior state, the `n`-th sweep changes
-none, and the final stake rule attains the grid-optimal value at every state. -/
+/-- Howard policy iteration from capped bold play takes exactly `n` iterations: each of the first `n - 1` sweeps changes the stake at some interior state, the `n`-th sweep changes none, and the final stake rule attains the grid-optimal value at every state. -/
 def HowardIterations (w : ℝ) (N c n : ℕ) : Prop :=
   ∃ m : ℕ, n = m + 1 ∧
     (∀ j : ℕ, j < m → ∃ i : ℕ, 0 < i ∧ i < N ∧
       howardPolicy w N c (j + 1) i ≠ howardPolicy w N c j i) ∧
     (∀ i : ℕ, 0 < i → i < N → howardPolicy w N c (m + 1) i = howardPolicy w N c m i) ∧
     ∀ i : ℕ, i ≤ N → gridPolicyValue w N (howardPolicy w N c m) i = gridOptValue w N c i
-
-/-- `e` is the best one-step deviation on the grid: the greatest Bellman excess
-`Δ_{L, w}(i / N, s / N)` of `Q_{L, w}` over interior states `i` and non-overshoot grid
-stakes `1 ≤ s ≤ min(i, N - i, c)`. -/
+/-- `e` is the best one-step deviation on the grid: the greatest Bellman excess `Δ_{L, w}(i / N, s / N)` of `Q_{L, w}` over interior states `i` and non-overshoot grid stakes `1 ≤ s ≤ min(i, N - i, c)`. -/
 def IsBestOneStepExcess (L w : ℝ) (N c : ℕ) (e : ℝ) : Prop :=
   IsGreatest {v : ℝ | ∃ i s : ℕ,
     0 < i ∧ i < N ∧ 1 ≤ s ∧ s ≤ i ∧ i + s ≤ N ∧ s ≤ c ∧
     v = bellmanExcess w (boldValue L w) ((i : ℝ) / (N : ℝ)) ((s : ℝ) / (N : ℝ))} e
-
-/-- `g` is the optimality gap on the grid: the greatest value of
-`V(i) - Q_{L, w}(i / N)` over interior states `i`. -/
+/-- `g` is the optimality gap on the grid: the greatest value of `V(i) - Q_{L, w}(i / N)` over interior states `i`. -/
 def IsGridGap (L w : ℝ) (N c : ℕ) (g : ℝ) : Prop :=
   IsGreatest {v : ℝ | ∃ i : ℕ, 0 < i ∧ i < N ∧
     v = gridOptValue w N c i - boldValue L w ((i : ℝ) / (N : ℝ))} g
-
-/-- Paper label `lem:homogS` (Lemma 20: Algebra of `S_n(w)`, Cassini identity, and harmonic
-interpolation), clause for clause for `w ∈ (0, 1/2)`. -/
+/-- Paper label `lem:homogS` (Lemma 20: Algebra of `S_n(w)`, Cassini identity, and harmonic interpolation), clause for clause for `w ∈ (0, 1/2)`. -/
 theorem paper_lem_homogS {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
     (0 < w ∧ w < 1 / 2 ∧ 1 / 2 < 1 - w ∧ 1 - w < 1) ∧
       -- (a)
@@ -382,12 +287,7 @@ theorem paper_lem_homogS {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
           f k = ((1 - w) ^ k * homogS (N - k) w * f 0 + w ^ (N - k) * homogS k w * f N) /
             homogS N w) := by
   sorry
-
-/-- Paper label `thm:obstruction` (Generalized non-Schweinsberg obstruction).
-Let `L = a/b ∈ (0, 1/2)` with integers `a ≥ 1` and `2a < b`.
-(1) `S_L ⊆ 𝒟_b ∩ (0, 1)`.
-(2) If `A_L ⊆ S_L`, then `S_L = 𝒟_b ∩ (0, 1)`, and there exists no `f ∈ (L, 1 - L)`
-with `f - L ∈ S_L` and `f + L ∉ S_L`. -/
+/-- Paper label `thm:obstruction` (Generalized non-Schweinsberg obstruction). Let `L = a/b ∈ (0, 1/2)` with integers `a ≥ 1` and `2a < b`. (1) `S_L ⊆ 𝒟_b ∩ (0, 1)`. (2) If `A_L ⊆ S_L`, then `S_L = 𝒟_b ∩ (0, 1)`, and there exists no `f ∈ (L, 1 - L)` with `f - L ∈ S_L` and `f + L ∉ S_L`. -/
 theorem paper_thm_obstruction {a b : ℕ} (ha : 1 ≤ a) (hab : 2 * a < b) :
     let L : ℝ := (a : ℝ) / (b : ℝ)
     (0 < L ∧ L < 1 / 2) ∧
@@ -397,14 +297,7 @@ theorem paper_thm_obstruction {a b : ℕ} (ha : 1 ≤ a) (hab : 2 * a < b) :
           ¬ ∃ f ∈ Set.Ioo L (1 - L),
             f - L ∈ ReachableOneSubL L ∧ f + L ∉ ReachableOneSubL L) := by
   sorry
-
-/-- Paper label `thm:cassini-two` (Obstructed closed-form Cassini family `L = 2/(2q + 1)`).
-For every integer `q ≥ 3` and every `w ∈ (0, 1/2)`, with `b := 2q + 1` and
-`L := 2/b ∈ (0, 1/3)`: `A_L ⊆ S_L` (no Schweinsberg witness exists), and at fortune
-`x_q := 13/(4b) ∈ (L, 1 - L)` and strictly sub-bold stake `s_q := 7/(4b) = L - 1/(4b) <
-s_bold(x_q)`, every bold-harmonic `Q` (in particular `Q_{L, w}`) satisfies
-`Δ_{L, w}(x_q, s_q; Q) = w^q w̄^{q+2} (1 - 2w) S_{q-2}(w) /
-(S_{q-1}(w) (S_q(w)^2 - w^q w̄^q)) > 0`. -/
+/-- Paper label `thm:cassini-two` (Obstructed closed-form Cassini family `L = 2/(2q + 1)`). For every integer `q ≥ 3` and every `w ∈ (0, 1/2)`, with `b := 2q + 1` and `L := 2/b ∈ (0, 1/3)`: `A_L ⊆ S_L` (no Schweinsberg witness exists), and at fortune `x_q := 13/(4b) ∈ (L, 1 - L)` and strictly sub-bold stake `s_q := 7/(4b) = L - 1/(4b) < s_bold(x_q)`, every bold-harmonic `Q` (in particular `Q_{L, w}`) satisfies `Δ_{L, w}(x_q, s_q; Q) = w^q w̄^{q+2} (1 - 2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^q w̄^q)) > 0`. -/
 theorem paper_thm_cassini_two {q : ℕ} (hq : 3 ≤ q) {w : ℝ}
     (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
     let b : ℝ := 2 * (q : ℝ) + 1
@@ -424,14 +317,7 @@ theorem paper_thm_cassini_two {q : ℕ} (hq : 3 ≤ q) {w : ℝ}
               (homogS (q - 1) w * (homogS q w ^ 2 - w ^ q * (1 - w) ^ q)) ∧
           0 < bellmanExcess w Q x_q s_q := by
   sorry
-
-/-- Paper label `thm:cassini-four` (Obstructed closed-form Cassini family `L = 4/(4q + 1)`).
-For every integer `q ≥ 3` and every `w ∈ (0, 1/2)`, with `b' := 4q + 1` and
-`L' := 4/b' ∈ (0, 1/3)`: `A_{L'} ⊆ S_{L'}` (no Schweinsberg witness exists), and at
-fortune `x'_q := 11/(2b') ∈ (L', 1 - L')` and strictly sub-bold stake
-`s'_q := 7/(2b') = L' - 1/(2b') < s_bold(x'_q)`, every bold-harmonic `Q` (in particular
-`Q_{L', w}`) satisfies `Δ_{L', w}(x'_q, s'_q; Q) = w^{q+1} w̄^{q+1} (1 - 2w) S_{q-2}(w) /
-(S_{q-1}(w) (S_q(w)^2 - w^{q+1} w̄^{q+1})) > 0`. -/
+/-- Paper label `thm:cassini-four` (Obstructed closed-form Cassini family `L = 4/(4q + 1)`). For every integer `q ≥ 3` and every `w ∈ (0, 1/2)`, with `b' := 4q + 1` and `L' := 4/b' ∈ (0, 1/3)`: `A_{L'} ⊆ S_{L'}` (no Schweinsberg witness exists), and at fortune `x'_q := 11/(2b') ∈ (L', 1 - L')` and strictly sub-bold stake `s'_q := 7/(2b') = L' - 1/(2b') < s_bold(x'_q)`, every bold-harmonic `Q` (in particular `Q_{L', w}`) satisfies `Δ_{L', w}(x'_q, s'_q; Q) = w^{q+1} w̄^{q+1} (1 - 2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^{q+1} w̄^{q+1})) > 0`. -/
 theorem paper_thm_cassini_four {q : ℕ} (hq : 3 ≤ q) {w : ℝ}
     (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
     let b' : ℝ := ((4 * q + 1 : ℕ) : ℝ)
@@ -451,13 +337,9 @@ theorem paper_thm_cassini_four {q : ℕ} (hq : 3 ≤ q) {w : ℝ}
               (homogS (q - 1) w * (homogS q w ^ 2 - w ^ (q + 1) * (1 - w) ^ (q + 1))) ∧
           0 < bellmanExcess w Q x'_q s'_q := by
   sorry
-
 section CorRatioWrapper
-
 open Filter Asymptotics
-
-/-- Paper label `cor:ratio` (Corollary 5: Exact asymptotics and monotone ratio between the two
-Cassini families), conjoining all seven proved `CorRatio` statements. -/
+/-- Paper label `cor:ratio` (Corollary 5: Exact asymptotics and monotone ratio between the two Cassini families), conjoining all seven proved `CorRatio` statements. -/
 theorem cor_ratio {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
     (Q₂ Q₄ : ℕ → ℝ → ℝ)
     (hQ₂ : ∀ q : ℕ, 3 ≤ q → IsBoldHarmonic (2 / (2 * (q : ℝ) + 1)) w (Q₂ q))
@@ -479,16 +361,8 @@ theorem cor_ratio {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
       Tendsto r atTop (nhds ρ) ∧
       ((fun q : ℕ => ρ - r q) =O[atTop] fun q : ℕ => ρ ^ q) := by
   sorry
-
 end CorRatioWrapper
-
-/-- Paper label `thm:mersenne-num` (Two-parameter odd-`r` Mersenne-numerator family, `q ≥ 3`).
-For every integer `k ≥ 2` and every integer `q ≥ 3`, with `a := 2^k - 1`, `b := q a + 1`
-and `L := a/b ∈ (0, 1/3)` (so `r = 1` is odd and `gcd(a, b) = 1`):
-`(q - 1) L ∉ S_L`, and `f_L := (1 + (q - 3) L)/2 ∈ (L, 1 - L)` satisfies `f_L - L ∈ S_L`
-and `f_L + L ∉ S_L`. By Schweinsberg's criterion (the premise `SchweinsbergCriterion`),
-capped bold play is non-optimal for every `w ∈ (0, 1/2)`: `Q_{L, w}(x) < U_{L, w}(x)` for
-some `x ∈ (0, 1)`. -/
+/-- Paper label `thm:mersenne-num` (Two-parameter odd-`r` Mersenne-numerator family, `q ≥ 3`). For every integer `k ≥ 2` and every integer `q ≥ 3`, with `a := 2^k - 1`, `b := q a + 1` and `L := a/b ∈ (0, 1/3)` (so `r = 1` is odd and `gcd(a, b) = 1`): `(q - 1) L ∉ S_L`, and `f_L := (1 + (q - 3) L)/2 ∈ (L, 1 - L)` satisfies `f_L - L ∈ S_L` and `f_L + L ∉ S_L`. By Schweinsberg's criterion (the premise `SchweinsbergCriterion`), capped bold play is non-optimal for every `w ∈ (0, 1/2)`: `Q_{L, w}(x) < U_{L, w}(x)` for some `x ∈ (0, 1)`. -/
 theorem paper_thm_mersenne_num {k q : ℕ} (hk : 2 ≤ k) (hq : 3 ≤ q) :
     let a : ℕ := 2 ^ k - 1
     let b : ℕ := q * a + 1
@@ -502,15 +376,7 @@ theorem paper_thm_mersenne_num {k q : ℕ} (hk : 2 ≤ k) (hq : 3 ≤ q) :
     (SchweinsbergCriterion → ∀ w ∈ Set.Ioo (0 : ℝ) (1 / 2),
       ∃ x ∈ Set.Ioo (0 : ℝ) 1, boldValue L w x < optValue L w x) := by
   sorry
-
-/-- Paper label `thm:mersenne-rot` (Two-parameter Mersenne bit-rotation family for `q = 2` and
-every odd `r ≥ 3`). Let `r = 2t + 1 ≥ 3` (`t ≥ 1`) and let `s ≥ 2` be the unique integer
-with `2^{s-1} < r < 2^s`. For every integer `m ≥ 2s + 1` with `gcd(r, 2^m - 1) = 1`
-(infinitely many such `m` exist, including every `m ≡ 1 (mod φ(r))` with `m ≥ 2s + 1`),
-define `b := 2^m - 1`, `a := (b - r)/2 = 2^{m-1} - t - 1`, `L := a/b = a/(2a + r) ∈ (1/3, 1/2)`.
-Then `gcd(a, b) = 1`, and `f = 1/2 ∈ (L, 1 - L)` satisfies `f - L ∈ S_L` and `f + L ∉ S_L`.
-By Schweinsberg's criterion (the premise `SchweinsbergCriterion`), capped bold play is
-non-optimal for every `w ∈ (0, 1/2)`: `Q_{L, w}(x) < U_{L, w}(x)` for some `x ∈ (0, 1)`. -/
+/-- Paper label `thm:mersenne-rot` (Two-parameter Mersenne bit-rotation family for `q = 2` and every odd `r ≥ 3`). Let `r = 2t + 1 ≥ 3` (`t ≥ 1`) and let `s ≥ 2` be the unique integer with `2^{s-1} < r < 2^s`. For every integer `m ≥ 2s + 1` with `gcd(r, 2^m - 1) = 1` (infinitely many such `m` exist, including every `m ≡ 1 (mod φ(r))` with `m ≥ 2s + 1`), define `b := 2^m - 1`, `a := (b - r)/2 = 2^{m-1} - t - 1`, `L := a/b = a/(2a + r) ∈ (1/3, 1/2)`. Then `gcd(a, b) = 1`, and `f = 1/2 ∈ (L, 1 - L)` satisfies `f - L ∈ S_L` and `f + L ∉ S_L`. By Schweinsberg's criterion (the premise `SchweinsbergCriterion`), capped bold play is non-optimal for every `w ∈ (0, 1/2)`: `Q_{L, w}(x) < U_{L, w}(x)` for some `x ∈ (0, 1)`. -/
 theorem paper_thm_mersenne_rot {t : ℕ} (ht : 1 ≤ t) :
     let r : ℕ := 2 * t + 1
     (∃! s : ℕ, 2 ≤ s ∧ 2 ^ (s - 1) < r ∧ r < 2 ^ s) ∧
@@ -532,18 +398,7 @@ theorem paper_thm_mersenne_rot {t : ℕ} (ht : 1 ≤ t) :
           (SchweinsbergCriterion → ∀ w ∈ Set.Ioo (0 : ℝ) (1 / 2),
             ∃ x ∈ Set.Ioo (0 : ℝ) 1, boldValue L w x < optValue L w x) := by
   sorry
-
-/-- Paper label `thm:hps` (Global continuity, HPS persistence, and all-`w` measure-zero
-dichotomy).
-(1) For every `L ∈ (0, 1/2]`, `w ∈ (0, 1)`, `n ≥ 0` and bold-harmonic `Q`:
-`Q(L/2^n) = w^n Q(L)` and `Q(1 - L/2^n) = 1 - (1 - w)^n (1 - Q(1 - L))`; moreover
-`Q_{L, w} : ℝ → ℝ` is continuous everywhere.
-(2) For every `L ≥ 1/3`, `w ∈ (0, 1)`, any bold-harmonic `Q` has
-`Q(1/3) = w^2/(1 - w + w^2)` and `Q(2/3) = w/(1 - w + w^2)`; for every `L ≥ 1/3` and
-`w ∈ (0, 1/2)`, `1/3, 2/3 ∈ B_{w, L}`.
-(3) For `L ∈ (0, 1/3]` and `w ∈ (0, 1/2)`, if some `x₀ ∈ (0, 1)` and valid stake `s₀` have
-`Δ_{L, w}(x₀, s₀; Q_{L, w}) > 0`, then `vol(B_{w, L}) = 0`; in particular, for every
-`q ≥ 3` and `w ∈ (0, 1/2)`, `vol(B_{w, 2/(2q+1)}) = 0` and `vol(B_{w, 4/(4q+1)}) = 0`. -/
+/-- Paper label `thm:hps` (Global continuity, HPS persistence, and all-`w` measure-zero dichotomy). (1) For every `L ∈ (0, 1/2]`, `w ∈ (0, 1)`, `n ≥ 0` and bold-harmonic `Q`: `Q(L/2^n) = w^n Q(L)` and `Q(1 - L/2^n) = 1 - (1 - w)^n (1 - Q(1 - L))`; moreover `Q_{L, w} : ℝ → ℝ` is continuous everywhere. (2) For every `L ≥ 1/3`, `w ∈ (0, 1)`, any bold-harmonic `Q` has `Q(1/3) = w^2/(1 - w + w^2)` and `Q(2/3) = w/(1 - w + w^2)`; for every `L ≥ 1/3` and `w ∈ (0, 1/2)`, `1/3, 2/3 ∈ B_{w, L}`. (3) For `L ∈ (0, 1/3]` and `w ∈ (0, 1/2)`, if some `x₀ ∈ (0, 1)` and valid stake `s₀` have `Δ_{L, w}(x₀, s₀; Q_{L, w}) > 0`, then `vol(B_{w, L}) = 0`; in particular, for every `q ≥ 3` and `w ∈ (0, 1/2)`, `vol(B_{w, 2/(2q+1)}) = 0` and `vol(B_{w, 4/(4q+1)}) = 0`. -/
 theorem paper_thm_hps :
     (∀ L w : ℝ, 0 < L → L ≤ 1 / 2 → w ∈ Set.Ioo (0 : ℝ) 1 →
       (∀ Q : ℝ → ℝ, IsBoldHarmonic L w Q → ∀ n : ℕ,
@@ -562,19 +417,7 @@ theorem paper_thm_hps :
       volume (optimalBoldSet (2 / ((2 * q + 1 : ℕ) : ℝ)) w) = 0 ∧
         volume (optimalBoldSet (4 / ((4 * q + 1 : ℕ) : ℝ)) w) = 0) := by
   sorry
-
-/-- Paper label `thm:wilkins` (Full Dubins–Savage and Wilkins `L = 1/n` optimality and
-non-uniqueness). Fix an integer `n ≥ 2` and `w ∈ (0, 1/2)`, and write `u := w̄/w > 1`.
-(1) For every `x ∈ [0, 1]` and `0 ≤ s ≤ min(x, 1 - x)`, `Δ_{1/2, w}(x, s; Q_{1/2, w}) ≤ 0`;
-for all `L ≥ 1/2` and `x ∈ ℝ`, `Q_{L, w}(x) = Q_{1/2, w}(x) = U_{L, w}(x)`; and `Q_{1/2, w}`
-is the unique bounded bold-harmonic function for `(1/2, w)` on `ℝ` (for all `w ∈ (0, 1)`).
-(2) For `0 ≤ m < n`, `f ∈ [0, 1]`: Wilkins eq. (4) in both the `u`-form and the `S_n(w)`
-form; grid values `Q_{1/n, w}(m/n) = (u^m - 1)/(u^n - 1)` (`0 ≤ m ≤ n`); and `Q_{1/n, w}` is
-the unique bounded bold-harmonic function for `(1/n, w)` on `ℝ` (for all `w ∈ (0, 1)`).
-(3) `Q_{1/n, w}(x) = U_{1/n, w}(x)` for all `x ∈ ℝ` (so `B_{w, 1/n} = (0, 1)`); the
-non-uniqueness decomposition; and for `n ≥ 3`, `1 ≤ m ≤ n - 2`, at `x = (m + 1/2)/n` the
-strictly sub-bold stake `s = 1/(2n) < s_bold(1/n, x) = 1/n` is valid with
-`Δ_{1/n, w}(x, s; Q_{1/n, w}) = 0`. -/
+/-- Paper label `thm:wilkins` (Full Dubins–Savage and Wilkins `L = 1/n` optimality and non-uniqueness). Fix an integer `n ≥ 2` and `w ∈ (0, 1/2)`, and write `u := w̄/w > 1`. (1) For every `x ∈ [0, 1]` and `0 ≤ s ≤ min(x, 1 - x)`, `Δ_{1/2, w}(x, s; Q_{1/2, w}) ≤ 0`; for all `L ≥ 1/2` and `x ∈ ℝ`, `Q_{L, w}(x) = Q_{1/2, w}(x) = U_{L, w}(x)`; and `Q_{1/2, w}` is the unique bounded bold-harmonic function for `(1/2, w)` on `ℝ` (for all `w ∈ (0, 1)`). (2) For `0 ≤ m < n`, `f ∈ [0, 1]`: Wilkins eq. (4) in both the `u`-form and the `S_n(w)` form; grid values `Q_{1/n, w}(m/n) = (u^m - 1)/(u^n - 1)` (`0 ≤ m ≤ n`); and `Q_{1/n, w}` is the unique bounded bold-harmonic function for `(1/n, w)` on `ℝ` (for all `w ∈ (0, 1)`). (3) `Q_{1/n, w}(x) = U_{1/n, w}(x)` for all `x ∈ ℝ` (so `B_{w, 1/n} = (0, 1)`); the non-uniqueness decomposition; and for `n ≥ 3`, `1 ≤ m ≤ n - 2`, at `x = (m + 1/2)/n` the strictly sub-bold stake `s = 1/(2n) < s_bold(1/n, x) = 1/n` is valid with `Δ_{1/n, w}(x, s; Q_{1/n, w}) = 0`. -/
 theorem paper_thm_wilkins {n : ℕ} (hn : 2 ≤ n) {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
     let u : ℝ := (1 - w) / w
     1 < u ∧
@@ -616,17 +459,7 @@ theorem paper_thm_wilkins {n : ℕ} (hn : 2 ≤ n) {w : ℝ} (hw : w ∈ Set.Ioo
         boldStake (1 / (n : ℝ)) x = 1 / (n : ℝ) ∧
         bellmanExcess w (boldValue (1 / (n : ℝ)) w) x s = 0) := by
   sorry
-
-/-- Paper label `prop:18-37` (Exact resolution of the least open primitive-root cap
-`L = 18/37`). `ord_{37}(2) = 36`, `A_{18/37} ⊆ S_{18/37}` and no Schweinsberg witness exists;
-at `x = 151543/303104 ∈ (18/37, 19/37)` (`303104 = 2^13 · 37`) and strictly sub-bold stake
-`s = 147455/303104 = 18/37 - 1/303104 < s_bold(x)`, every bold-harmonic `Q` satisfies, for
-all `w ∈ (0, 1/2)`, `Δ_{18/37, w}(x, s) = w^{10} (1 - 2w) R_{38}(w) / D_{37}(w) > 0`, where
-`D_{37}(w) = 1 - w^{18} (1 - w)^{18}` (degree `36`), `R_{38} ∈ ℤ[w]` has degree `38` and the
-numerator `N = w^{10} (1 - 2w) R_{38}` has degree `49`; certified over the closed `85`-state
-bold-play orbit via strictly positive homogeneous Bernstein coefficients for
-`2^{38} R_{38}(w)` and `2^{36} D_{37}(w)` on `[0, 1/2]`; and the exact midpoint value
-`Δ_{18/37, 1/4}(x, s) = 1498983009192499007349 / 22636617861216525073233477632 ≈ 6.622 × 10^{-8}`. -/
+/-- Paper label `prop:18-37` (Exact resolution of `L = 18/37`, the least open cap in the `L = (p - 1) / (2p)` primitive-root family beyond the five preceding Table 1 examples `2/5, 5/11, 6/13, 9/19, 14/29` of Chen, Chung, Hsiau, and Yao). `ord_{37}(2) = 36`, `A_{18/37} ⊆ S_{18/37}` and no Schweinsberg witness exists; at `x = 151543/303104 ∈ (18/37, 19/37)` (`303104 = 2^13 · 37`) and strictly sub-bold stake `s = 147455/303104 = 18/37 - 1/303104 < s_bold(x)`, the compared statement establishes the existence of a degree-`38` integer polynomial `R ∈ ℤ[w]` (witnessed in the library proof `CappedRedBlack/PaperClaims.lean` by the explicit polynomial `zpolyToPoly polyR38`, named `R_{38}` in the paper) such that `N = w^{10} (1 - 2w) R` has degree `49` and every bold-harmonic `Q` satisfies, for all `w ∈ (0, 1/2)`, `Δ_{18/37, w}(x, s) = w^{10} (1 - 2w) R(w) / D_{37}(w) > 0`, where `D_{37}(w) = 1 - w^{18} (1 - w)^{18}` (degree `36`), certified over the closed `85`-state bold-play orbit via strictly positive homogeneous Bernstein coefficients for `2^{38} R(w)` and `2^{36} D_{37}(w)` on `[0, 1/2]`; and the exact midpoint value `Δ_{18/37, 1/4}(x, s) = 1498983009192499007349 / 22636617861216525073233477632 ≈ 6.622 × 10^{-8}`. -/
 theorem paper_prop_18_37 :
     let L : ℝ := (18 : ℝ) / 37
     let x : ℝ := (151543 : ℝ) / 303104
@@ -677,14 +510,7 @@ theorem paper_prop_18_37 :
         (66215 / 10 ^ 12 : ℝ) < bellmanExcess (1 / 4) Q x s ∧
         bellmanExcess (1 / 4) Q x s < 66225 / 10 ^ 12) := by
   sorry
-
-/-- Paper label `prop:census` (Complete `b ≤ 50` phase census). Across all
-`724 = ∑_{b=3}^{50} (φ(b) - 1)` coprime pairs `2 ≤ a < b ≤ 50`, exactly `386` satisfy
-`a/b > 1/2` (unconstrained optimal by `thm:wilkins`(1): `W_opt(a/b) = (0, 1/2)`), and the
-remaining `338` nontrivial pairs (`0 < a/b < 1/2`, splitting into `209` caps with `q ≥ 3`
-and `129` caps with `q = 2`, `q = ⌊b/a⌋`) partition into `156` obstructed caps with
-`A_L ⊆ S_L` (no Schweinsberg witness) and `182` caps with `A_L \ S_L ≠ ∅`. Here
-`W_opt(L) = {w ∈ (0, 1/2) : B_{w, L} = (0, 1)}`. -/
+/-- Paper label `prop:census` (Complete `b ≤ 50` phase census). Across all `724 = ∑_{b=3}^{50} (φ(b) - 1)` coprime pairs `2 ≤ a < b ≤ 50`, exactly `386` satisfy `a/b > 1/2` (unconstrained optimal by `thm:wilkins`(1): `W_opt(a/b) = (0, 1/2)`), and the remaining `338` nontrivial pairs (`0 < a/b < 1/2`, splitting into `209` caps with `q ≥ 3` and `129` caps with `q = 2`, `q = ⌊b/a⌋`) partition into `156` obstructed caps with `A_L ⊆ S_L` (no Schweinsberg witness) and `182` caps with `A_L \ S_L ≠ ∅`. Here `W_opt(L) = {w ∈ (0, 1/2) : B_{w, L} = (0, 1)}`. -/
 theorem paper_prop_census :
     (∀ p : ℕ × ℕ, p ∈ coprimePairsFinset50 ↔
       2 ≤ p.1 ∧ p.1 < p.2 ∧ p.2 ≤ 50 ∧ Nat.Coprime p.1 p.2) ∧
@@ -715,13 +541,7 @@ theorem paper_prop_census :
     (∀ p ∈ nonSchweinsberg50, ∀ f : ℝ,
       ¬ IsSchweinsbergWitness ((p.1 : ℝ) / (p.2 : ℝ)) f) := by
   sorry
-
-/-- Paper label `prop:witness50` (Schweinsberg witnesses for every unobstructed cap `b ≤ 50`).
-Every one of the `182` caps with `A_L \ S_L ≠ ∅` admits an explicit real Schweinsberg witness
-`f ∈ (L, 1 - L)` (`f - L ∈ S_L`, `f + L ∉ S_L`), giving, by Schweinsberg's criterion (the
-premise `SchweinsbergCriterion`), `W_opt(a/b) = {w ∈ (0, 1/2) : B_{w, a/b} = (0, 1)} = ∅`.
-The witness is explicit: with the census certificate `(trap, k, fNum, …) := schwCert50 a b`,
-`f = fNum / (2^k b)`. -/
+/-- Paper label `prop:witness50` (Schweinsberg witnesses for every unobstructed cap `b ≤ 50`). Every one of the `182` caps with `A_L \ S_L ≠ ∅` admits an explicit real Schweinsberg witness `f ∈ (L, 1 - L)` (`f - L ∈ S_L`, `f + L ∉ S_L`), giving, by Schweinsberg's criterion (the premise `SchweinsbergCriterion`), `W_opt(a/b) = {w ∈ (0, 1/2) : B_{w, a/b} = (0, 1)} = ∅`. The witness is explicit: with the census certificate `(trap, k, fNum, …) := schwCert50 a b`, `f = fNum / (2^k b)`. -/
 theorem paper_prop_witness50 :
     schweinsberg50.card = 182 ∧
     (∀ p ∈ nontrivialZone50, p ∈ schweinsberg50 ↔
@@ -734,23 +554,50 @@ theorem paper_prop_witness50 :
       (SchweinsbergCriterion →
         {w ∈ Set.Ioo (0 : ℝ) (1 / 2) | optimalBoldSet L w = Set.Ioo (0 : ℝ) 1} = ∅) := by
   sorry
-
-/-- Paper label `prop:sturm50` (Certified obstructed caps `b ≤ 50` and exact `ℤ[w]` audit of
-CCHY Table 1). Of the `156` obstructed caps, `33` are covered by `thm:cassini-two` (`22`),
-`thm:cassini-four` (`10`) and `prop:18-37` (`1`); each of the remaining `123` admits an
-explicit dyadic witness `(x, s)` (`x, s ∈ 𝒟_b`, `0 < s < s_bold(x)`) with
-`Δ_{L, w}(x, s) > 0` for every `w ∈ (0, 1/2)`. Hence all `338` nontrivial caps satisfy
-`W_opt(a/b) = ∅`, with `vol(B_{w, L}) = 0` for all `w ∈ (0, 1/2)` across all `209` caps
-with `q ≥ 3` and `{1/3, 2/3} ⊆ B_{w, L}` across all `129` caps with `q = 2`. Moreover the
-exact excess of each of the five rows of CCHY (2008), Table 1 equals the printed formula for
-`2/5`, `5/11`, `9/19`, and the printed formula times the omitted strictly positive factor
-`1 + w w̄` for `6/13` and `1 - w^2 w̄^2` for `14/29`; all five excesses are positive.
-
-The two families are named by `(a, q, r)` with `q = ⌊b/a⌋`, `r = b mod a`:
-`2/(2q + 1)`, `q ≥ 3` is `a = 2`, `q ≥ 3`, and `4/(4q + 1)`, `q ≥ 3` is `a = 4`, `r = 1`,
-`q ≥ 3`. For the `182` unobstructed caps, `W_opt = ∅` and `vol(B_{w, L}) = 0` rest on
-`prop:witness50` and so on `SchweinsbergCriterion`; for the `156` obstructed caps they are
-stated outright. -/
+/-- The explicit dyadic-over-`b` witnesses `(a, b, x, s)` of `prop:sturm50` for the `123` obstructed caps `a/b` (`b ≤ 50`) outside `thm:cassini-two`, `thm:cassini-four` and `prop:18-37`, listed by `b` then `a` as in the reported computation (`NON_SCHW_B50_WITNESSES` of `crb_exact.py`). For `5/11` and `9/19` this table uses `x = 22199/45056` and `x = 19359/38912`, not the CCHY (2008) Table 1 fortunes `22431/45056` and `19503/38912`. -/
+def sturmWitness50 : List (ℕ × ℕ × ℚ × ℚ) :=
+  [((2, 5, 303/640, 51/128) : ℕ × ℕ × ℚ × ℚ), ((4, 11, 1/2, 15/44) : ℕ × ℕ × ℚ × ℚ), ((5, 11, 22199/45056, 20479/45056) : ℕ × ℕ × ℚ × ℚ),
+   ((5, 13, 223/416, 159/416) : ℕ × ℕ × ℚ × ℚ), ((6, 13, 26295/53248, 24575/53248) : ℕ × ℕ × ℚ × ℚ), ((4, 15, 29/60, 1/4) : ℕ × ℕ × ℚ × ℚ),
+   ((5, 16, 35/64, 19/64) : ℕ × ℕ × ℚ × ℚ), ((6, 17, 1/2, 23/68) : ℕ × ℕ × ℚ × ℚ), ((5, 18, 17/36, 1/4) : ℕ × ℕ × ℚ × ℚ),
+   ((4, 19, 29/76, 15/76) : ℕ × ℕ × ℚ × ℚ), ((6, 19, 8/19, 5/19) : ℕ × ℕ × ℚ × ℚ), ((8, 19, 597/1216, 511/1216) : ℕ × ℕ × ℚ × ℚ),
+   ((9, 19, 19359/38912, 18431/38912) : ℕ × ℕ × ℚ × ℚ), ((5, 21, 9/28, 17/84) : ℕ × ℕ × ℚ × ℚ), ((4, 23, 29/92, 15/92) : ℕ × ℕ × ℚ × ℚ),
+   ((5, 23, 33/92, 19/92) : ℕ × ℕ × ℚ × ℚ), ((6, 23, 17/46, 11/46) : ℕ × ℕ × ℚ × ℚ), ((8, 23, 1/2, 15/46) : ℕ × ℕ × ℚ × ℚ),
+   ((9, 23, 99/184, 71/184) : ℕ × ℕ × ℚ × ℚ), ((10, 23, 1383/2944, 1279/2944) : ℕ × ℕ × ℚ × ℚ), ((6, 25, 8/25, 1/5) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 25, 19/50, 3/10) : ℕ × ℕ × ℚ × ℚ), ((9, 25, 1/2, 17/50) : ℕ × ℕ × ℚ × ℚ), ((5, 26, 27/104, 17/104) : ℕ × ℕ × ℚ × ℚ),
+   ((4, 27, 29/108, 5/36) : ℕ × ℕ × ℚ × ℚ), ((8, 27, 23/54, 5/18) : ℕ × ℕ × ℚ × ℚ), ((5, 28, 67/224, 37/224) : ℕ × ℕ × ℚ × ℚ),
+   ((9, 28, 3/8, 17/56) : ℕ × ℕ × ℚ × ℚ), ((6, 29, 17/58, 11/58) : ℕ × ℕ × ℚ × ℚ), ((8, 29, 27/58, 15/58) : ℕ × ℕ × ℚ × ℚ),
+   ((10, 29, 1/2, 19/58) : ℕ × ℕ × ℚ × ℚ), ((11, 29, 247/464, 175/464) : ℕ × ℕ × ℚ × ℚ), ((13, 29, 1843/3712, 1663/3712) : ℕ × ℕ × ℚ × ℚ),
+   ((14, 29, 29105/59392, 28671/59392) : ℕ × ℕ × ℚ × ℚ), ((4, 31, 29/124, 15/124) : ℕ × ℕ × ℚ × ℚ), ((5, 31, 27/124, 17/124) : ℕ × ℕ × ℚ × ℚ),
+   ((6, 31, 8/31, 5/31) : ℕ × ℕ × ℚ × ℚ), ((8, 31, 23/62, 15/62) : ℕ × ℕ × ℚ × ℚ), ((10, 31, 17/31, 9/31) : ℕ × ℕ × ℚ × ℚ),
+   ((11, 31, 1/2, 21/62) : ℕ × ℕ × ℚ × ℚ), ((9, 32, 15/32, 1/4) : ℕ × ℕ × ℚ × ℚ), ((5, 33, 67/264, 37/264) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 33, 19/66, 5/22) : ℕ × ℕ × ℚ × ℚ), ((10, 33, 14/33, 3/11) : ℕ × ℕ × ℚ × ℚ), ((9, 34, 33/68, 1/4) : ℕ × ℕ × ℚ × ℚ),
+   ((11, 34, 13/34, 5/17) : ℕ × ℕ × ℚ × ℚ), ((4, 35, 29/140, 3/28) : ℕ × ℕ × ℚ × ℚ), ((6, 35, 17/70, 11/70) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 35, 23/70, 3/14) : ℕ × ℕ × ℚ × ℚ), ((12, 35, 1/2, 23/70) : ℕ × ℕ × ℚ × ℚ), ((13, 35, 1/2, 12/35) : ℕ × ℕ × ℚ × ℚ),
+   ((5, 36, 3/16, 17/144) : ℕ × ℕ × ℚ × ℚ), ((11, 36, 5/12, 5/18) : ℕ × ℕ × ℚ × ℚ), ((6, 37, 8/37, 5/37) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 37, 27/74, 15/74) : ℕ × ℕ × ℚ × ℚ), ((9, 37, 21/74, 17/74) : ℕ × ℕ × ℚ × ℚ), ((10, 37, 18/37, 9/37) : ℕ × ℕ × ℚ × ℚ),
+   ((12, 37, 14/37, 11/37) : ℕ × ℕ × ℚ × ℚ), ((13, 37, 1/2, 25/74) : ℕ × ℕ × ℚ × ℚ), ((14, 37, 315/592, 223/592) : ℕ × ℕ × ℚ × ℚ),
+   ((15, 37, 327/592, 239/592) : ℕ × ℕ × ℚ × ℚ), ((16, 37, 1139/2368, 1023/2368) : ℕ × ℕ × ℚ × ℚ), ((17, 37, 4613/9472, 4351/9472) : ℕ × ℕ × ℚ × ℚ),
+   ((5, 38, 67/304, 37/304) : ℕ × ℕ × ℚ × ℚ), ((11, 38, 35/76, 1/4) : ℕ × ℕ × ℚ × ℚ), ((4, 39, 29/156, 5/52) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 39, 23/78, 5/26) : ℕ × ℕ × ℚ × ℚ), ((10, 39, 29/78, 19/78) : ℕ × ℕ × ℚ × ℚ), ((11, 40, 19/40, 1/4) : ℕ × ℕ × ℚ × ℚ),
+   ((13, 40, 3/8, 3/10) : ℕ × ℕ × ℚ × ℚ), ((5, 41, 27/164, 17/164) : ℕ × ℕ × ℚ × ℚ), ((6, 41, 17/82, 11/82) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 41, 19/82, 15/82) : ℕ × ℕ × ℚ × ℚ), ((9, 41, 15/41, 8/41) : ℕ × ℕ × ℚ × ℚ), ((10, 41, 13/41, 8/41) : ℕ × ℕ × ℚ × ℚ),
+   ((14, 41, 1/2, 27/82) : ℕ × ℕ × ℚ × ℚ), ((16, 41, 177/328, 127/328) : ℕ × ℕ × ℚ × ℚ), ((17, 41, 639/1312, 543/1312) : ℕ × ℕ × ℚ × ℚ),
+   ((18, 41, 1335/2624, 1151/2624) : ℕ × ℕ × ℚ × ℚ), ((11, 42, 31/84, 1/4) : ℕ × ℕ × ℚ × ℚ), ((13, 42, 5/12, 23/84) : ℕ × ℕ × ℚ × ℚ),
+   ((4, 43, 29/172, 15/172) : ℕ × ℕ × ℚ × ℚ), ((5, 43, 67/344, 37/344) : ℕ × ℕ × ℚ × ℚ), ((6, 43, 8/43, 5/43) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 43, 23/86, 15/86) : ℕ × ℕ × ℚ × ℚ), ((9, 43, 33/86, 17/86) : ℕ × ℕ × ℚ × ℚ), ((10, 43, 14/43, 9/43) : ℕ × ℕ × ℚ × ℚ),
+   ((12, 43, 20/43, 11/43) : ℕ × ℕ × ℚ × ℚ), ((14, 43, 18/43, 11/43) : ℕ × ℕ × ℚ × ℚ), ((16, 43, 1/2, 63/172) : ℕ × ℕ × ℚ × ℚ),
+   ((17, 43, 161/344, 135/344) : ℕ × ℕ × ℚ × ℚ), ((13, 44, 37/88, 25/88) : ℕ × ℕ × ℚ × ℚ), ((8, 45, 3/10, 1/6) : ℕ × ℕ × ℚ × ℚ),
+   ((11, 45, 37/90, 2/9) : ℕ × ℕ × ℚ × ℚ), ((5, 46, 27/184, 17/184) : ℕ × ℕ × ℚ × ℚ), ((9, 46, 13/46, 17/92) : ℕ × ℕ × ℚ × ℚ),
+   ((13, 46, 21/46, 6/23) : ℕ × ℕ × ℚ × ℚ), ((4, 47, 29/188, 15/188) : ℕ × ℕ × ℚ × ℚ), ((6, 47, 17/94, 11/94) : ℕ × ℕ × ℚ × ℚ),
+   ((8, 47, 23/94, 15/94) : ℕ × ℕ × ℚ × ℚ), ((10, 47, 18/47, 19/94) : ℕ × ℕ × ℚ × ℚ), ((11, 47, 31/94, 10/47) : ℕ × ℕ × ℚ × ℚ),
+   ((12, 47, 35/94, 23/94) : ℕ × ℕ × ℚ × ℚ), ((14, 47, 20/47, 13/47) : ℕ × ℕ × ℚ × ℚ), ((16, 47, 1/2, 31/94) : ℕ × ℕ × ℚ × ℚ),
+   ((17, 47, 23/47, 16/47) : ℕ × ℕ × ℚ × ℚ), ((18, 47, 201/376, 143/376) : ℕ × ℕ × ℚ × ℚ), ((19, 47, 1/2, 151/376) : ℕ × ℕ × ℚ × ℚ),
+   ((21, 47, 2791/6016, 2687/6016) : ℕ × ℕ × ℚ × ℚ), ((22, 47, 46139/96256, 45055/96256) : ℕ × ℕ × ℚ × ℚ), ((5, 48, 67/384, 37/384) : ℕ × ℕ × ℚ × ℚ),
+   ((13, 48, 23/48, 1/4) : ℕ × ℕ × ℚ × ℚ), ((6, 49, 8/49, 5/49) : ℕ × ℕ × ℚ × ℚ), ((8, 49, 19/98, 15/98) : ℕ × ℕ × ℚ × ℚ),
+   ((10, 49, 29/98, 19/98) : ℕ × ℕ × ℚ × ℚ), ((11, 49, 65/196, 43/196) : ℕ × ℕ × ℚ × ℚ), ((12, 49, 2/7, 11/49) : ℕ × ℕ × ℚ × ℚ),
+   ((16, 49, 5/14, 31/98) : ℕ × ℕ × ℚ × ℚ), ((17, 49, 1/2, 33/98) : ℕ × ℕ × ℚ × ℚ), ((18, 49, 1/2, 33/98) : ℕ × ℕ × ℚ × ℚ),
+   ((19, 49, 181/392, 151/392) : ℕ × ℕ × ℚ × ℚ), ((9, 50, 3/10, 4/25) : ℕ × ℕ × ℚ × ℚ), ((13, 50, 37/100, 1/4) : ℕ × ℕ × ℚ × ℚ)]
+/-- Paper label `prop:sturm50` (Certified obstructed caps `b ≤ 50` and exact `ℤ[w]` audit of CCHY Table 1). Of the `156` obstructed caps, `33` are covered by `thm:cassini-two` (`22`), `thm:cassini-four` (`10`) and `prop:18-37` (`1`); each of the remaining `123` admits an explicit dyadic-over-`b` witness `(x, s)` (`x, s ∈ 𝒟_b`, `0 < s < s_bold(x)`) with `Δ_{L, w}(x, s) > 0` for every `w ∈ (0, 1/2)`; the `123` witnesses are the rows of `sturmWitness50`, one row per cap and only those caps. Hence all `338` nontrivial caps satisfy `W_opt(a/b) = ∅`, with `vol(B_{w, L}) = 0` for all `w ∈ (0, 1/2)` across all `209` caps with `q ≥ 3` and `{1/3, 2/3} ⊆ B_{w, L}` across all `129` caps with `q = 2`. The `q = 2` conjunct is unconditional and quantifies over every cap of `nontrivialZone50` with `q = 2` (all `129`, obstructed or not), not only over `nonSchweinsberg50`. Moreover the exact excess of each of the five rows of CCHY (2008), Table 1 equals the printed formula for `2/5`, `5/11`, `9/19`, and the printed formula times the omitted strictly positive factor `1 + w w̄` for `6/13` and `1 - w^2 w̄^2` for `14/29`; all five excesses are positive. The two families are named by `(a, q, r)` with `q = ⌊b/a⌋`, `r = b mod a`: `2/(2q + 1)`, `q ≥ 3` is `a = 2`, `q ≥ 3`, and `4/(4q + 1)`, `q ≥ 3` is `a = 4`, `r = 1`, `q ≥ 3`. For the `182` unobstructed caps, `W_opt = ∅` and `vol(B_{w, L}) = 0` rest on `prop:witness50` and so on `SchweinsbergCriterion`; for the `156` obstructed caps they are stated outright. -/
 theorem paper_prop_sturm50 :
     -- the census sets of Proposition 11
     (∀ p : ℕ × ℕ, p ∈ nontrivialZone50 ↔
@@ -767,13 +614,19 @@ theorem paper_prop_sturm50 :
       (p.1 = 4 ∧ p.2 % p.1 = 1 ∧ 3 ≤ p.2 / p.1) ∨ p = (18, 37))).card = 33 ∧
     (nonSchweinsberg50.filter (fun p => ¬ (p.1 = 2 ∧ 3 ≤ p.2 / p.1) ∧
       ¬ (p.1 = 4 ∧ p.2 % p.1 = 1 ∧ 3 ≤ p.2 / p.1) ∧ p ≠ (18, 37))).card = 123 ∧
-    -- each of the remaining `123` has an explicit dyadic witness, positive on `(0, 1/2)`
+    -- each of the remaining `123` has its explicit dyadic-over-`b` witness in `sturmWitness50`,
+    -- positive on `(0, 1/2)`
+    sturmWitness50.length = 123 ∧
     (∀ p ∈ nonSchweinsberg50, ¬ (p.1 = 2 ∧ 3 ≤ p.2 / p.1) →
       ¬ (p.1 = 4 ∧ p.2 % p.1 = 1 ∧ 3 ≤ p.2 / p.1) → p ≠ (18, 37) →
-      ∃ x s : ℝ, x ∈ DyadicOver p.2 ∧ s ∈ DyadicOver p.2 ∧
-        0 < s ∧ s < boldStake ((p.1 : ℝ) / (p.2 : ℝ)) x ∧
+      ∃ x s : ℚ, (p.1, p.2, x, s) ∈ sturmWitness50) ∧
+    (∀ a b : ℕ, ∀ x s : ℚ, (a, b, x, s) ∈ sturmWitness50 →
+      (a, b) ∈ nonSchweinsberg50 ∧ ¬ (a = 2 ∧ 3 ≤ b / a) ∧
+        ¬ (a = 4 ∧ b % a = 1 ∧ 3 ≤ b / a) ∧ (a, b) ≠ (18, 37) ∧
+        (x : ℝ) ∈ DyadicOver b ∧ (s : ℝ) ∈ DyadicOver b ∧
+        0 < (s : ℝ) ∧ (s : ℝ) < boldStake ((a : ℝ) / (b : ℝ)) (x : ℝ) ∧
         ∀ w ∈ Set.Ioo (0 : ℝ) (1 / 2),
-          0 < bellmanExcess w (boldValue ((p.1 : ℝ) / (p.2 : ℝ)) w) x s) ∧
+          0 < bellmanExcess w (boldValue ((a : ℝ) / (b : ℝ)) w) (x : ℝ) (s : ℝ)) ∧
     -- hence all `338` nontrivial caps have `W_opt = ∅`
     nontrivialZone50.card = 338 ∧
     (∀ p ∈ nonSchweinsberg50,
@@ -789,7 +642,8 @@ theorem paper_prop_sturm50 :
     (SchweinsbergCriterion → ∀ p ∈ nontrivialZone50, 3 ≤ p.2 / p.1 →
       ∀ w ∈ Set.Ioo (0 : ℝ) (1 / 2),
         volume (optimalBoldSet ((p.1 : ℝ) / (p.2 : ℝ)) w) = 0) ∧
-    -- `{1/3, 2/3} ⊆ B_{w, L}` across the `129` caps with `q = 2`
+    -- `{1/3, 2/3} ⊆ B_{w, L}` across the `129` caps with `q = 2`: unconditional, over all of
+    -- `nontrivialZone50` (not only `nonSchweinsberg50`)
     (nontrivialZone50.filter (fun p => p.2 / p.1 = 2)).card = 129 ∧
     (∀ p ∈ nontrivialZone50, p.2 / p.1 = 2 → ∀ w ∈ Set.Ioo (0 : ℝ) (1 / 2),
       ({1 / 3, 2 / 3} : Set ℝ) ⊆ optimalBoldSet ((p.1 : ℝ) / (p.2 : ℝ)) w) ∧
@@ -838,18 +692,7 @@ theorem paper_prop_sturm50 :
       0 < bellmanExcess w (boldValue (9 / 19) w) (19503 / 38912) (18431 / 38912) ∧
       0 < bellmanExcess w (boldValue (14 / 29) w) (29105 / 59392) (28671 / 59392) := by
   sorry
-
-/-- Paper label `prop:pi`, item (1) (Exact Howard policy iteration at `w = 1/4`). On the
-grid `G_{M b}` (with overshoot stakes), Howard policy iteration from capped bold play
-certifies: zero optimality gap for the Wilkins unit fractions `L = 1/j`, `1 ≤ j ≤ 6`, on
-`G_{8j}` in `1` iteration; strict multi-step gains over the best one-step deviation for
-`L = 2/7` (`+187200/10063 % ≈ +18.6 %` on `G_{112}`, `4` iterations), `L = 3/10`
-(`+300/13 % ≈ +23.1 %` on `G_{60}`, `3` iterations) and `L = 6/19`
-(`+90369460570725/83455116190004 % ≈ +1.08 %` on `G_{76}`, `2` iterations); and exact
-single-step ties for `2/5` (`G_{640}`), `4/11` (`G_{88}`) and `5/13` (`G_{416}`).
-
-With `e` the best one-step excess and `g` the optimality gap on the grid, the gain is
-`(g - e) / e` in percent, and a tie is `g = e` with `e > 0`. -/
+/-- Paper label `prop:pi` (Proposition 14: Exact Howard policy iteration at `w = 1/4`). On the grid `G_{M b}` (with overshoot stakes), Howard policy iteration from capped bold play certifies: zero optimality gap for the Wilkins unit fractions `L = 1/j`, `1 ≤ j ≤ 6`, on `G_{8j}` in `1` iteration; strict multi-step gains over the best one-step deviation for `L = 2/7` (`+187200/10063 % ≈ +18.6 %` on `G_{112}`, `4` iterations), `L = 3/10` (`+300/13 % ≈ +23.1 %` on `G_{60}`, `3` iterations) and `L = 6/19` (`+90369460570725/83455116190004 % ≈ +1.08 %` on `G_{76}`, `2` iterations); and exact single-step ties for `2/5` (`G_{640}`), `4/11` (`G_{88}`) and `5/13` (`G_{416}`). With `e` the best one-step excess and `g` the optimality gap on the grid, the gain is `(g - e) / e` in percent, and a tie is `g = e` with `e > 0`. -/
 theorem paper_prop_pi_one :
     -- Wilkins unit fractions `L = 1/j` on `G_{8j}`: `1` iteration, zero optimality gap
     (∀ j : ℕ, 1 ≤ j → j ≤ 6 →
@@ -883,12 +726,7 @@ theorem paper_prop_pi_one :
     (∃ e : ℝ, IsBestOneStepExcess (5 / 13) (1 / 4) 416 160 e ∧
       IsGridGap (5 / 13) (1 / 4) 416 160 e ∧ 0 < e) := by
   sorry
-
-/-- Paper label `prop:pi`, item (2) (Candidate family `L = 4/(4q + 3)`). `A_L ⊆ S_L` for
-`q = 3, …, 25`; and for `q = 3, …, 8` (`4/15`, `4/19`, `4/23`, `4/27`, `4/31`, `4/35`), with
-`b = 4q + 3`, `Δ_{4/(4q+3), w}(29/(4b), 15/(4b)) > 0` for every `w ∈ (0, 1/2)`, and the
-bold-play orbit of `{x, x + s, x - s}` inside `(0, 1)` has exactly `7q + 3` states
-(`24, 31, 38, 45, 52, 59`). -/
+/-- Paper label `prop:pi-family` (Proposition 15: Candidate family `L = 4/(4q + 3)`). `A_L ⊆ S_L` for `q = 3, …, 25`; and for `q = 3, …, 8` (`4/15`, `4/19`, `4/23`, `4/27`, `4/31`, `4/35`), with `b = 4q + 3`, `Δ_{4/(4q+3), w}(29/(4b), 15/(4b)) > 0` for every `w ∈ (0, 1/2)`, and the bold-play orbit of `{x, x + s, x - s}` inside `(0, 1)` has exactly `7q + 3` states (`24, 31, 38, 45, 52, 59`). -/
 theorem paper_prop_pi_two :
     (∀ q : ℕ, 3 ≤ q → q ≤ 25 →
       CoarseGrid (4 * q + 3) ⊆ ReachableOneSubL (4 / ((4 * q + 3 : ℕ) : ℝ))) ∧
@@ -903,16 +741,13 @@ theorem paper_prop_pi_two :
           ∃ y ∈ ({x, x + s, x - s} : Set ℝ), Relation.ReflTransGen (BoldStep L) y z) ∧
         S.card = 7 * q + 3 := by
   sorry
-
-/-- General Trap Exclusion Lemma: any `B ⊆ (0, 1)` excluding `1 - L` and closed under
-`BoldStep L` is disjoint from `ReachableOneSubL L`. -/
+/-- General Trap Exclusion Lemma: any `B ⊆ (0, 1)` excluding `1 - L` and closed under `BoldStep L` is disjoint from `ReachableOneSubL L`. -/
 theorem trap_disjoint_reachableOneSubL {L : ℝ} {B : Set ℝ}
     (_hB : B ⊆ Set.Ioo (0 : ℝ) 1)
     (hnot : 1 - L ∉ B)
     (hclosed : ∀ x ∈ B, ∀ y, BoldStep L x y → y ∈ B) :
     Disjoint B (ReachableOneSubL L) := by
   sorry
-
 /-- Paper label `lem:q3-reduction` (Lemma 22: Universal `q ≥ 3` witness reduction). -/
 theorem paper_lem_q3_reduction {q a r : ℕ} (hq : 3 ≤ q) (hr1 : 1 ≤ r) (hra : r < a) :
     let b : ℕ := q * a + r
@@ -924,9 +759,7 @@ theorem paper_lem_q3_reduction {q a r : ℕ} (hq : 3 ≤ q) (hr1 : 1 ≤ r) (hra
       ((q : ℝ) - 1) * L ∈ CoarseGrid b ∧
       (((q : ℝ) - 1) * L ∉ ReachableOneSubL L → IsSchweinsbergWitness L f_L) := by
   sorry
-
-/-- Paper label `lem:finite-uniq` (Lemma 23: Finite-orbit maximum principle and uniqueness
-for `IsBoldHarmonicOn`). -/
+/-- Paper label `lem:finite-uniq` (Lemma 23: Finite-orbit maximum principle and uniqueness for `IsBoldHarmonicOn`). -/
 theorem isBoldHarmonicOn_unique_closed_finset {L w : ℝ} {S : Finset ℝ} {Q₁ Q₂ : ℝ → ℝ}
     (hw : 0 < w ∧ w < 1)
     (hS_sub : (↑S : Set ℝ) ⊆ Set.Ioo (0 : ℝ) 1)
@@ -937,5 +770,4 @@ theorem isBoldHarmonicOn_unique_closed_finset {L w : ℝ} {S : Finset ℝ} {Q₁
     (hQ₂ : IsBoldHarmonicOn L w (↑S : Set ℝ) Q₂) :
     ∀ x ∈ S, Q₁ x = Q₂ x := by
   sorry
-
 end CappedRedBlack

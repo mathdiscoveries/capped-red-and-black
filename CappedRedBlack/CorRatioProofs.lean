@@ -10,8 +10,8 @@ import Mathlib.Tactic
 
 set_option autoImplicit false
 
-/-! Proofs of Corollary `cor:ratio` and Lemma `lem:homogS` of the paper
-`papers/capped-red-and-black/draft3`, stated over the library's `homogS`,
+/-! Proofs of Corollary 5 (`cor:ratio`) and Lemma 20 (`lem:homogS`) of the companion
+manuscript, stated over the library's `homogS`,
 `IsBoldHarmonic` and `bellmanExcess`. `CappedRedBlack.CorRatio` restates these
 statements word for word over its own (definitionally equal) copies of the
 definitions and closes each one with a single term from this file.
@@ -568,7 +568,7 @@ theorem lem_homogS_difference (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) (N : ℕ)
 
 end Main
 
-/-- `lem:homogS` as Draft 3 (at 3fd555d) prints it, clause for clause: for
+/-- Lemma 20 (`lem:homogS`), clause for clause: for
 `w ∈ (0, 1/2)`, `0 < w < 1/2 < w̄ < 1`; (a) and (b) as in `lem_homogS`; (c)
 `S_q² > w^q w̄^q > w^{q+1} w̄^{q+1}` and `S_{q-1}² > w^{q-1} w̄^{q-1}` for all
 `q ≥ 3`; (d) the interpolation formula for `N ≥ 1`. -/

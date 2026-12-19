@@ -7,13 +7,22 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Sanity & Planted-Mutant Tests for `Challenge.lean`
+# Sanity & Planted-Mutant Tests for `CappedRedBlack`
 
-Non-vacuity witnesses for every parameterized Spec theorem, affirmative and negative
-(planted-mutant) tests for every custom definition in `Challenge.lean`, the printed-value
-checks for `isNonSchw50` and `schwCert50` (ruling item 6), and the planted-mutant
-rejection witness for `paper_prop_18_37`'s existential `R_38` binding (ruling 16:13Z).
-Zero `sorry`, zero `native_decide`, standard axioms only.
+Separate sanity suite (`103` `theorem`/`lemma` declarations: `90` public + `13` private helpers).
+Imports `public import CappedRedBlack` directly (bridged to canonical 18-theorem `Challenge.lean`
+via `Solution.lean` under `uses_solution_bridge`, requiring zero import rewrites on Palomar export).
+The `90` public theorems comprise `11` hypothesis-satisfiability witnesses covering every parameterized
+`Challenge.lean` theorem (`paper_thm_obstruction`, `paper_thm_cassini_two`, `paper_thm_cassini_four`,
+`paper_thm_mersenne_num`, `paper_thm_mersenne_rot`, `paper_thm_wilkins`, `cor_ratio`,
+`paper_lem_homogS`, `trap_disjoint_reachableOneSubL`, `paper_lem_q3_reduction`,
+`isBoldHarmonicOn_unique_closed_finset`), `38` substantive affirmative and negative (planted-mutant)
+definition-test pairs covering all `38` custom definitions (including `IsBoldHarmonicOn` and
+printed-value checks for `isNonSchw50` and `schwCert50`), `2` tautological placeholder checks
+(`schweinsbergCriterion_aff` and `schweinsbergCriterion_neg`, proving `P → P` and `¬(P ∧ ¬P)` for
+any proposition rather than substantively testing `SchweinsbergCriterion`), and `1` planted-mutant
+rejection witness for `paper_prop_18_37`'s existential `R_38` binding. Zero `sorry`, zero
+`native_decide`, standard axioms only.
 -/
 
 @[expose] public section
@@ -22,7 +31,7 @@ namespace CappedRedBlackSanity
 
 open CappedRedBlack
 
-/-! ## 1. Canonical non-vacuity witnesses for all parameterized Spec theorems -/
+/-! ## 1. Canonical hypothesis-satisfiability witnesses for all parameterized `Challenge.lean` theorems -/
 
 theorem paper_thm_obstruction_nonvacuous :
     ∃ a : ℕ, ∃ b : ℕ, ∃ _ : 1 ≤ a, ∃ _ : 2 * a < b, True :=
@@ -47,6 +56,87 @@ theorem paper_thm_mersenne_rot_nonvacuous :
 theorem paper_thm_wilkins_nonvacuous :
     ∃ n : ℕ, ∃ _ : 2 ≤ n, ∃ w : ℝ, ∃ _ : w ∈ Set.Ioo (0 : ℝ) (1 / 2), True :=
   ⟨2, le_rfl, 1 / 4, ⟨by norm_num, by norm_num⟩, trivial⟩
+
+theorem paper_lem_homogS_nonvacuous :
+    ∃ w : ℝ, ∃ _ : w ∈ Set.Ioo (0 : ℝ) (1 / 2), True :=
+  ⟨1 / 4, ⟨by norm_num, by norm_num⟩, trivial⟩
+
+theorem cor_ratio_nonvacuous :
+    ∃ w : ℝ, ∃ _ : w ∈ Set.Ioo (0 : ℝ) (1 / 2),
+    ∃ Q₂ : ℕ → ℝ → ℝ, ∃ Q₄ : ℕ → ℝ → ℝ,
+    ∃ _ : ∀ q : ℕ, 3 ≤ q → IsBoldHarmonic (2 / (2 * (q : ℝ) + 1)) w (Q₂ q),
+    ∃ _ : ∀ q : ℕ, 3 ≤ q → IsBoldHarmonic (4 / (4 * (q : ℝ) + 1)) w (Q₄ q),
+    True :=
+  ⟨1 / 4, ⟨by norm_num, by norm_num⟩,
+   fun q => boldValue (2 / (2 * (q : ℝ) + 1)) (1 / 4),
+   fun q => boldValue (4 / (4 * (q : ℝ) + 1)) (1 / 4),
+   fun q _ => isBoldHarmonic_boldValue _ (by norm_num) (by norm_num),
+   fun q _ => isBoldHarmonic_boldValue _ (by norm_num) (by norm_num),
+   trivial⟩
+
+theorem trap_disjoint_reachableOneSubL_nonvacuous :
+    ∃ L : ℝ, ∃ B : Set ℝ,
+    ∃ _ : B ⊆ Set.Ioo (0 : ℝ) 1,
+    ∃ _ : 1 - L ∉ B,
+    ∃ _ : ∀ x ∈ B, ∀ y, BoldStep L x y → y ∈ B,
+    True := by
+  refine ⟨3 / 4, {1 / 2}, ?_, ?_, ?_, trivial⟩
+  · intro x hx
+    rw [Set.mem_singleton_iff] at hx
+    subst hx
+    constructor <;> norm_num
+  · intro h
+    rw [Set.mem_singleton_iff] at h
+    norm_num at h
+  · intro x hx y hy
+    rw [Set.mem_singleton_iff] at hx
+    subst hx
+    rcases hy with ⟨_, hyIoo, hstep⟩
+    have hs : boldStake (3 / 4) (1 / 2) = 1 / 2 := by unfold boldStake; norm_num
+    rw [hs] at hstep
+    rcases hstep with rfl | rfl <;> linarith [hyIoo.1, hyIoo.2]
+
+theorem paper_lem_q3_reduction_nonvacuous :
+    ∃ q : ℕ, ∃ a : ℕ, ∃ r : ℕ, ∃ _ : 3 ≤ q, ∃ _ : 1 ≤ r, ∃ _ : r < a, True :=
+  ⟨3, 2, 1, le_rfl, le_rfl, by omega, trivial⟩
+
+theorem isBoldHarmonicOn_unique_closed_finset_nonvacuous :
+    ∃ L : ℝ, ∃ w : ℝ, ∃ S : Finset ℝ, ∃ Q₁ : ℝ → ℝ, ∃ Q₂ : ℝ → ℝ,
+    ∃ _ : 0 < w ∧ w < 1,
+    ∃ _ : (↑S : Set ℝ) ⊆ Set.Ioo (0 : ℝ) 1,
+    ∃ _ : ∀ x ∈ S, ∀ y ∈ ({x + boldStake L x, x - boldStake L x} : Set ℝ),
+      y ∈ Set.Ioo (0 : ℝ) 1 → y ∈ S,
+    ∃ _ : ∀ x ∈ S, ReachesAbsorption L x,
+    ∃ _ : IsBoldHarmonicOn L w (↑S : Set ℝ) Q₁,
+    ∃ _ : IsBoldHarmonicOn L w (↑S : Set ℝ) Q₂,
+    ∃ x : ℝ, ∃ _ : x ∈ S,
+    True := by
+  have hS_sub : (({(1 / 2 : ℝ)} : Finset ℝ) : Set ℝ) ⊆ Set.Ioo (0 : ℝ) 1 := by
+    intro x hx
+    simp only [Finset.coe_singleton, Set.mem_singleton_iff] at hx
+    subst hx
+    constructor <;> norm_num
+  have hbh : IsBoldHarmonic (1 / 2) (1 / 4) (boldValue (1 / 2) (1 / 4)) :=
+    isBoldHarmonic_boldValue (1 / 2) (by norm_num) (by norm_num)
+  have hbhOn : IsBoldHarmonicOn (1 / 2) (1 / 4)
+      (({(1 / 2 : ℝ)} : Finset ℝ) : Set ℝ) (boldValue (1 / 2) (1 / 4)) :=
+    ⟨hbh.1, hbh.2.1, fun x hx => hbh.2.2 x (hS_sub hx)⟩
+  refine ⟨1 / 2, 1 / 4, {1 / 2}, boldValue (1 / 2) (1 / 4), boldValue (1 / 2) (1 / 4),
+    ⟨by norm_num, by norm_num⟩, hS_sub, ?_, ?_, hbhOn, hbhOn,
+    1 / 2, Finset.mem_singleton_self (1 / 2 : ℝ), trivial⟩
+  · intro x hx y hy hyIoo
+    rw [Finset.mem_singleton] at hx
+    subst hx
+    have hs : boldStake (1 / 2) (1 / 2) = 1 / 2 := by unfold boldStake; norm_num
+    simp only [hs, Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    rcases hy with rfl | rfl <;> linarith [hyIoo.1, hyIoo.2]
+  · intro x hx
+    rw [Finset.mem_singleton] at hx
+    subst hx
+    refine ⟨1, Or.inr le_rfl, Relation.ReflTransGen.single ?_⟩
+    refine ⟨⟨by norm_num, by norm_num⟩, Or.inl ?_⟩
+    unfold boldStake
+    norm_num
 
 /-! ## 2. Planted-mutant `R_38` witness for `paper_prop_18_37` (ruling 16:13Z) -/
 
@@ -82,7 +172,7 @@ theorem schwCert50_aff :
 theorem schwCert50_neg :
     schwCert50 18 37 ≠ ([3, 5, 6], 1, 7, 3, 7, [6, 10, 12, 13]) := by decide
 
-/-! ## 4. Affirmative and negative tests for every custom Spec definition -/
+/-! ## 4. Affirmative and negative tests for 37 custom library definitions (plus 2 tautological placeholder checks on `SchweinsbergCriterion`) -/
 
 -- `boldStake`
 theorem boldStake_aff : boldStake (2 / 5) (1 / 2) = 2 / 5 := by
@@ -131,6 +221,20 @@ theorem isBoldHarmonic_aff :
     simp only [hhi0, hhi1, hlo0, hlo1, ↓reduceIte]; ring
 
 theorem isBoldHarmonic_neg : ¬ IsBoldHarmonic (1 / 2) (1 / 2) (fun _ => 0) := by
+  intro h
+  have h1 := h.2.1 1 le_rfl
+  norm_num at h1
+
+-- `IsBoldHarmonicOn`
+theorem isBoldHarmonicOn_aff :
+    IsBoldHarmonicOn (1 / 2) (1 / 2) {1 / 2}
+      (fun x => if x ≤ 0 then 0 else if 1 ≤ x then 1 else x) :=
+  ⟨isBoldHarmonic_aff.1, isBoldHarmonic_aff.2.1, fun x hx => by
+    rw [Set.mem_singleton_iff] at hx
+    subst hx
+    exact isBoldHarmonic_aff.2.2 (1 / 2) ⟨by norm_num, by norm_num⟩⟩
+
+theorem isBoldHarmonicOn_neg : ¬ IsBoldHarmonicOn (1 / 2) (1 / 2) {1 / 2} (fun _ => 0) := by
   intro h
   have h1 := h.2.1 1 le_rfl
   norm_num at h1
@@ -379,6 +483,18 @@ theorem schweinsberg50_neg : (18, 37) ∉ schweinsberg50 := by
   subst hb37; subst ha18
   exact absurd ha (by decide)
 
+-- `sturmWitness50`
+theorem sturmWitness50_aff :
+    sturmWitness50.head? = some (2, 5, 303 / 640, 51 / 128) ∧
+      sturmWitness50.length = 123 := ⟨rfl, rfl⟩
+
+theorem sturmWitness50_neg : ∀ x s : ℚ, (3, 7, x, s) ∉ sturmWitness50 := by
+  intro x s h
+  have hab : ((3 : ℕ), (7 : ℕ)) ∈ sturmWitness50.map (fun t : ℕ × ℕ × ℚ × ℚ => (t.1, t.2.1)) :=
+    List.mem_map_of_mem h
+  revert hab
+  decide +kernel
+
 -- `homogS`
 theorem homogS_aff : homogS 2 (1 / 4) = 1 := by
   simp only [homogS, Finset.sum_range_succ, Finset.sum_range_zero]; norm_num
@@ -470,7 +586,7 @@ theorem optimalBoldSet_aff : (1 / 2 : ℝ) ∈ optimalBoldSet 0 (1 / 4) := by
 theorem optimalBoldSet_neg : (0 : ℝ) ∉ optimalBoldSet (1 / 2) (1 / 4) := by
   intro h; linarith [h.1.1]
 
--- `SchweinsbergCriterion` (external cited Prop: reflexivity + non-entailment of False)
+-- `SchweinsbergCriterion` (tautological placeholder checks: `P → P` and `¬(P ∧ ¬P)` hold for any `Prop` and do not substantively test `SchweinsbergCriterion`)
 theorem schweinsbergCriterion_aff : SchweinsbergCriterion → SchweinsbergCriterion := id
 
 theorem schweinsbergCriterion_neg : ¬ (SchweinsbergCriterion ∧ ¬ SchweinsbergCriterion) :=

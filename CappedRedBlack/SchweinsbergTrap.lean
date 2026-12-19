@@ -7,28 +7,32 @@ public import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Tactic
 
 /-!
-# Backward Reachability `S_L`, Theorem 1, and Complete `b ≤ 50` Phase Census
+# Backward Reachability `S_L`, Theorem 2 (`thm:obstruction`), and Complete `b ≤ 50` Phase Census
 
-Formalizes Schweinsberg's Reachability Criterion, Theorem 1 (Generalized Non-Schweinsberg
-Obstruction Theorem), and the complete in-kernel `2 ≤ a < b ≤ 50` phase census
-(`docs/audacious/capped-red-and-black/theoretician/m1-report.md` §§2, 3.1, Table 1):
+Formalizes the backward reachability set `S_L`, the Schweinsberg witness predicate
+`IsSchweinsbergWitness` (the analytic criterion itself is the explicit external premise
+`SchweinsbergCriterion` citing Schweinsberg 2005, Proposition 2.1 with Section 2.5, and
+Chen–Chung–Hsiau–Yao 2008, Lemma 1), Theorem 2 (`thm:obstruction`, Generalized
+Non-Schweinsberg Obstruction Theorem), and the complete in-kernel `2 ≤ a < b ≤ 50` phase
+census (Proposition 11, `prop:census`, and Proposition 12, `prop:witness50`):
 
 1. **Non-Absorbing Bold Transitions & Reachability (`BoldStep`, `ReachableOneSubL`):**
    - `BoldStep L x y` on `Set.Ioo 0 1` and `ReachableOneSubL L` (`S_L`, backward
      reachability of `1 - L` inside `(0, 1)`).
    - `DyadicOver b` (`𝒟_b`), `CoarseGrid b` (`A_L`), and `IsSchweinsbergWitness L f`
      (`f ∈ (L, 1 - L) ∧ f - L ∈ S_L ∧ f + L ∉ S_L`).
-2. **General Trap Exclusion Lemma (`trap_disjoint_reachableOneSubL`):**
+2. **General Trap Exclusion Lemma (`trap_disjoint_reachableOneSubL`, Lemma 21, `lem:trap`):**
    - Any subset `B ⊆ (0, 1)` excluding `1 - L` and forward-closed under `BoldStep L`
      is disjoint from `ReachableOneSubL L`.
-3. **Theorem 1 (`reachable_subset_dyadic_over`, `coarseGrid_subset_imp_reachable_eq_dyadic`,
+3. **Theorem 2 (`thm:obstruction`: `reachable_subset_dyadic_over`,
+   `coarseGrid_subset_imp_reachable_eq_dyadic`,
    `no_schweinsberg_witness_of_coarseGrid_subset`):**
    - Part (1): `ReachableOneSubL (a / b) ⊆ DyadicOver b ∩ Set.Ioo 0 1` for all `1 ≤ a`,
      `2 * a < b`.
    - Part (2): `CoarseGrid b ⊆ ReachableOneSubL (a / b)` implies
      `ReachableOneSubL (a / b) = DyadicOver b ∩ Set.Ioo 0 1` and rules out all
      Schweinsberg witnesses (`∀ f, ¬ IsSchweinsbergWitness (a / b) f`).
-4. **Complete In-Kernel `b ≤ 50` Coprime Phase Census (`m1-report.md` Table 1):**
+4. **Complete In-Kernel `b ≤ 50` Coprime Phase Census (Proposition 11, `prop:census`):**
    - Exact `Finset` counts over `2 ≤ a < b ≤ 50` (`Nat.Coprime a b`) proved by pure
      kernel `decide` (zero `native_decide`): `724` total pairs = `386` unconstrained
      fence (`2 * a > b`) + `338` nontrivial (`2 * a < b`), splitting into `156`
@@ -62,7 +66,9 @@ def DyadicOver (b : ℕ) : Set ℝ :=
 def CoarseGrid (b : ℕ) : Set ℝ :=
   {x : ℝ | ∃ j : ℕ, 1 ≤ j ∧ j < b ∧ x = (j : ℝ) / (b : ℝ)}
 
-/-- Schweinsberg's Reachability Criterion witness (`m1-report.md` §3, line 68):
+/-- Schweinsberg reachability witness predicate (Definition 19, `def:schweinsberg`;
+the analytic implication to non-optimality is the external premise `SchweinsbergCriterion`
+from Schweinsberg 2005, Proposition 2.1 with Section 2.5 / Chen–Chung–Hsiau–Yao 2008, Lemma 1):
 `f ∈ (L, 1 - L)` with `f - L ∈ S_L` and `f + L ∉ S_L`. -/
 def IsSchweinsbergWitness (L f : ℝ) : Prop :=
   f ∈ Set.Ioo L (1 - L) ∧ f - L ∈ ReachableOneSubL L ∧ f + L ∉ ReachableOneSubL L
@@ -92,7 +98,7 @@ theorem trap_disjoint_reachableOneSubL {L : ℝ} {B : Set ℝ}
     | tail _ hbc ih => exact hclosed _ ih _ hbc
   exact hnot (hprop (1 - L) hxR.2)
 
-/-! ## 2. Theorem 1: Generalized Non-Schweinsberg Obstruction Theorem -/
+/-! ## 2. Theorem 2 (`thm:obstruction`): Generalized Non-Schweinsberg Obstruction Theorem -/
 
 lemma one_sub_div_mem_dyadicOver {a b : ℕ} (hb : 0 < b) :
     1 - (a : ℝ) / (b : ℝ) ∈ DyadicOver b := by
@@ -143,7 +149,7 @@ lemma dyadicOver_of_boldStep {a b : ℕ} (hb : 0 < b) {u v : ℝ}
     field_simp at hdir ⊢
     linarith
 
-/-- Theorem 1(1): Every state in `S_L` lies in the dyadic-over-`b` lattice `𝒟_b ∩ (0, 1)`. -/
+/-- Theorem 2(1) (`thm:obstruction`): Every state in `S_L` lies in the dyadic-over-`b` lattice `𝒟_b ∩ (0, 1)`. -/
 theorem reachable_subset_dyadic_over {a b : ℕ} (ha : 1 ≤ a) (hab : 2 * a < b) :
     ReachableOneSubL ((a : ℝ) / (b : ℝ)) ⊆ DyadicOver b ∩ Set.Ioo (0 : ℝ) 1 := by
   intro x hx
@@ -345,7 +351,7 @@ lemma dyadicLevel_subset_reachable_of_coarseGrid {a b : ℕ}
       rintro x ⟨i, hi1, hi2, rfl⟩
       exact hstrong i hi1 hi2
 
-/-- Theorem 1(2a): If `A_L ⊆ S_L`, then `S_L = 𝒟_b ∩ (0, 1)`. -/
+/-- Theorem 2(2a) (`thm:obstruction`): If `A_L ⊆ S_L`, then `S_L = 𝒟_b ∩ (0, 1)`. -/
 theorem coarseGrid_subset_imp_reachable_eq_dyadic {a b : ℕ}
     (ha : 1 ≤ a) (hab : 2 * a < b)
     (hA : CoarseGrid b ⊆ ReachableOneSubL ((a : ℝ) / (b : ℝ))) :
@@ -355,7 +361,7 @@ theorem coarseGrid_subset_imp_reachable_eq_dyadic {a b : ℕ}
   obtain ⟨k, hxk⟩ := mem_dyadicLevel_of_dyadicOver_Ioo (by omega) hx
   exact dyadicLevel_subset_reachable_of_coarseGrid ha hab hA k hxk
 
-/-- Theorem 1(2b): If `A_L ⊆ S_L`, then no `f : ℝ` satisfies `IsSchweinsbergWitness (a / b) f`. -/
+/-- Theorem 2(2b) (`thm:obstruction`): If `A_L ⊆ S_L`, then no `f : ℝ` satisfies `IsSchweinsbergWitness (a / b) f`. -/
 theorem no_schweinsberg_witness_of_coarseGrid_subset {a b : ℕ}
     (ha : 1 ≤ a) (hab : 2 * a < b)
     (hA : CoarseGrid b ⊆ ReachableOneSubL ((a : ℝ) / (b : ℝ))) :
@@ -882,7 +888,7 @@ theorem not_coarseGrid_subset_of_trap {a b : ℕ} {trap : List ℕ} (ha : 1 ≤ 
       intro hsub
       exact hnot_in (hsub ⟨u, hu_open.1, hu_open.2, rfl⟩)
 
-/-! ## 5. Complete In-Kernel `2 ≤ a < b ≤ 50` Phase Census (`m1-report.md` Table 1) -/
+/-! ## 5. Complete In-Kernel `2 ≤ a < b ≤ 50` Phase Census (Proposition 11, `prop:census`) -/
 
 def isNonSchw50 (a b : ℕ) : Bool :=
   match b with

@@ -3463,6 +3463,53 @@ library modules in `CappedRedBlack` (`missing = []`, `extra = []`, `dups = []`).
 #print axioms CappedRedBlack.cchy_14_29_eq
 #print axioms CappedRedBlack.sturm50_unconditional
 
+-- CappedRedBlack/AltWitnessCaps.lean (40 declarations)
+#print axioms CappedRedBlack.AltWitnessCaps.orbit5_11_alt_graph
+#print axioms CappedRedBlack.AltWitnessCaps.orbit5_11_alt_harmonic_part1
+#print axioms CappedRedBlack.AltWitnessCaps.orbit5_11_alt_harmonic_part2
+#print axioms CappedRedBlack.AltWitnessCaps.orbit5_11_alt_harmonic_part3
+#print axioms CappedRedBlack.AltWitnessCaps.orbit5_11_alt_harmonic_part4
+#print axioms CappedRedBlack.AltWitnessCaps.orbit5_11_alt_harmonic
+#print axioms CappedRedBlack.AltWitnessCaps.orbit5_11_alt_excess
+#print axioms CappedRedBlack.AltWitnessCaps.polyR5_11_alt_bern
+#print axioms CappedRedBlack.AltWitnessCaps.polyD5_11_alt_bern
+#print axioms CappedRedBlack.AltWitnessCaps.polyR5_11_alt_quarter
+#print axioms CappedRedBlack.AltWitnessCaps.polyD5_11_alt_quarter
+#print axioms CappedRedBlack.AltWitnessCaps.fortune_5_11_alt_mem
+#print axioms CappedRedBlack.AltWitnessCaps.stake_5_11_alt_lt_boldStake
+#print axioms CappedRedBlack.AltWitnessCaps.isValidStake_5_11_alt
+#print axioms CappedRedBlack.AltWitnessCaps.polyR5_11_alt_pos
+#print axioms CappedRedBlack.AltWitnessCaps.polyD5_11_alt_pos
+#print axioms CappedRedBlack.AltWitnessCaps.bellmanExcess_5_11_alt_eq_rat
+#print axioms CappedRedBlack.AltWitnessCaps.bellmanExcess_5_11_alt_at_quarter
+#print axioms CappedRedBlack.AltWitnessCaps.bellmanExcess_5_11_alt_pos
+#print axioms CappedRedBlack.AltWitnessCaps.boldValue_5_11_alt_bellmanExcess_pos
+#print axioms CappedRedBlack.AltWitnessCaps.orbit9_19_alt_graph
+#print axioms CappedRedBlack.AltWitnessCaps.orbit9_19_alt_harmonic_part1
+#print axioms CappedRedBlack.AltWitnessCaps.orbit9_19_alt_harmonic_part2
+#print axioms CappedRedBlack.AltWitnessCaps.orbit9_19_alt_harmonic_part3
+#print axioms CappedRedBlack.AltWitnessCaps.orbit9_19_alt_harmonic_part4
+#print axioms CappedRedBlack.AltWitnessCaps.orbit9_19_alt_harmonic
+#print axioms CappedRedBlack.AltWitnessCaps.orbit9_19_alt_excess
+#print axioms CappedRedBlack.AltWitnessCaps.polyR9_19_alt_bern
+#print axioms CappedRedBlack.AltWitnessCaps.polyD9_19_alt_bern
+#print axioms CappedRedBlack.AltWitnessCaps.polyR9_19_alt_quarter
+#print axioms CappedRedBlack.AltWitnessCaps.polyD9_19_alt_quarter
+#print axioms CappedRedBlack.AltWitnessCaps.fortune_9_19_alt_mem
+#print axioms CappedRedBlack.AltWitnessCaps.stake_9_19_alt_lt_boldStake
+#print axioms CappedRedBlack.AltWitnessCaps.isValidStake_9_19_alt
+#print axioms CappedRedBlack.AltWitnessCaps.polyR9_19_alt_pos
+#print axioms CappedRedBlack.AltWitnessCaps.polyD9_19_alt_pos
+#print axioms CappedRedBlack.AltWitnessCaps.bellmanExcess_9_19_alt_eq_rat
+#print axioms CappedRedBlack.AltWitnessCaps.bellmanExcess_9_19_alt_at_quarter
+#print axioms CappedRedBlack.AltWitnessCaps.bellmanExcess_9_19_alt_pos
+#print axioms CappedRedBlack.AltWitnessCaps.boldValue_9_19_alt_bellmanExcess_pos
+
+-- CappedRedBlack/Sturm50Table.lean (3 declarations)
+#print axioms CappedRedBlack.sturmWitness50_length
+#print axioms CappedRedBlack.sturmWitness50_valid
+#print axioms CappedRedBlack.sturmWitness50_covers
+
 -- CappedRedBlack/WilkinsOptimality.lean (39 declarations)
 #print axioms CappedRedBlack.boldIter_half_le_half
 #print axioms CappedRedBlack.boldIter_half_ge_half

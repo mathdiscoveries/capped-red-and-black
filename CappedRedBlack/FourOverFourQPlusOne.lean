@@ -7,14 +7,14 @@ import Mathlib.Tactic
 /-!
 # Second Infinite Obstructed Closed-Form Family: `L = 4 / (4q + 1)` (`q ≥ 3`)
 
-Resolves the `a = 4, r = 1` infinite obstructed family (Draft 1 Open Question 2)
+Resolves the `a = 4, r = 1` infinite obstructed family (Theorem 4, `thm:cassini-four`)
 unconditionally in pure-kernel Lean 4 across **all** integers `q ≥ 3` and **all**
 subfair win probabilities `w ∈ (0, 1/2)`:
 
 1. **Complete Schweinsberg Failure (`coarseGrid_subset_four_over_fourq_add_one`,
    `no_schweinsberg_four_over_fourq_add_one`):**
    - For every `q ≥ 3` (`b = 4q + 1`, `L = 4 / b ∈ (0, 1/3)`), `CoarseGrid b ⊆ ReachableOneSubL L`,
-     so by Theorem 1(2) (`no_schweinsberg_witness_of_coarseGrid_subset`) no `f : ℝ`
+     so by Theorem 2(2) (`thm:obstruction`, `no_schweinsberg_witness_of_coarseGrid_subset`) no `f : ℝ`
      satisfies `IsSchweinsbergWitness L f`.
 2. **Closed-Form Bellman Excess & Strict Positivity (`four_over_fourq_add_one_bellmanExcess_eq`,
    `four_over_fourq_add_one_bellmanExcess_pos`, `four_over_fourq_add_one_boldValue_bellmanExcess_pos`):**

@@ -6,15 +6,15 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Theorem 2: First Infinite Non-Schweinsberg Closed-Form Bellman Excess Family
+# Theorem 3 (`thm:cassini-two`): First Infinite Non-Schweinsberg Closed-Form Bellman Excess Family
 
-Formalizes Theorem 2 (`docs/audacious/capped-red-and-black/theoretician/m1-report.md` §3.2):
+Formalizes Theorem 3 (`thm:cassini-two`):
 for every integer `q ≥ 3` (`b = 2 * q + 1`, `L = 2 / b ∈ (0, 1 / 3)`):
 
 1. **Complete Schweinsberg Failure (`coarseGrid_subset_two_over_odd`,
    `no_schweinsberg_two_over_odd`):**
    - `CoarseGrid (2 * q + 1) ⊆ ReachableOneSubL (2 / (2 * q + 1))` for all `q ≥ 3`,
-     so by Theorem 1(2) no `f : ℝ` satisfies `IsSchweinsbergWitness L f`.
+     so by Theorem 2(2) (`thm:obstruction`) no `f : ℝ` satisfies `IsSchweinsbergWitness L f`.
 2. **Homogeneous Polynomials `S_n(w)` & Cassini / Gambler's Ruin Identities:**
    - `homogS n w = ∑ j ∈ Finset.range n, w ^ j * (1 - w) ^ (n - 1 - j)`
    - Two-sided recurrences, `(1 - 2 * w) * homogS n w = (1 - w) ^ n - w ^ n`,
@@ -35,9 +35,9 @@ namespace CappedRedBlack
 
 open scoped BigOperators
 
-/-! ## 1. Theorem 2(1): `A_L ⊆ S_L` and Failure of Schweinsberg's Criterion -/
+/-! ## 1. Theorem 3(1) (`thm:cassini-two`): `A_L ⊆ S_L` and Failure of Schweinsberg Witnesses -/
 
-/-- Theorem 2(1a): For every `q ≥ 3` (`b = 2 * q + 1`, `L = 2 / b`), `A_L ⊆ S_L`. -/
+/-- Theorem 3(1a) (`thm:cassini-two`): For every `q ≥ 3` (`b = 2 * q + 1`, `L = 2 / b`), `A_L ⊆ S_L`. -/
 theorem coarseGrid_subset_two_over_odd {q : ℕ} (hq : 3 ≤ q) :
     CoarseGrid (2 * q + 1) ⊆ ReachableOneSubL (2 / ((2 * q + 1 : ℕ) : ℝ)) := by
   let b : ℕ := 2 * q + 1
@@ -197,7 +197,7 @@ theorem coarseGrid_subset_two_over_odd {q : ℕ} (hq : 3 ≤ q) :
       have heq : 2 * (q - 1 - (q - 1 - j)) + 1 = m := by omega
       rwa [heq] at h
 
-/-- Theorem 2(1b): Schweinsberg's Reachability Criterion fails identically for
+/-- Theorem 3(1b) (`thm:cassini-two`): No Schweinsberg witness exists for
 `L = 2 / (2 * q + 1)` across all `q ≥ 3`. -/
 theorem no_schweinsberg_two_over_odd {q : ℕ} (hq : 3 ≤ q) :
     ∀ f : ℝ, ¬ IsSchweinsbergWitness (2 / ((2 * q + 1 : ℕ) : ℝ)) f := by
@@ -368,7 +368,7 @@ theorem pow_lt_homogS_sq {q : ℕ} (hq : 3 ≤ q) {w : ℝ} (hw : w ∈ Set.Ioo 
     mul_lt_mul_of_pos_right h_wq_wb (by positivity)
   exact lt_trans h_prod hSq_sq
 
-/-- Gambler's Ruin harmonic interpolation (`m1-report.md` §3.2(4)):
+/-- Gambler's Ruin harmonic interpolation (Lemma 20(d), `lem:homogS`):
 if `f` satisfies `f k = w * f (k + 1) + (1 - w) * f (k - 1)` for `1 ≤ k < N` (`N ≥ 1`,
 `0 < w < 1`), then `f k = ((1 - w)^k S_{N - k}(w) f 0 + w^{N - k} S_k(w) f N) / S_N(w)`
 for every `0 ≤ k ≤ N`. -/
@@ -464,7 +464,7 @@ theorem harmonic_interp_homogS {N k : ℕ} {w : ℝ} {f : ℕ → ℝ}
     sub_eq_zero.mp hRk
   rw [eq_div_iff hSN_ne, mul_comm, heq]
 
-/-! ## 3. Theorem 2(2): Closed-Form Bellman Excess and Strict Positivity -/
+/-! ## 3. Theorem 3(2) (`thm:cassini-two`): Closed-Form Bellman Excess and Strict Positivity -/
 
 theorem two_over_odd_fortune_mem {q : ℕ} (hq : 3 ≤ q) :
     let b : ℝ := 2 * (q : ℝ) + 1
@@ -559,7 +559,7 @@ lemma boldHarmonic_eval_ge_one_sub {L w x : ℝ} {Q : ℝ → ℝ}
   rw [hs, hadd, hsub, hQ.2.1 1 le_rfl, mul_one] at h
   exact h
 
-/-- Theorem 2(2a): Exact closed-form rational identity for the 1-step Bellman excess of
+/-- Theorem 3(2a) (`thm:cassini-two`): Exact closed-form rational identity for the 1-step Bellman excess of
 `L = 2 / (2q + 1)` at `(13 / (4(2q + 1)), 7 / (4(2q + 1)))` across ALL `q ≥ 3`,
 ALL `w ∈ (0, 1/2)`, and ALL `Q : ℝ → ℝ` satisfying `IsBoldHarmonic L w Q`. -/
 theorem two_over_odd_bellmanExcess_eq {q : ℕ} (hq : 3 ≤ q)
@@ -899,7 +899,7 @@ theorem two_over_odd_bellmanExcess_eq {q : ℕ} (hq : 3 ≤ q)
   rw [hP_rel, hM_rel, hSq_rel]
   ring
 
-/-- Theorem 2(2b): Unconditional strict positivity `0 < bellmanExcess w Q x_q s_q` across
+/-- Theorem 3(2b) (`thm:cassini-two`): Unconditional strict positivity `0 < bellmanExcess w Q x_q s_q` across
 ALL `q ≥ 3`, ALL `w ∈ (0, 1/2)`, and ALL `Q : ℝ → ℝ` satisfying `IsBoldHarmonic L w Q`. -/
 theorem two_over_odd_bellmanExcess_pos {q : ℕ} (hq : 3 ≤ q)
     {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))

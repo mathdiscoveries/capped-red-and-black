@@ -14,7 +14,7 @@ import Mathlib.Tactic
 
 Formalizes the genuine Dubins–Savage Capped Red-and-Black gambling model
 (Chen–Chung–Hsiau–Yao, *J. Appl. Probab.* **45**(4), 1024–1038, 2008;
-`docs/audacious/capped-red-and-black/theoretician/m1-report.md` §§1, 2, 4.1):
+companion manuscript Section 2):
 
 1. **Capped Bold Stake & Admissible Stakes (`boldStake`, `IsValidStake`):**
    - `boldStake L x = min x (min (1 - x) L)` and exact piecewise evaluations on
@@ -609,7 +609,7 @@ theorem boldValue_eq_unconstrained {L : ℝ} (w : ℝ) (hL : 1 / 2 ≤ L) :
   unfold boldValue
   simp [hiter]
 
-/-- Wilkins `L = 1/j` (`2 ≤ j`) structural birth–death identity (`m1-report.md` §4.1)
+/-- Wilkins `L = 1/j` (`2 ≤ j`) structural birth–death identity (Wilkins 1972; Theorem 9, `thm:wilkins`)
 for all `u ∈ [0, 1]`: the interior increment `D m = Q ((m + u) / j) - Q (m / j)` satisfies
 the homogeneous Gambler's Ruin equation across `1 ≤ k` with `k + 2 ≤ j`. -/
 lemma wilkins_increment_birth_death_Icc {j k : ℕ} {w u : ℝ} {Q : ℝ → ℝ}
@@ -674,7 +674,7 @@ lemma wilkins_increment_birth_death_Icc {j k : ℕ} {w u : ℝ} {Q : ℝ → ℝ
   rw [hQ₁, hQ₀]
   ring
 
-/-- Wilkins `L = 1/j` (`2 ≤ j`) structural birth–death identity (`m1-report.md` §4.1)
+/-- Wilkins `L = 1/j` (`2 ≤ j`) structural birth–death identity (Wilkins 1972; Theorem 9, `thm:wilkins`)
 for `u ∈ Set.Ioo 0 1`. -/
 theorem wilkins_increment_birth_death {j k : ℕ} {w u : ℝ} {Q : ℝ → ℝ}
     (hj : 2 ≤ j) (hQ : IsBoldHarmonic (1 / (j : ℝ)) w Q)

@@ -12,7 +12,7 @@ public import CappedRedBlack.PiGrids.Pi2_5
 import Mathlib.Tactic
 
 /-!
-# Proposition `prop:pi`, item (1): Exact Howard Policy Iteration at `w = 1/4`
+# Proposition 14 (`prop:pi`): Exact Howard Policy Iteration at `w = 1/4`
 
 Assembles the pure-kernel proof of `paper_prop_pi_one`:
 - Wilkins unit fractions `L = 1/j` (`1 ≤ j ≤ 6`, in fact all `j ≥ 1`) on `G_{8j}` (`c = 8`):
@@ -53,7 +53,7 @@ theorem wilkins_grid_opt_and_pi {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
     unfold bellmanExcess at hex
     linarith
 
-/-- Paper label `prop:pi`, item (1) (Exact Howard policy iteration at `w = 1/4`). On the
+/-- Paper label `prop:pi` (Proposition 14: Exact Howard policy iteration at `w = 1/4`). On the
 grid `G_{M b}` (with overshoot stakes), Howard policy iteration from capped bold play
 certifies: zero optimality gap for the Wilkins unit fractions `L = 1/j`, `1 ≤ j ≤ 6`, on
 `G_{8j}` in `1` iteration; strict multi-step gains over the best one-step deviation for

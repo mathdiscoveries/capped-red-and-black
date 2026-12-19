@@ -1,585 +1,1166 @@
 {
   "schema_version": 2,
   "target": "CappedRedBlack",
-  "spec_commit": "0f6c11c",
-  "sources_sha256": "27f9e3b3ca54de7d47dbab689da3b6fc96d6accc1241db38955436b65be0a261",
-  "sources_commit": "907a5f2",
-  "auditors": [
+  "spec_module": "Challenge",
+  "discipline": "control-opt",
+  "domain_model_checks": [
     {
-      "verdict": "PASS",
-      "blocking_reds": 0
+      "decl": "CappedRedBlack.boldStake",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "House cap L and both non-overshoot bounds on the continuous fortune."
+      ],
+      "restriction_excerpts": [
+        "Fix a house limit $L \\in \\R$. The \\emph{capped bold stake} at fortune\n$x \\in \\R$ is $\\sbold(L, x) := \\min(x, \\min(1 - x, L))$. When $L$ is clear\nfrom context we write $\\sbold(x)$. A stake $s \\in \\R$ is \\emph{valid}\n(non-overshoot admissible) at $(L, x)$ if $0 \\le s \\le \\sbold(L, x)$, i.e.,\n$0 \\le s \\le x$, $s \\le 1 - x$, and $s \\le L$.",
+        "min x (min (1 - x) L)",
+        "The capped bold-play stake `s_bold(L, x) = min(x, 1 - x, L)`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
     },
     {
-      "verdict": "PASS",
-      "blocking_reds": 0
+      "decl": "CappedRedBlack.IsValidStake",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "Includes a zero waiting stake, with loss, win and house-cap bounds."
+      ],
+      "restriction_excerpts": [
+        "from context we write $\\sbold(x)$. A stake $s \\in \\R$ is \\emph{valid}\n(non-overshoot admissible) at $(L, x)$ if $0 \\le s \\le \\sbold(L, x)$, i.e.,\n$0 \\le s \\le x$, $s \\le 1 - x$, and $s \\le L$.",
+        "0 ≤ s ∧ s ≤ x ∧ s ≤ 1 - x ∧ s ≤ L",
+        "Admissibility of a stake `s` at fortune `x` under house limit `L` (stopping at `{0, 1}`).",
+        "$1$-step column maximizes over positive non-overshooting stakes only.\nDefinition~\\ref{def:stake} admits the zero stake, but a zero stake only\nwaits and its one-step excess is zero. Omitting it therefore leaves the\ngrid optimum $V$ unchanged, and it leaves every maximum in the $1$-step"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
     },
     {
-      "verdict": "PASS",
-      "blocking_reds": 0
+      "decl": "CappedRedBlack.IsBoldHarmonic",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "Boundary convention on both exterior half-lines and fixed capped-bold action in the interior."
+      ],
+      "restriction_excerpts": [
+        "Fix $L \\ge 0$ and $w \\in [0, 1]$, and write $\\wb := 1 - w$. A function\n$Q\\colon \\R \\to \\R$ is \\emph{bold-harmonic} for $(L, w)$ if $Q(x) = 0$ for\n$x \\le 0$, $Q(x) = 1$ for $x \\ge 1$, and\n$Q(x) = w\\,Q(x + \\sbold(L, x)) + \\wb\\,Q(x - \\sbold(L, x))$ for all\n$x \\in (0, 1)$. Define the $n$-step bold hitting probabilities",
+        "takes boundary values `0` on `(-∞, 0]` and `1` on `[1, ∞)` and satisfies the one-step",
+        "`Q : ℝ → ℝ` is bold-harmonic for house limit `L` and win probability `w` if it\ntakes boundary values `0` on `(-∞, 0]` and `1` on `[1, ∞)` and satisfies the one-step\nbold-play harmonic equation on `(0, 1)`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.boldIter",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "Finite horizon n and indicator of prior success, with exterior absorbing values."
+      ],
+      "restriction_excerpts": [
+        "$x \\in (0, 1)$. Define the $n$-step bold hitting probabilities\n$Q^{(n)}_{L, w}$ and optimal $n$-step hitting probabilities\n$V^{(n)}_{L, w}$ recursively by\n$Q^{(0)}_{L, w}(x) = V^{(0)}_{L, w}(x) := \\mathbf{1}_{x \\ge 1}$ and, for\n$x \\in (0, 1)$ (taking $0$ for $x \\le 0$ and $1$ for $x \\ge 1$),",
+        "`n`-step hitting probability of `[1, ∞)` before `(-∞, 0]` under capped bold play.",
+        "Q^{(n + 1)}_{L, w}(x)\n&:= w\\,Q^{(n)}_{L, w}(x + \\sbold(x)) + \\wb\\,Q^{(n)}_{L, w}(x - \\sbold(x)),\\\\"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.boldValue",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "Eventual success under capped bold play with exterior values extended by absorption."
+      ],
+      "restriction_excerpts": [
+        "The \\emph{canonical bold-play value function} (\\texttt{boldValue}) and\n\\emph{optimal capped value function} (\\texttt{optValue}) are defined by\n\\[\nQ_{L, w}(x) := \\sup_{n \\ge 0} Q^{(n)}_{L, w}(x),\n\\qquad\nU_{L, w}(x) := \\sup_{n \\ge 0} V^{(n)}_{L, w}(x).",
+        "⨆ n : ℕ, boldIter L w n x",
+        "Canonical Dubins–Savage bold-play value function `Q_{L, w}(x) = sup_n boldIter L w n x`.",
+        "Fix $L \\ge 0$ and $w \\in [0, 1]$, and write $\\wb := 1 - w$. A function\n$Q\\colon \\R \\to \\R$ is \\emph{bold-harmonic} for $(L, w)$ if $Q(x) = 0$ for\n$x \\le 0$, $Q(x) = 1$ for $x \\ge 1$, and\n$Q(x) = w\\,Q(x + \\sbold(L, x)) + \\wb\\,Q(x - \\sbold(L, x))$ for all\n$x \\in (0, 1)$. Define the $n$-step bold hitting probabilities"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.BoldStepAll",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "Interior source, with an absorbing endpoint allowed as the final successor."
+      ],
+      "restriction_excerpts": [
+        "Fix $L \\in \\R$ and $w \\in (0, 1)$. Let $S \\subset (0, 1)$ be a finite set\nclosed under non-absorbing bold steps such that every $x \\in S$ reaches\n$(-\\infty, 0] \\cup [1, \\infty)$ in finitely many bold steps. Then any two",
+        "x ∈ Set.Ioo (0 : ℝ) 1 ∧ (y = x + boldStake L x ∨ y = x - boldStake L x)",
+        "One bold-play transition from `x ∈ (0, 1)` to any state `y : ℝ` (including absorbing `{0, 1}`).",
+        "For $0 < L < 1/2$ the bold win and loss\nmaps $T_+(x) := x + \\sbold(x) = \\min(2x, 1, x + L)$ and\n$T_-(x) := x - \\sbold(x) = \\max(0, 2x - 1, x - L)$ are continuous and\nnon-decreasing on $[0, 1]$."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.ReachesAbsorption",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, lem:finite-uniq and prop:18-37; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965).",
+      "restrictions": [
+        "Existence of a finite path to an exterior half-line or its endpoint."
+      ],
+      "restriction_excerpts": [
+        "Fix $L \\in \\R$ and $w \\in (0, 1)$. Let $S \\subset (0, 1)$ be a finite set\nclosed under non-absorbing bold steps such that every $x \\in S$ reaches\n$(-\\infty, 0] \\cup [1, \\infty)$ in finitely many bold steps. Then any two\nbold-harmonic functions $Q_1, Q_2$ for $(L, w)$ coincide identically on $S$.",
+        "∃ y : ℝ, (y ≤ 0 ∨ 1 ≤ y) ∧ Relation.ReflTransGen (BoldStepAll L) x y",
+        "`x` can reach the absorbing complement `{y | y ≤ 0 ∨ 1 ≤ y}` in finitely many bold steps."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.IsBoldHarmonicOn",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, lem:finite-uniq and def:harmonic.",
+      "restrictions": [
+        "Interior harmonic equations localized to S while keeping both full boundary conditions."
+      ],
+      "restriction_excerpts": [
+        "Fix $L \\in \\R$ and $w \\in (0, 1)$. Let $S \\subset (0, 1)$ be a finite set\nclosed under non-absorbing bold steps such that every $x \\in S$ reaches\n$(-\\infty, 0] \\cup [1, \\infty)$ in finitely many bold steps. Then any two\nbold-harmonic functions $Q_1, Q_2$ for $(L, w)$ coincide identically on $S$.",
+        "Localized bold-harmonicity on a subset `S ⊆ (0, 1)` with standard boundary values."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.bellmanExcess",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "The formula is total on real fortunes and stakes, with admissibility checked by callers."
+      ],
+      "restriction_excerpts": [
+        "For any $Q\\colon \\R \\to \\R$, $x \\in (0, 1)$, and $s \\in \\R$, the\n\\emph{$1$-step Bellman excess} is\n\\begin{equation}\n\\label{eq:bellman-excess}\n\\Delta_{L, w}(x, s; Q) := w\\,Q(x + s) + \\wb\\,Q(x - s) - Q(x).",
+        "w * Q (x + s) + (1 - w) * Q (x - s) - Q x",
+        "One-step Bellman excess `Δ_{w, Q}(x, s) = w Q(x + s) + (1 - w) Q(x - s) - Q(x)`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.BoldStep",
+      "discipline": "control-opt",
+      "canonical_reference": "J. Schweinsberg (2005), Proposition 2.1 and §2.5; Chen, Chung, Hsiau and Yao (2008), §2, equations (4)–(5) and Lemma 1; manuscript, def:schweinsberg.",
+      "restrictions": [
+        "Retains only transitions with both endpoints strictly interior."
+      ],
+      "restriction_excerpts": [
+        "Fix $L \\in (0, 1/2)$. Write $x \\to_L y$ if $x, y \\in (0, 1)$ and\n$y \\in \\{x + \\sbold(L, x),\\, x - \\sbold(L, x)\\}$. The \\emph{backward\nreachability set} of $1 - L$ is\n$S_L := \\{x \\in (0, 1) : x \\to_L^* (1 - L)\\}$. For a rational cap $L = a/b$",
+        "x ∈ Set.Ioo (0 : ℝ) 1 ∧ y ∈ Set.Ioo (0 : ℝ) 1 ∧",
+        "Non-absorbing bold-play step inside `(0, 1)`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.ReachableOneSubL",
+      "discipline": "control-opt",
+      "canonical_reference": "J. Schweinsberg (2005), Proposition 2.1 and §2.5; Chen, Chung, Hsiau and Yao (2008), §2, equations (4)–(5) and Lemma 1; manuscript, def:schweinsberg.",
+      "restrictions": [
+        "Interior starting fortunes, fixed target 1−L and finite non-absorbing paths."
+      ],
+      "restriction_excerpts": [
+        "Fix $L \\in (0, 1/2)$. Write $x \\to_L y$ if $x, y \\in (0, 1)$ and\n$y \\in \\{x + \\sbold(L, x),\\, x - \\sbold(L, x)\\}$. The \\emph{backward\nreachability set} of $1 - L$ is\n$S_L := \\{x \\in (0, 1) : x \\to_L^* (1 - L)\\}$. For a rational cap $L = a/b$",
+        "{x ∈ Set.Ioo (0 : ℝ) 1 | Relation.ReflTransGen (BoldStep L) x (1 - L)}",
+        "`S_L`: fortunes in `(0, 1)` from which `1 - L` is reachable via non-absorbing bold steps."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.DyadicOver",
+      "discipline": "control-opt",
+      "canonical_reference": "J. Schweinsberg (2005), Proposition 2.1 and §2.5; Chen, Chung, Hsiau and Yao (2008), §2, equations (4)–(5) and Lemma 1; manuscript, def:schweinsberg.",
+      "restrictions": [
+        "Rational lattice with signed numerators and denominators 2^k b."
+      ],
+      "restriction_excerpts": [
+        "$S_L := \\{x \\in (0, 1) : x \\to_L^* (1 - L)\\}$. For a rational cap $L = a/b$\n($a \\ge 1$, $2a < b$), define the \\emph{coarse grid}, \\emph{level-$k$ dyadic\ngrid}, and \\emph{dyadic-over-$b$ lattice} by\n\\begin{align*}\nA_L &:= \\{j/b : 1 \\le j \\le b - 1\\},\\\\\n\\Db^{(k)} &:= \\{i/(2^k b) : 1 \\le i \\le 2^k b - 1\\},\\\\\n\\Db &:= \\{i/(2^k b) : k \\ge 0,\\; i \\in \\Z\\}.",
+        "{x : ℝ | ∃ (k : ℕ) (i : ℤ), x = (i : ℝ) / ((2 ^ k * b : ℕ) : ℝ)}",
+        "`𝒟_b`: the dyadic-over-`b` rational lattice `{i / (2^k * b) | k : ℕ, i : ℤ}`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.CoarseGrid",
+      "discipline": "control-opt",
+      "canonical_reference": "J. Schweinsberg (2005), Proposition 2.1 and §2.5; Chen, Chung, Hsiau and Yao (2008), §2, equations (4)–(5) and Lemma 1; manuscript, def:schweinsberg.",
+      "restrictions": [
+        "Interior j/b with natural j strictly below b and at least one."
+      ],
+      "restriction_excerpts": [
+        "$S_L := \\{x \\in (0, 1) : x \\to_L^* (1 - L)\\}$. For a rational cap $L = a/b$\n($a \\ge 1$, $2a < b$), define the \\emph{coarse grid}, \\emph{level-$k$ dyadic\ngrid}, and \\emph{dyadic-over-$b$ lattice} by\n\\begin{align*}\nA_L &:= \\{j/b : 1 \\le j \\le b - 1\\},\\\\",
+        "{x : ℝ | ∃ j : ℕ, 1 ≤ j ∧ j < b ∧ x = (j : ℝ) / (b : ℝ)}",
+        "`A_L`: the coarse `1 / b` grid `{j / b | 1 ≤ j < b}` inside `(0, 1)`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.IsSchweinsbergWitness",
+      "discipline": "control-opt",
+      "canonical_reference": "J. Schweinsberg (2005), Proposition 2.1 and §2.5; Chen, Chung, Hsiau and Yao (2008), §2, equations (4)–(5) and Lemma 1; manuscript, def:schweinsberg.",
+      "restrictions": [
+        "Central fortune with opposite reachability tests at its two cap-distance neighbors."
+      ],
+      "restriction_excerpts": [
+        "A point $f \\in \\R$ is a \\emph{Schweinsberg witness} for $L$ if\n\\begin{equation}\n\\label{eq:schw-witness}\nf \\in (L, 1 - L), \\qquad f - L \\in S_L, \\qquad f + L \\notin S_L.",
+        "f ∈ Set.Ioo L (1 - L) ∧ f - L ∈ ReachableOneSubL L ∧ f + L ∉ ReachableOneSubL L",
+        "Schweinsberg's Reachability Criterion witness:\n`f ∈ (L, 1 - L)` with `f - L ∈ S_L` and `f + L ∉ S_L`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.isNonSchw50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "Boolean lookup on the finite denominator-50 census."
+      ],
+      "restriction_excerpts": [
+        "$386 + 338$. Theorem~\\ref{thm:wilkins}(1) settles $a/b > 1/2$. Integer\nreachability with real soundness theorems certifies $A_L \\subseteq S_L$ for\nthe $156$ obstructed pairs and an\nexplicit witness $f \\in \\Db \\cap (L, 1 - L)$ with a finite step mask and a\nclosed integer trap for each of the $182$ others; Schweinsberg's criterion",
+        "| 11 => match a with | 2 | 4 | 5 => true | _ => false",
+        "Across all $724 = \\sum_{b=3}^{50}(\\varphi(b) - 1)$ coprime pairs\n$2 \\le a < b \\le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained\noptimal by Theorem~\\ref{thm:wilkins}(1): $\\Wopt(a/b) = (0, 1/2)$), and the\nremaining $338$ nontrivial pairs ($0 < a/b < 1/2$, splitting into $209$ caps\nwith $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed\ncaps with $A_L \\subseteq S_L$ (no Schweinsberg witness) and $182$ caps with\n$A_L \\smallsetminus S_L \\ne \\emptyset$."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.schwCert50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "Finite certificate tuples for the unobstructed census rows with a default outside the table."
+      ],
+      "restriction_excerpts": [
+        "the $156$ obstructed pairs and an\nexplicit witness $f \\in \\Db \\cap (L, 1 - L)$ with a finite step mask and a\nclosed integer trap for each of the $182$ others; Schweinsberg's criterion",
+        "([3, 5, 6], 1, 7, 3, 7, [6, 10, 12, 13])",
+        "\\begin{proposition}[Schweinsberg witnesses for every unobstructed cap\n$b \\le 50$]\n\\label{prop:witness50}\nEvery one of the $182$ caps with $A_L \\smallsetminus S_L \\ne \\emptyset$ admits an\nexplicit real Schweinsberg witness $f \\in (L, 1 - L)$ ($f - L \\in S_L$,\n$f + L \\notin S_L$), giving $\\Wopt(a/b) = \\emptyset$ by Schweinsberg's"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.rowCoprime",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "One denominator at a time, natural numerators from 2 through b−1, reduced fractions only."
+      ],
+      "restriction_excerpts": [
+        "Across all $724 = \\sum_{b=3}^{50}(\\varphi(b) - 1)$ coprime pairs\n$2 \\le a < b \\le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained\noptimal by Theorem~\\ref{thm:wilkins}(1): $\\Wopt(a/b) = (0, 1/2)$), and the",
+        "(Finset.Icc 2 (b - 1)).filter (fun a => Nat.beq (Nat.gcd a b) 1)",
+        "Coprime numerators `2 ≤ a < b` for a fixed denominator `b` (`≤ 48` elements)."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.pairAtB",
+      "discipline": "pure-math",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact"
+    },
+    {
+      "decl": "CappedRedBlack.coprimePairsFinset50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "Reduced pairs with 2 ≤ a < b ≤ 50."
+      ],
+      "restriction_excerpts": [
+        "Across all $724 = \\sum_{b=3}^{50}(\\varphi(b) - 1)$ coprime pairs\n$2 \\le a < b \\le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained\noptimal by Theorem~\\ref{thm:wilkins}(1): $\\Wopt(a/b) = (0, 1/2)$), and the",
+        "(Finset.Icc 3 50).biUnion (fun b => pairAtB b (rowCoprime b))",
+        "All coprime pairs `(a, b)` with `2 ≤ a < b ≤ 50`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.unconstrainedFence50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "Only reduced census pairs with 2a strictly greater than b."
+      ],
+      "restriction_excerpts": [
+        "Across all $724 = \\sum_{b=3}^{50}(\\varphi(b) - 1)$ coprime pairs\n$2 \\le a < b \\le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained\noptimal by Theorem~\\ref{thm:wilkins}(1): $\\Wopt(a/b) = (0, 1/2)$), and the\nremaining $338$ nontrivial pairs ($0 < a/b < 1/2$, splitting into $209$ caps\nwith $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed",
+        "Nat.ble (b + 1) (2 * a)",
+        "Unconstrained-equivalence fence `2 * a > b` (`L > 1/2`) for `b ≤ 50`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.nontrivialZone50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "Only reduced census pairs with 2a strictly less than b."
+      ],
+      "restriction_excerpts": [
+        "remaining $338$ nontrivial pairs ($0 < a/b < 1/2$, splitting into $209$ caps\nwith $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed\ncaps with $A_L \\subseteq S_L$ (no Schweinsberg witness) and $182$ caps with\n$A_L \\smallsetminus S_L \\ne \\emptyset$.",
+        "Nat.ble (2 * a + 1) b",
+        "Nontrivial house-limit zone `2 * a < b` (`0 < L < 1/2`) for `b ≤ 50`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.nonSchweinsberg50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "Obstructed class only within the reduced, below-half census."
+      ],
+      "restriction_excerpts": [
+        "with $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed\ncaps with $A_L \\subseteq S_L$ (no Schweinsberg witness) and $182$ caps with\n$A_L \\smallsetminus S_L \\ne \\emptyset$.",
+        "Nat.ble (2 * a + 1) b && isNonSchw50 a b",
+        "Non-Schweinsberg subset (`A_L ⊆ S_L`) of `nontrivialZone50`.",
+        "Across all $724 = \\sum_{b=3}^{50}(\\varphi(b) - 1)$ coprime pairs\n$2 \\le a < b \\le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained\noptimal by Theorem~\\ref{thm:wilkins}(1): $\\Wopt(a/b) = (0, 1/2)$), and the\nremaining $338$ nontrivial pairs ($0 < a/b < 1/2$, splitting into $209$ caps\nwith $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed\ncaps with $A_L \\subseteq S_L$ (no Schweinsberg witness) and $182$ caps with\n$A_L \\smallsetminus S_L \\ne \\emptyset$."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.schweinsberg50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:census and prop:witness50.",
+      "restrictions": [
+        "Complementary unobstructed class within the reduced, below-half census."
+      ],
+      "restriction_excerpts": [
+        "with $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed\ncaps with $A_L \\subseteq S_L$ (no Schweinsberg witness) and $182$ caps with\n$A_L \\smallsetminus S_L \\ne \\emptyset$.",
+        "Nat.ble (2 * a + 1) b && !isNonSchw50 a b",
+        "Schweinsberg subset (`A_L \\ S_L ≠ ∅`) of `nontrivialZone50`.",
+        "Across all $724 = \\sum_{b=3}^{50}(\\varphi(b) - 1)$ coprime pairs\n$2 \\le a < b \\le 50$, exactly $386$ pairs satisfy $a/b > 1/2$ (unconstrained\noptimal by Theorem~\\ref{thm:wilkins}(1): $\\Wopt(a/b) = (0, 1/2)$), and the\nremaining $338$ nontrivial pairs ($0 < a/b < 1/2$, splitting into $209$ caps\nwith $q \\ge 3$ and $129$ caps with $q = 2$) partition into $156$ obstructed\ncaps with $A_L \\subseteq S_L$ (no Schweinsberg witness) and $182$ caps with\n$A_L \\smallsetminus S_L \\ne \\emptyset$."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.homogS",
+      "discipline": "pure-math",
+      "canonical_reference": "Manuscript, eq:homogS and lem:homogS.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact"
+    },
+    {
+      "decl": "CappedRedBlack.optIter",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "Finite horizon with a supremum over the whole closed real stake interval, allowing zero."
+      ],
+      "restriction_excerpts": [
+        "$Q^{(0)}_{L, w}(x) = V^{(0)}_{L, w}(x) := \\mathbf{1}_{x \\ge 1}$ and, for\n$x \\in (0, 1)$ (taking $0$ for $x \\le 0$ and $1$ for $x \\ge 1$),\n\\begin{align*}\nQ^{(n + 1)}_{L, w}(x)\n&:= w\\,Q^{(n)}_{L, w}(x + \\sbold(x)) + \\wb\\,Q^{(n)}_{L, w}(x - \\sbold(x)),\\\\\nV^{(n + 1)}_{L, w}(x)\n&:= \\sup_{s \\in [0, \\sbold(x)]}\n    \\bigl(w\\,V^{(n)}_{L, w}(x + s) + \\wb\\,V^{(n)}_{L, w}(x - s)\\bigr).",
+        "else ⨆ s ∈ Set.Icc (0 : ℝ) (boldStake L x),",
+        "`n`-step optimal hitting probability `V_n(x)` under house limit `L` and win probability `w`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.optValue",
+      "discipline": "control-opt",
+      "canonical_reference": "L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965); Wilkins (1972); manuscript, def:stake and def:harmonic.",
+      "restrictions": [
+        "All finite horizons of the capped non-overshoot optimal-control problem."
+      ],
+      "restriction_excerpts": [
+        "The \\emph{canonical bold-play value function} (\\texttt{boldValue}) and\n\\emph{optimal capped value function} (\\texttt{optValue}) are defined by\n\\[\nQ_{L, w}(x) := \\sup_{n \\ge 0} Q^{(n)}_{L, w}(x),\n\\qquad\nU_{L, w}(x) := \\sup_{n \\ge 0} V^{(n)}_{L, w}(x).",
+        "⨆ n : ℕ, optIter L w n x",
+        "Optimal hitting probability `U_{L, w}(x) = sup_n V_n(x)` over all finite-horizon\n(equivalently all measurable) capped strategies.",
+        "Fix $L \\ge 0$ and $w \\in [0, 1]$, and write $\\wb := 1 - w$. A function\n$Q\\colon \\R \\to \\R$ is \\emph{bold-harmonic} for $(L, w)$ if $Q(x) = 0$ for\n$x \\le 0$, $Q(x) = 1$ for $x \\ge 1$, and\n$Q(x) = w\\,Q(x + \\sbold(L, x)) + \\wb\\,Q(x - \\sbold(L, x))$ for all\n$x \\in (0, 1)$. Define the $n$-step bold hitting probabilities\n$Q^{(n)}_{L, w}$ and optimal $n$-step hitting probabilities\n$V^{(n)}_{L, w}$ recursively by\n$Q^{(0)}_{L, w}(x) = V^{(0)}_{L, w}(x) := \\mathbf{1}_{x \\ge 1}$ and, for\n$x \\in (0, 1)$ (taking $0$ for $x \\le 0$ and $1$ for $x \\ge 1$),"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.optimalBoldSet",
+      "discipline": "control-opt",
+      "canonical_reference": "Heath, Pruitt and Sudderth (1972); manuscript, def:harmonic.",
+      "restrictions": [
+        "Compares values only at interior fortunes for the same cap and win probability."
+      ],
+      "restriction_excerpts": [
+        "The \\emph{optimal-bold} and \\emph{strictly suboptimal} fortune sets are\n\\[\n\\begin{aligned}\nB_{w, L} &:= \\{x \\in (0, 1) : Q_{L, w}(x) = U_{L, w}(x)\\},\\\\\nC_{w, L} &:= \\{x \\in (0, 1) : Q_{L, w}(x) < U_{L, w}(x)\\}.",
+        "{x ∈ Set.Ioo (0 : ℝ) 1 | boldValue L w x = optValue L w x}",
+        "`B_{w, L}`: the set of fortunes in `(0, 1)` where capped bold play is optimal."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.gridStakeValue",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Integer actions, winning overshoots clamped to N and loss index i−s."
+      ],
+      "restriction_excerpts": [
+        "$0 < i < Mb$ the actions are the positive stakes\n$s \\in \\{1, \\dots, \\min(i, Ma)\\}$: a win moves to $\\min(Mb, i + s)$, so an\novershoot stake is allowed and stops at $1$, and a loss moves to $i - s$.",
+        "w * V (min N (i + s)) + (1 - w) * V (i - s)",
+        "One-step value at state `i` of the stake `s` against the value vector `V`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.gridOptIter",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Finite horizon on the positive-stake overshoot grid with absorbing indices 0 and N."
+      ],
+      "restriction_excerpts": [
+        "follows. The states $0$ and $Mb$ are absorbing. At an interior state\n$0 < i < Mb$ the actions are the positive stakes\n$s \\in \\{1, \\dots, \\min(i, Ma)\\}$: a win moves to $\\min(Mb, i + s)$, so an\novershoot stake is allowed and stops at $1$, and a loss moves to $i - s$.\nThe zero stake, which only waits, is not an action, and $V$ is the\ngrid-optimal value over these actions. The run starts from capped bold play",
+        "else ⨆ s ∈ Finset.Icc (1 : ℕ) (min i c), gridStakeValue w N V i s) n",
+        "`n`-step optimal probability of reaching `N` before `0` on the grid, over all stake\nrules with stakes in `{1, …, min i c}` (overshoot stakes included)."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.gridOptValue",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Optimal success over the grid actions with clamping, evaluated at all horizons."
+      ],
+      "restriction_excerpts": [
+        "$0 < i < Mb$ the actions are the positive stakes\n$s \\in \\{1, \\dots, \\min(i, Ma)\\}$: a win moves to $\\min(Mb, i + s)$, so an\novershoot stake is allowed and stops at $1$, and a loss moves to $i - s$.\nThe zero stake, which only waits, is not an action, and $V$ is the\ngrid-optimal value over these actions. The run starts from capped bold play",
+        "⨆ n : ℕ, gridOptIter w N c n i",
+        "The grid-optimal value `V(i) = sup_n gridOptIter w N c n i`.",
+        "follows. The states $0$ and $Mb$ are absorbing. At an interior state\n$0 < i < Mb$ the actions are the positive stakes\n$s \\in \\{1, \\dots, \\min(i, Ma)\\}$: a win moves to $\\min(Mb, i + s)$, so an\novershoot stake is allowed and stops at $1$, and a loss moves to $i - s$."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.gridPolicyIter",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Finite-horizon evaluation of a stationary integer policy with clamped winning steps."
+      ],
+      "restriction_excerpts": [
+        "overshoot stake is allowed and stops at $1$, and a loss moves to $i - s$.\nThe zero stake, which only waits, is not an action, and $V$ is the\ngrid-optimal value over these actions. The run starts from capped bold play\n$i \\mapsto \\min(i, Mb - i, Ma)$. Each sweep evaluates the current policy\nexactly and then, at each interior state, scans $s = 1, \\dots, \\min(i, Ma)$\nin increasing order, moving to $s$ only when its one-step value is strictly\nlarger than the best value so far; the current stake survives ties, and",
+        "else gridStakeValue w N V i (pol i)) n",
+        "`n`-step probability of reaching `N` before `0` on the grid under the stationary stake\nrule `pol`.",
+        "follows. The states $0$ and $Mb$ are absorbing. At an interior state\n$0 < i < Mb$ the actions are the positive stakes\n$s \\in \\{1, \\dots, \\min(i, Ma)\\}$: a win moves to $\\min(Mb, i + s)$, so an\novershoot stake is allowed and stops at $1$, and a loss moves to $i - s$."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.gridPolicyValue",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Eventual success for a fixed stationary grid policy."
+      ],
+      "restriction_excerpts": [
+        "grid-optimal value over these actions. The run starts from capped bold play\n$i \\mapsto \\min(i, Mb - i, Ma)$. Each sweep evaluates the current policy\nexactly and then, at each interior state, scans $s = 1, \\dots, \\min(i, Ma)$\nin increasing order, moving to $s$ only when its one-step value is strictly\nlarger than the best value so far; the current stake survives ties, and",
+        "⨆ n : ℕ, gridPolicyIter w N pol n i",
+        "The value `sup_n gridPolicyIter w N pol n i` of the stationary stake rule `pol`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.howardImprove",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Statewise increasing positive-stake scan, strict improvements only, incumbent retained on ties."
+      ],
+      "restriction_excerpts": [
+        "$i \\mapsto \\min(i, Mb - i, Ma)$. Each sweep evaluates the current policy\nexactly and then, at each interior state, scans $s = 1, \\dots, \\min(i, Ma)$\nin increasing order, moving to $s$ only when its one-step value is strictly\nlarger than the best value so far; the current stake survives ties, and\notherwise the smallest maximizer is chosen. A run of $n$ iterations means",
+        "if best.1 < gridStakeValue w N (gridPolicyValue w N pol) i s then",
+        "One Howard improvement sweep at state `i`: scan the stakes `s = 1, …, min i c` in\nincreasing order, starting from the current stake `pol i` and its value, and move to `s`\nwhenever its one-step value against the value of `pol` is strictly larger than the best\nvalue so far.",
+        "$0 < i < Mb$ the actions are the positive stakes\n$s \\in \\{1, \\dots, \\min(i, Ma)\\}$: a win moves to $\\min(Mb, i + s)$, so an\novershoot stake is allowed and stops at $1$, and a loss moves to $i - s$."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.howardPolicy",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Initialized to the capped bold integer rule, followed by k exact improvement sweeps."
+      ],
+      "restriction_excerpts": [
+        "grid-optimal value over these actions. The run starts from capped bold play\n$i \\mapsto \\min(i, Mb - i, Ma)$. Each sweep evaluates the current policy\nexactly and then, at each interior state, scans $s = 1, \\dots, \\min(i, Ma)$\nin increasing order, moving to $s$ only when its one-step value is strictly\nlarger than the best value so far; the current stake survives ties, and",
+        "(fun i : ℕ => min i (min (N - i) c))",
+        "The stake rule after `k` Howard improvement sweeps, starting from capped bold play\n`i ↦ min(i, N - i, c)`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.HowardIterations",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Exact sweep count including the final unchanged sweep and equality to optimal value everywhere on the grid."
+      ],
+      "restriction_excerpts": [
+        "otherwise the smallest maximizer is chosen. A run of $n$ iterations means\nthat each of the first $n - 1$ sweeps changes the stake at some interior\nstate, the $n$-th sweep changes none (this final unchanged sweep is\ncounted), and the policy after the first $n - 1$ sweeps attains $V$ at every\nstate. The best $1$-step deviation is the largest Bellman excess",
+        "∃ m : ℕ, n = m + 1 ∧",
+        "Howard policy iteration from capped bold play takes exactly `n` iterations: each of the\nfirst `n - 1` sweeps changes the stake at some interior state, the `n`-th sweep changes\nnone, and the final stake rule attains the grid-optimal value at every state."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.IsBestOneStepExcess",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Greatest attained one-step excess over interior indices and positive non-overshooting grid stakes."
+      ],
+      "restriction_excerpts": [
+        "state. The best $1$-step deviation is the largest Bellman excess\n$\\Delta_{L, w}(i/(Mb), s/(Mb))$ over interior states $i$ and positive\nnon-overshooting stakes $1 \\le s \\le \\min(i, Mb - i, Ma)$. This run, with",
+        "0 < i ∧ i < N ∧ 1 ≤ s ∧ s ≤ i ∧ i + s ≤ N ∧ s ≤ c ∧",
+        "`e` is the best one-step deviation on the grid: the greatest Bellman excess\n`Δ_{L, w}(i / N, s / N)` of `Q_{L, w}` over interior states `i` and non-overshoot grid\nstakes `1 ≤ s ≤ min(i, N - i, c)`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.IsGridGap",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:pi and Table tab:pi; L. E. Dubins and L. J. Savage, How to Gamble If You Must (1965) (underlying hitting objective).",
+      "restrictions": [
+        "Greatest attained difference between grid-optimal and continuous bold value at interior grid states."
+      ],
+      "restriction_excerpts": [
+        "(Proposition~\\ref{prop:pi}): grid, iterations, witness, best $1$-step\nexcess, exact grid gap $V - Q_L$, and boost.}",
+        "v = gridOptValue w N c i - boldValue L w ((i : ℝ) / (N : ℝ))",
+        "`g` is the optimality gap on the grid: the greatest value of\n`V(i) - Q_{L, w}(i / N)` over interior states `i`."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.sturmWitness50",
+      "discipline": "control-opt",
+      "canonical_reference": "Manuscript, prop:sturm50 and its certificate paragraph.",
+      "restrictions": [
+        "Explicit rational fortune and stake for each of the 123 remaining obstructed caps through denominator 50."
+      ],
+      "restriction_excerpts": [
+        "Theorem~\\ref{thm:cassini-four}, and $1$ via Proposition~\\ref{prop:18-37});\neach of the remaining $\\val{c50_sturm}$ obstructed caps admits the explicit dyadic witness\n$(x, s)$ listed for it in \\texttt{crb\\_exact.py} (Lean: \\texttt{sturmWitness50}), certified strictly positive on $(0, 1/2)$ by fraction-free Bareiss\nelimination~\\cite{bareiss1968} and primitive positive-content Sturm chains.",
+        "The explicit dyadic witnesses `(a, b, x, s)` of `prop:sturm50` for the `123` obstructed caps",
+        "\\begin{proposition}[Certified obstructed caps $b \\le 50$ and exact\n{$\\Z[w]$} audit of CCHY Table~1]\n\\label{prop:sturm50}\nOf the $\\val{c50_obstructed}$ obstructed caps, $\\val{c50_lean_obstructed}$ are proved unconditionally in pure-kernel\nLean~4 ($\\val{c50_fam1}$ via Theorem~\\ref{thm:cassini-two}, $\\val{c50_fam2}$ via\nTheorem~\\ref{thm:cassini-four}, and $1$ via Proposition~\\ref{prop:18-37});\neach of the remaining $\\val{c50_sturm}$ obstructed caps admits the explicit dyadic witness\n$(x, s)$ listed for it in \\texttt{crb\\_exact.py} (Lean: \\texttt{sturmWitness50}), certified strictly positive on $(0, 1/2)$ by fraction-free Bareiss"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
+    },
+    {
+      "decl": "CappedRedBlack.SchweinsbergCriterion",
+      "discipline": "control-opt",
+      "canonical_reference": "J. Schweinsberg (2005), Proposition 2.1 and §2.5. Chen, Chung, Hsiau and Yao (2008), §2, display immediately before Lemma 1, p. 1026. Manuscript, def:schweinsberg and the discussion immediately following it.",
+      "restrictions": [
+        "Real cap L and subfair win probability w, each strictly between 0 and 1/2.",
+        "A central fortune f whose lower cap-distance neighbor reaches 1−L via interior bold steps and whose upper neighbor does not.",
+        "A positive threshold ε₀ and a strict inequality for the canonical bold value at every real ε with 0 < ε < ε₀."
+      ],
+      "restriction_excerpts": [
+        "Fix $L \\in (0, 1/2)$.",
+        "A point $f \\in \\R$ is a \\emph{Schweinsberg witness} for $L$ if\n\\begin{equation}\n\\label{eq:schw-witness}\nf \\in (L, 1 - L), \\qquad f - L \\in S_L, \\qquad f + L \\notin S_L.",
+        "this gives \\emph{Schweinsberg's criterion}~\\cite[Lemma~1]{chen2008}: for\nevery $w \\in (0, 1/2)$ and small $\\varepsilon > 0$,\n$w\\,Q_{L, w}(f + L - 2\\varepsilon) + \\wb\\,Q_{L, w}(f - L) >\nQ_{L, w}(f - \\varepsilon)$",
+        "def SchweinsbergCriterion : Prop :=\n  ∀ L w f : ℝ, 0 < L → L < 1 / 2 → w ∈ Set.Ioo (0 : ℝ) (1 / 2) →\n    IsSchweinsbergWitness L f →\n    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε ∈ Set.Ioo (0 : ℝ) ε₀,\n      boldValue L w (f - ε) <\n        w * boldValue L w (f + L - 2 * ε) + (1 - w) * boldValue L w (f - L)"
+      ],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "qualified"
     }
   ],
-  "scope": {
-    "summary": "Statement-fidelity and proof-trust audit of CappedRedBlack the frozen specification (source-only) (commit 0f6c11c): 13 theorems for the paper's 12 main claims (prop:pi split into C12 and C13), 37 definitions, SchweinsbergCriterion isolation, 49 footgun sign-offs and 13 independent equivalence bridges. All 13 claims exact; 4 of them (C4, C5, C10, and the conditional conjuncts of C11) carry SchweinsbergCriterion as an inner premise.",
-    "disclosures": [
-      "This auditor did not build, run Lean, run lake, or run check-lean."
-    ]
-  },
+  "sources_sha256": "dba166c30a8341e46c915bb0ab5c723467035f703f8f5b21026c058a33a1e748",
+  "verdict": "PASS",
+  "blocking_reds": [],
   "claims": [
     {
-      "claim_id": "C1",
-      "paper_label": "thm:obstruction",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "finite_converse_observation",
+      "informal_statement": "finds an explicit Schweinsberg witness",
+      "lean_theorem": "",
+      "lean_statement_sha256": "unformalized",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Observation obs:converse and the manuscript’s “Converse sweep and negative controls” report backward breadth-first reachability and forward witness checks through denominator 220, including 3443/3443 eligible cases there. No Lean statement covers the census for denominators 51 through 220. CappedRedBlack.paper_prop_witness50 stops at denominator 50. This audit did not rerun or check that computation and classifies the observation as unformalized.",
+      "justification": "The denominator-220 conclusion is the manuscript’s reported computation in obs:converse and its converse-sweep description. CappedRedBlack.paper_prop_witness50 ends at 50, leaving denominators 51 through 220 without a Lean statement for the sweep. This audit did not rerun or check that computation and classifies the claim as unformalized."
+    },
+    {
+      "claim_id": "historical_and_computational_provenance",
+      "informal_statement": "identifies two omitted numerator factors",
+      "lean_theorem": "",
+      "lean_statement_sha256": "unformalized",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The manuscript’s literature attribution, rem:cchy-errata and computational section report prior publications, two printing omissions and execution of the Bareiss/Sturm and policy-iteration calculations. CappedRedBlack.paper_prop_sturm50 proves identities for specified functions and CappedRedBlack.paper_prop_pi_one states mathematical outcomes. Neither proposition identifies which formulas historically appeared in print or attests that a particular program ran.",
+      "justification": "The manuscript attributes 128 caps to earlier results and 210 to this work, reports two CCHY Table 1 omissions and describes the programs used. The equalities in paper_prop_sturm50 concern named mathematical functions. Publication priority, printed text and execution history require documentary evidence."
+    },
+    {
+      "claim_id": "thm_obstruction",
       "informal_statement": "Theorem 2 (Generalized non-Schweinsberg obstruction): for L = a/b with 1 <= a and 2a < b, S_L is contained in D_b cap (0, 1), and if A_L subseteq S_L then S_L = D_b cap (0, 1) and no Schweinsberg witness exists.",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:131-138",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_thm_obstruction",
       "lean_statement_sha256": "d9bcfd57f5e71fd9f9c3309ff85f1aa3b8f104f7a25a6d59133fc5bba2f6c3c0",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_obstruction_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_thm_obstruction (the frozen specification (source-only)). For natural a ≥ 1 and 2a < b, L = a/b lies strictly between 0 and 1/2. Every interior state reaching 1−L belongs to the dyadic lattice over b. If all interior j/b reach it, the reachable set equals the interior lattice and the asymmetric witness cannot exist. Theorem thm:obstruction requires no coprimality."
     },
     {
-      "claim_id": "C2",
-      "paper_label": "thm:cassini-two",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "thm_cassini_two",
       "informal_statement": "Theorem 3 (Closed-form Cassini family L = 2/(2q+1), q >= 3): A_L subseteq S_L (no Schweinsberg witness), and at x_q = 13/(4b), s_q = 7/(4b) < s_bold(x_q), every bold-harmonic Q satisfies Delta^(2)_{q,w} = w^q (1-w)^{q+2} (1-2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^q (1-w)^q)) > 0 for all w in (0, 1/2).",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:159-171",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_thm_cassini_two",
       "lean_statement_sha256": "d12e5390251a4ea05233d128c879ce78e7a0b92917f1ac06be4982eccdb8e3d0",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_cassini_two_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_thm_cassini_two (the frozen specification (source-only)). For q ≥ 3 and 0 < w < 1/2, b = 2q+1 and L = 2/b < 1/3. The coarse grid reaches 1−L and no witness exists. At x = 13/(4b), interior to (L,1−L), s = 7/(4b) = L−1/(4b) is strictly sub-bold. Every harmonic Q has positive excess with numerator w^q (1−w)^(q+2) (1−2w) S_(q−2) and denominator S_(q−1) [S_q²−w^q(1−w)^q]. The canonical Q is expressly harmonic, as required by thm:cassini-two."
     },
     {
-      "claim_id": "C3",
-      "paper_label": "thm:cassini-four",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "thm_cassini_four",
       "informal_statement": "Theorem 4 (Closed-form Cassini family L' = 4/(4q+1), q >= 3): A_{L'} subseteq S_{L'} (no Schweinsberg witness), and at x'_q = 11/(2b'), s'_q = 7/(2b') < s_bold(x'_q), every bold-harmonic Q satisfies Delta^(4)_{q,w} = w^{q+1} (1-w)^{q+1} (1-2w) S_{q-2}(w) / (S_{q-1}(w) (S_q(w)^2 - w^{q+1} (1-w)^{q+1})) > 0 for all w in (0, 1/2).",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:176-189",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_thm_cassini_four",
       "lean_statement_sha256": "a1d997704fe09b4ee3dbcd42753da00b6895780fc2b1bb3a59808472f9076261",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_cassini_four_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_thm_cassini_four (the frozen specification (source-only)). With the same q and w ranges, b = 4q+1, L = 4/b lies in (0,1/3), the coarse grid reaches the target and there is no witness. The central fortune is 11/(2b), and the strictly sub-bold stake is 7/(2b) = L−1/(2b). Writing P = [w(1−w)]^(q+1), the exact excess for every harmonic Q is P(1−2w)S_(q−2) / [S_(q−1)(S_q²−P)] > 0. This includes the canonical Q and matches thm:cassini-four."
     },
     {
-      "claim_id": "C4",
-      "paper_label": "thm:mersenne-num",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "thm_mersenne_num",
       "informal_statement": "Theorem 6 (Two-parameter odd-r Mersenne-numerator family, q >= 3): for k >= 2, q >= 3, a = 2^k - 1, b = qa + 1, L = a/b has gcd(a, b) = 1, (q-1)L not in S_L, and Schweinsberg witness f_L = (1 + (q-3)L)/2; given SchweinsbergCriterion, capped bold play is non-optimal for all w in (0, 1/2).",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:218-223",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_thm_mersenne_num",
       "lean_statement_sha256": "1d6c3fdb2f3f962ac1b10af67ef9b2844c0997e79e76e20a69250a8f24c57d47",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_mersenne_num_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "cited_hypotheses_used": [
-        "CappedRedBlack.SchweinsbergCriterion"
-      ]
+      "justification": "CappedRedBlack.paper_thm_mersenne_num (the frozen specification (source-only)). For k ≥ 2, q ≥ 3, a = 2^k−1 and b = qa+1 give a reduced cap below 1/3, quotient q and remainder 1. The state (q−1)L cannot reach 1−L. The central point [1+(q−3)L]/2 has its lower neighbor in the reachable set and its upper neighbor outside. Only the last assertion, a strict advantage for optimal play at some interior fortune for every subfair w, takes the cited premise in thm:mersenne-num."
     },
     {
-      "claim_id": "C5",
-      "paper_label": "thm:mersenne-rot",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "thm_mersenne_rot",
       "informal_statement": "Theorem 7 (Two-parameter Mersenne bit-rotation family for q = 2 and odd r >= 3): for every odd r = 2t + 1 >= 3 with 2^{s-1} < r < 2^s and m >= 2s + 1 with gcd(r, 2^m - 1) = 1 (infinitely many such m), L = (2^{m-1}-t-1)/(2^m-1) has gcd(a, b) = 1 and Schweinsberg witness f = 1/2; given SchweinsbergCriterion, capped bold play is non-optimal for all w in (0, 1/2).",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:229-243",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_thm_mersenne_rot",
       "lean_statement_sha256": "6bfb4cf500c0f1659b1b7d598803e4627be3c32bdb51c62937ab5ec1ab54a349",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_mersenne_rot_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "cited_hypotheses_used": [
-        "CappedRedBlack.SchweinsbergCriterion"
-      ]
+      "justification": "CappedRedBlack.paper_thm_mersenne_rot (the frozen specification (source-only)). For every t ≥ 1, r = 2t+1 has a unique bracketing exponent s ≥ 2 with 2^(s−1) < r < 2^s. Infinitely many m ≥ 2s+1 give gcd(r,2^m−1)=1, including the eligible progression 1 modulo φ(r). For every such m, b = 2^m−1, a = 2^(m−1)−t−1 = (b−r)/2, b = 2a+r, and the reduced cap lies strictly between 1/3 and 1/2. The midpoint is an asymmetric witness outright. The all-subfair strict value gap at some interior state uses the criterion as in thm:mersenne-rot."
     },
     {
-      "claim_id": "C6",
-      "paper_label": "thm:hps",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Theorem 8 (Global continuity, HPS persistence, and all-w measure-zero dichotomy): boundary dyadic identities and global continuity of Q_{L,w}; unconditional persistence 1/3, 2/3 in B_{w,L} for L >= 1/3; and for 0 < L <= 1/3, a single positive Bellman excess forces vol(B_{w,L}) = 0 (instantiated across both Cassini families).",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:254-277",
+      "claim_id": "thm_hps",
+      "informal_statement": "Theorem 8 (Global continuity, HPS persistence, and all-w measure-zero dichotomy): boundary dyadic identities and global continuity of Q_{L,w}; unconditional persistence 1/3, 2/3 in B_{w,L} for L >= 1/3; and for 0 < L <= 1/3 and fixed w in (0, 1/2), a single positive Bellman-excess witness for the canonical bold value Q_{L,w} at an interior fortune x_0 in (0, 1) and an admissible stake s_0 satisfying 0 <= s_0 <= min(x_0, 1 - x_0, L) forces vol(B_{w,L}) = 0 (instantiated across both Cassini families).",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_thm_hps",
       "lean_statement_sha256": "8e76e3f307e9098b6b84f87add79914ab9cd267a28c7146c249060b15a8b4161",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_thm_hps (the frozen specification (source-only)). For 0 < L ≤ 1/2 and 0 < w < 1, all harmonic Q satisfy both boundary identities at L/2^n and 1−L/2^n for every natural n, and boldValue is continuous on the whole real line. For every L ≥ 1/3 the harmonic values at the thirds are w²/(1−w+w²) and w/(1−w+w²) throughout (0,1); their optimality is asserted in (0,1/2). For 0 < L ≤ 1/3 each fixed subfair w with a valid positive excess has a null optimal-bold set. Both Cassini families have null sets for every q ≥ 3 and subfair w, without an existential premise. These are the three parts of thm:hps."
     },
     {
-      "claim_id": "C7",
-      "paper_label": "thm:wilkins",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Theorem 9 (Full Dubins-Savage and Wilkins L = 1/n optimality and non-uniqueness): unconstrained optimality and uniqueness for L >= 1/2; Wilkins eq. (4), S_n(w) bridge, and global uniqueness for L = 1/n (n >= 2); full optimality Q_{1/n,w} = U_{1/n,w} and strictly sub-bold zero-excess stakes for n >= 3.",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:288-324",
+      "claim_id": "thm_wilkins",
+      "informal_statement": "Theorem 9 (Full Dubins-Savage and Wilkins L = 1/n optimality and non-uniqueness): unconstrained optimality and uniqueness among bounded bold-harmonic functions for L >= 1/2; Wilkins eq. (4), S_n(w) bridge, and global uniqueness among bounded bold-harmonic functions for L = 1/n (n >= 2); full optimality Q_{1/n,w} = U_{1/n,w} and strictly sub-bold zero-excess stakes for n >= 3.",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_thm_wilkins",
       "lean_statement_sha256": "d6bd4339b3ada7f45874c5eac77dc3f2106cf12ff7fd6da0ed9b37b673e9d233",
       "nonvacuous_witness": "CappedRedBlackSanity.paper_thm_wilkins_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_thm_wilkins (the frozen specification (source-only)). For n ≥ 2 and subfair w, the half-cap has nonpositive excess at every admissible stake on [0,1], and every L ≥ 1/2 has the same globally optimal bold value. Uniqueness of bounded harmonic Q at the half and reciprocal caps quantifies over fresh w′ throughout (0,1), including fair and superfair play. For m < n and 0 ≤ f ≤ 1 the two formulas at (m+f)/n are Wilkins eq. (4) in u=(1−w)/w and homogeneous-sum coordinates; the grid formula includes m=n. Reciprocal-cap optimality holds on ℝ, and interpolation by the half-cap value gives a valid strictly smaller tying stake 1/(2n) in the indicated interior cells 1 ≤ m ≤ n−2 for n ≥ 3. This matches thm:wilkins."
     },
     {
-      "claim_id": "C8",
-      "paper_label": "prop:18-37",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Proposition 10 (Exact resolution of L = 18/37): A_{18/37} subseteq S_{18/37} (no Schweinsberg witness), and at x = 151543/303104, s = 147455/303104 < s_bold(x), every bold-harmonic Q has Delta_{18/37,w}(x, s) = w^{10}(1-2w) R_{38}(w)/D_{37}(w) > 0 for all w in (0, 1/2) via an 85-state orbit and positive Bernstein certificate, with exact w = 1/4 midpoint value.",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:337-359",
+      "claim_id": "prop_18_37",
+      "informal_statement": "Proposition 10 (Exact resolution of L = 18/37, least open cap in the L = (p - 1)/(2p) primitive-root family beyond the five Chen-Chung-Hsiau-Yao 2008 Table 1 examples): A_{18/37} subseteq S_{18/37} (no Schweinsberg witness), and at x = 151543/303104, s = 147455/303104 < s_bold(x), there exists a degree-38 integer polynomial R (witnessed in the library proof PaperClaims.lean by zpolyToPoly polyR38, denoted R_{38}) such that every bold-harmonic Q has Delta_{18/37,w}(x, s) = w^{10}(1-2w) R(w)/D_{37}(w) > 0 for all w in (0, 1/2) via an 85-state orbit and positive Bernstein certificate, with exact w = 1/4 midpoint value.",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_prop_18_37",
       "lean_statement_sha256": "135d6c3f9f58ed8e178b287127f6bcbf5d7fd95e9d08cfc723e455b45ff4657e",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_prop_18_37 (Challenge.lean) matches Proposition 10 (prop:18-37). The manuscript describes L = 18/37 as the least open cap in the L = (p - 1)/(2p) primitive-root family (p prime with 2 a primitive root) beyond the five preceding Chen–Chung–Hsiau–Yao (2008) Table 1 examples (2/5, 5/11, 6/13, 9/19, 14/29). This historical qualification supplies context for the fixed cap. The statement gives order 36 modulo 37, coarse-grid reachability and exclusion of Schweinsberg witnesses. It fixes x = 151543/303104 in (18/37, 19/37), 303104 = 2^13 · 37 and the valid strictly sub-bold stake s = 147455/303104 = L − 1/303104. It existentially asserts a single degree-38 integer polynomial R ∈ ℤ[w] with degree-49 numerator N(w) = w^10(1−2w)R(w). For every 0 < w < 1/2, R(w) and the degree-36 denominator D₃₇(w) = 1 − w^18(1−w)^18 are positive, and every bold-harmonic Q satisfies the exact rational excess identity Δ = N(w)/D₃₇(w) > 0. The homogeneous Bernstein expansions of 2^38 R and 2^36 D₃₇ on [0, 1/2] have 39 and 37 strictly positive coefficients respectively. The Challenge.lean docstring and formalization.yaml identify the explicit witness supplied by the library proof in CappedRedBlack/PaperClaims.lean as zpolyToPoly polyR38, denoted R_{38} in the paper. The compared type binds R existentially and does not name that term. The 85 interior states contain x and x ± s, are closed under interior successors, are reachable from these seeds and each can reach absorption. At w = 1/4 the excess is exactly 1498983009192499007349/22636617861216525073233477632 with the stated rounding interval."
     },
     {
-      "claim_id": "C9",
-      "paper_label": "prop:census",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "prop_census",
       "informal_statement": "Proposition 11 (Complete b <= 50 phase census): all 724 coprime pairs 2 <= a < b <= 50 partition into 386 unconstrained pairs (a/b > 1/2) and 338 nontrivial pairs (209 with q >= 3, 129 with q = 2), splitting into 156 obstructed caps (A_L subseteq S_L) and 182 caps with A_L \\ S_L nonempty.",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:365-371",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_prop_census",
       "lean_statement_sha256": "403e627dcb4f9800a199213614e38878d0dbf3f6921bc3d05b5fd1336c29c3d1",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_prop_census (the frozen specification (source-only)). Membership iffs describe all 724 reduced pairs 2 ≤ a < b ≤ 50 and the totient sum. The disjoint cap split has 386 above half, globally bold-optimal for every subfair w, and 338 below half, with quotient counts 209 and 129. In the latter zone the 156 and 182 classes are identified in both directions with coarse-grid inclusion and its failure. Their union, disjointness and absence of witnesses in the first class match prop:census."
     },
     {
-      "claim_id": "C10",
-      "paper_label": "prop:witness50",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Proposition 12 (Schweinsberg witnesses for every unobstructed cap b <= 50): each of the 182 caps with A_L \\ S_L nonempty admits an explicit dyadic Schweinsberg witness f in (L, 1-L), giving W_opt(a/b) = empty given SchweinsbergCriterion.",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:377-380",
+      "claim_id": "prop_witness50",
+      "informal_statement": "Proposition 12 (Schweinsberg witnesses for every unobstructed cap b <= 50): each of the 182 caps with A_L \\ S_L nonempty admits an explicit dyadic-over-b (denominator 2^k b) Schweinsberg witness f in (L, 1-L), giving W_opt(a/b) = empty given SchweinsbergCriterion.",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_prop_witness50",
       "lean_statement_sha256": "ec3949d4c5114957c31f8a7caaf088ffc6ac037b5b3071af18271ac2dd3eb42c",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "cited_hypotheses_used": [
-        "CappedRedBlack.SchweinsbergCriterion"
-      ]
+      "justification": "CappedRedBlack.paper_prop_witness50 (the frozen specification (source-only)). For every one of the 182 unobstructed rows, the stored numerator over 2^k b gives a central real point with the correct lower/upper reachability contrast. Membership is equivalent to missing a coarse-grid point within the nontrivial zone. Given the cited criterion, no subfair w is globally bold-optimal for any such cap. This is prop:witness50 on its stated finite domain."
     },
     {
-      "claim_id": "C11",
-      "paper_label": "prop:sturm50",
-      "is_main": true,
-      "role": "main",
-      "informal_statement": "Proposition 13 (Certified obstructed caps b <= 50 and exact Z[w] audit of CCHY Table 1): all 156 obstructed caps (33 from Theorems 3, 4 and Proposition 10 plus 123 explicit dyadic Bernstein witnesses) are unconditionally certified positive on (0, 1/2), all five Table 1 rational identities are verified (including omitted positive factors for 6/13 and 14/29), and given SchweinsbergCriterion all 338 nontrivial caps satisfy W_opt = empty with vol(B_{w,L}) = 0 for q >= 3 and {1/3, 2/3} subseteq B_{w,L} for q = 2.",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:386-401",
+      "claim_id": "prop_sturm50",
+      "informal_statement": "Proposition 13 (Certified obstructed caps b <= 50 and exact Z[w] audit of CCHY Table 1): all 156 obstructed caps (33 from Theorems 3, 4 and Proposition 10 plus 123 explicit dyadic-over-b (denominator 2^k b) Bernstein witnesses) are unconditionally certified positive on (0, 1/2), all five Table 1 rational identities are verified (including omitted positive factors for 6/13 and 14/29), and given SchweinsbergCriterion all 338 nontrivial caps satisfy W_opt = empty and the 209 caps with q >= 3 satisfy vol(B_{w,L}) = 0 (unconditionally for the obstructed ones), and, unconditionally, {1/3, 2/3} subseteq B_{w,L} for every w in (0, 1/2) across all 129 nontrivial caps with q = 2 (the statement quantifies this over the whole nontrivial zone, not only the obstructed caps).",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_prop_sturm50",
-      "lean_statement_sha256": "78bef72d1d5be46daa9a3d554cf0671388581374c1172d154ac64d89141fee98",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "cited_hypotheses_used": [
-        "CappedRedBlack.SchweinsbergCriterion"
-      ]
+      "lean_statement_sha256": "007d131f8c5d30bfd14e4454d6b73cc6d0bffffa76fcc26a1cc7fd0fc0a2f045",
+      "justification": "CappedRedBlack.paper_prop_sturm50 (the frozen specification (source-only)). For b ≤ 50 the 156 obstructed rows split into 22, 10 and one covered by the named results and 123 others. The 123-entry rational table covers exactly those others and its specified pairs are dyadic over b, positive strictly sub-bold stakes with positive canonical excess for every subfair w. Global nonoptimality and the q ≥ 3 null-set conclusion hold outright on obstructed rows and extend to the full zone given the criterion. Persistence of both thirds for the 129 quotient-two rows is unconditional. Five CCHY rows have valid stakes and exact sign-adjusted excess formulas, with positive extra factors 1+w(1−w) and 1−w²(1−w)² at 6/13 and 14/29. This matches the mathematics of prop:sturm50; statements about what was printed or how a computation ran require historical evidence."
     },
     {
-      "claim_id": "C12",
-      "paper_label": "prop:pi (1)",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "prop_pi_one",
       "informal_statement": "Proposition 14 (Exact Howard policy iteration at w = 1/4): certifies zero optimality gap in 1 iteration for Wilkins caps 1/j (1 <= j <= 6) on G_{8j}, strict multi-step gains on 2/7 (G_{112}, 4 iterations), 3/10 (G_{60}, 3 iterations), and 6/19 (G_{76}, 2 iterations), and exact single-step ties on 2/5 (G_{640}), 4/11 (G_{88}), and 5/13 (G_{416}).",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:409-418",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_prop_pi_one",
       "lean_statement_sha256": "3807c180a6836422e0a214018278a1bdcfc8243028dc876691baa982bdce9721",
-      "nonvacuous_witness": "",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "justification": "CappedRedBlack.paper_prop_pi_one (the frozen specification (source-only)). At w=1/4 the manuscript’s overshoot grid with final unchanged sweep counted gives equality to the continuous bold value at every grid point for j=1,…,6 on G_(8j), in one sweep. For 2/7, 3/10 and 6/19 the respective (N,c,sweeps) are (112,32,4), (60,18,3), (76,24,2). For each the greatest grid gap exceeds the strictly positive greatest non-overshooting one-step excess. The percentage (g−e)100/e has the stated exact rational value and rounding interval. At 2/5, 4/11 and 5/13 on the named grids the maxima coincide positively. This matches prop:pi, including its different action domains."
     },
     {
-      "claim_id": "C13",
-      "paper_label": "prop:pi (2)",
-      "is_main": true,
-      "role": "main",
+      "claim_id": "prop_pi_two",
       "informal_statement": "Proposition 15 (Candidate family L = 4/(4q+3)): A_L subseteq S_L for q = 3, ..., 25, and for q = 3, ..., 8 the Bellman excess at (29/(4b), 15/(4b)) is positive for all w in (0, 1/2) on a closed bold-play orbit of exactly 7q + 3 states.",
-      "informal_source_lines": "hughes-capped-red-and-black-draft3.tex:419-427",
+      "fidelity": "exact",
       "lean_theorem": "CappedRedBlack.paper_prop_pi_two",
       "lean_statement_sha256": "afd3f11123ed7f4e659c73c193eff8c38fc5315b1fe6c9df538980989c3f6b06",
-      "nonvacuous_witness": "",
+      "justification": "CappedRedBlack.paper_prop_pi_two (the frozen specification (source-only)). For b=4q+3 and L=4/b, coarse-grid inclusion holds for every integer q from 3 through 25. Only for q=3 through 8 does the statement assert positive canonical excess at x=29/(4b), s=15/(4b) for every subfair w, and exactly 7q+3 states reachable by interior steps from x or its two deviation successors. This is the separately numbered prop:pi-family in the manuscript. Neither range is infinite."
+    },
+    {
+      "claim_id": "cor_ratio",
+      "informal_statement": "Corollary 5 (Exact asymptotics and monotone ratio between the two Cassini families): for w in (0, 1/2) and rho = w/(1-w) in (0, 1), Delta^(2)_{q,w} ~ (1-2w)^3 (1-w) rho^q, Delta^(4)_{q,w} ~ (1-2w)^3 w rho^q, and Delta^(4)_{q,w}/Delta^(2)_{q,w} = rho (S_q^2 - w^q (1-w)^q)/(S_q^2 - w^{q+1}(1-w)^{q+1}) increases strictly in (0, rho) to rho with O(rho^q) error.",
       "fidelity": "exact",
-      "counts_as_lean": true
-    }
-  ],
-  "cited_hypotheses": [
+      "lean_theorem": "CappedRedBlack.cor_ratio",
+      "lean_statement_sha256": "e2580640e26cbdfbad52fd19500db022082c776485a2fa9aa901247c0e6272e4",
+      "nonvacuous_witness": "CappedRedBlackSanity.cor_ratio_nonvacuous"
+    },
     {
-      "name": "CappedRedBlack.SchweinsbergCriterion",
-      "class": "external_literature_not_in_mathlib",
-      "atomic": true,
-      "source_file": "sources/chen2008-lemma1.md",
-      "citation": "J. Schweinsberg, \"Improving on bold play when the gambler is restricted\", Journal of Applied Probability 42 (2005), 321–333, doi:10.1239/jap/1118777173, arXiv:math/0412362, Proposition 2.1 (parts 1–2) and Section 2.5. M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, \"On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit\", Journal of Applied Probability 45 (2008), no. 4, 1024–1038, doi:10.1239/jap/1231340231. Section 2, p. 1026, gives the strict one-step inequality immediately before Lemma 1 for real 0 < L < 1/2 and 0 < w < 1/2. Lemma 1 draws the non-optimality consequence in eq. (1).",
-      "barrier": "Mathlib has no theory of the left Hölder increments of the bold-play value function: Schweinsberg (2005) Section 2.3 needs a coupling of two gamblers on common coin flips, a supermartingale along stopping times (Proposition 2.7, Lemmas 2.3–2.8) and martingale convergence, none of which exists for this process in Mathlib.",
-      "used_by": [
-        "CappedRedBlack.paper_thm_mersenne_num",
-        "CappedRedBlack.paper_thm_mersenne_rot",
-        "CappedRedBlack.paper_prop_witness50",
-        "CappedRedBlack.paper_prop_sturm50"
-      ],
-      "isolation": "A def … : Prop, not an axiom and not a leading binder; it appears only as the antecedent of an inner implication in five places (C4, C5, C10, two conjuncts of C11); all unconditional content sits outside the implication. It states only the cited inequality; non-optimality is derived in the library.",
-      "scope_note": "Stated for every real L ∈ (0,1/2), as the paper's def:schweinsberg fixes L ∈ (0,1/2); the independent specification restricts it to rational a/b. The bridges derive the blind conditional conclusions from the rational-only premise, so the real-L generality is not load-bearing for any claim."
-    }
-  ],
-  "external_hypotheses": [
+      "claim_id": "lem_homogS",
+      "informal_statement": "Lemma 20 (Algebra of S_n(w), Cassini identity, and harmonic interpolation): positivity, closed form, two-term recurrences, three-term recurrence, Cassini identity, strict inequality S_q(w)^2 > w^q (1-w)^q > w^{q+1}(1-w)^{q+1}, and discrete harmonic interpolation formula for w in (0, 1/2).",
+      "fidelity": "exact",
+      "lean_theorem": "CappedRedBlack.paper_lem_homogS",
+      "lean_statement_sha256": "96afef86b50dbd433be47a87badf1c355c41335c9e6e261ca0fa2e098b1c8afd",
+      "nonvacuous_witness": "CappedRedBlackSanity.paper_lem_homogS_nonvacuous"
+    },
     {
-      "name": "CappedRedBlack.SchweinsbergCriterion",
-      "class": "external_literature_not_in_mathlib",
-      "atomic": true,
-      "source_file": "sources/chen2008-lemma1.md",
-      "citation": "J. Schweinsberg, \"Improving on bold play when the gambler is restricted\", Journal of Applied Probability 42 (2005), 321–333, doi:10.1239/jap/1118777173, arXiv:math/0412362, Proposition 2.1 (parts 1–2) and Section 2.5. M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, \"On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit\", Journal of Applied Probability 45 (2008), no. 4, 1024–1038, doi:10.1239/jap/1231340231. Section 2, p. 1026, gives the strict one-step inequality immediately before Lemma 1 for real 0 < L < 1/2 and 0 < w < 1/2. Lemma 1 draws the non-optimality consequence in eq. (1).",
-      "barrier": "Mathlib has no theory of the left Hölder increments of the bold-play value function: Schweinsberg (2005) Section 2.3 needs a coupling of two gamblers on common coin flips, a supermartingale along stopping times (Proposition 2.7, Lemmas 2.3–2.8) and martingale convergence, none of which exists for this process in Mathlib.",
-      "used_by": [
-        "CappedRedBlack.paper_thm_mersenne_num",
-        "CappedRedBlack.paper_thm_mersenne_rot",
-        "CappedRedBlack.paper_prop_witness50",
-        "CappedRedBlack.paper_prop_sturm50"
-      ],
-      "isolation": "A def … : Prop, not an axiom and not a leading binder; it appears only as the antecedent of an inner implication in five places (C4, C5, C10, two conjuncts of C11); all unconditional content sits outside the implication. It states only the cited inequality; non-optimality is derived in the library.",
-      "scope_note": "Stated for every real L ∈ (0,1/2), as the paper's def:schweinsberg fixes L ∈ (0,1/2); the independent specification restricts it to rational a/b. The bridges derive the blind conditional conclusions from the rational-only premise, so the real-L generality is not load-bearing for any claim."
+      "claim_id": "lem_trap",
+      "informal_statement": "Lemma 21 (General trap exclusion): any subset B of (0, 1) excluding 1 - L and closed under non-absorbing bold steps is disjoint from S_L.",
+      "fidelity": "exact",
+      "lean_theorem": "CappedRedBlack.trap_disjoint_reachableOneSubL",
+      "lean_statement_sha256": "a6f1bcf197c24fa93f606b09db65d5ef11d2fa36fa269e84f6cc1f8ebd38508b",
+      "nonvacuous_witness": "CappedRedBlackSanity.trap_disjoint_reachableOneSubL_nonvacuous"
+    },
+    {
+      "claim_id": "lem_q3_reduction",
+      "informal_statement": "Lemma 22 (Universal q >= 3 witness reduction): for L = a/(qa+r) with q >= 3 and 1 <= r < a, f_L = (1 + (q-3)L)/2 lies in (L, 1-L) with f_L - L in S_L and 2(f_L + L) - 1 = (q-1)L in A_L, so (q-1)L not in S_L makes f_L a Schweinsberg witness.",
+      "fidelity": "exact",
+      "lean_theorem": "CappedRedBlack.paper_lem_q3_reduction",
+      "lean_statement_sha256": "3c9801e064cf4a24a8bba35c8cf8fa7ac4bdad93277566a90ac26ca8e24558e7",
+      "nonvacuous_witness": "CappedRedBlackSanity.paper_lem_q3_reduction_nonvacuous"
+    },
+    {
+      "claim_id": "lem_finite_uniq",
+      "informal_statement": "Lemma 23 (Finite-orbit maximum principle and uniqueness): for 0 < w < 1, any two functions bold-harmonic on a finite subset S of (0, 1) closed under non-absorbing bold steps from which every state reaches absorption agree identically on S.",
+      "fidelity": "exact",
+      "lean_theorem": "CappedRedBlack.isBoldHarmonicOn_unique_closed_finset",
+      "lean_statement_sha256": "8775a680cc748fa218af6db25de38c7c3c87dc955f346542a24904126e859772",
+      "nonvacuous_witness": "CappedRedBlackSanity.isBoldHarmonicOn_unique_closed_finset_nonvacuous"
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.boldIter",
-      "line": 96,
-      "snippet": "(1 - w) * boldIter L w n (x - boldStake L x)",
-      "justification": "Both subtractions (1 - w and x - boldStake L x) are real (ℝ) subtractions, not ℕ truncating subtraction; flagged statically only because boldIter takes a step count in ℕ."
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.CoarseGrid",
+      "justification": "CappedRedBlack.CoarseGrid (the frozen specification (source-only)). An index 1 ≤ j < b forces b > 0. The quotient is real and retains the interior grid points."
     },
     {
       "kind": "division_operator",
       "declaration": "CappedRedBlack.DyadicOver",
-      "line": 125,
-      "snippet": "{x : ℝ | ∃ (k : ℕ) (i : ℤ), x = (i : ℝ) / ((2 ^ k * b : ℕ) : ℝ)}",
-      "justification": "Every theorem invoking DyadicOver b has b ≥ 3 (paper_thm_obstruction: b > 2a ≥ 2; paper_prop_sturm50: p ∈ nonSchweinsberg50 has 3 ≤ p.2 ≤ 50), so 2^k * b ≥ 3 > 0."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.CoarseGrid",
-      "line": 129,
-      "snippet": "{x : ℝ | ∃ j : ℕ, 1 ≤ j ∧ j < b ∧ x = (j : ℝ) / (b : ℝ)}",
-      "justification": "The membership condition 1 ≤ j ∧ j < b forces b ≥ 2 > 0 whenever the set is nonempty, and every theorem invokes CoarseGrid b with b ≥ 3."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.rowCoprime",
-      "line": 227,
-      "snippet": "(Finset.Icc 2 (b - 1)).filter (fun a => Nat.beq (Nat.gcd a b) 1)",
-      "justification": "rowCoprime b is only called over b ∈ Finset.Icc 3 50 (in coprimePairsFinset50, unconstrainedFence50, nontrivialZone50, nonSchweinsberg50, schweinsberg50), where b ≥ 3 so b - 1 ≥ 2 never truncates."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.homogS",
-      "line": 261,
-      "snippet": "∑ j ∈ Finset.range n, w ^ j * (1 - w) ^ (n - 1 - j)",
-      "justification": "For j ∈ Finset.range n we have j < n, hence j + 1 ≤ n, so the ℕ subtraction n - 1 - j never truncates; 1 - w is real subtraction."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.optIter",
-      "line": 270,
-      "snippet": "(w * optIter L w n (x + s) + (1 - w) * optIter L w n (x - s))",
-      "justification": "Both subtractions (1 - w and x - s) are real (ℝ) subtractions; flagged statically only because optIter takes a step count in ℕ."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.SchweinsbergCriterion",
-      "line": 289,
-      "snippet": "∀ L w f : ℝ, 0 < L → L < 1 / 2 → w ∈ Set.Ioo (0 : ℝ) (1 / 2) →",
-      "justification": "Literal denominator 2 ≠ 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.gridStakeValue",
-      "line": 304,
-      "snippet": "w * V (min N (i + s)) + (1 - w) * V (i - s)",
-      "justification": "1 - w is real subtraction; for the ℕ subtraction i - s, every call site (gridOptIter over Finset.Icc 1 (min i c), howardImprove over List.range' 1 (min i c), and gridPolicyIter under any Howard policy starting from bold play min(i, N - i, c)) satisfies s ≤ min i c ≤ i, so i - s never truncates."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.howardPolicy",
-      "line": 347,
-      "snippet": "Nat.rec (motive := fun _ : ℕ => ℕ → ℕ) (fun i : ℕ => min i (min (N - i) c))",
-      "justification": "howardPolicy is evaluated only at interior grid states 0 < i < N (in HowardIterations and gridPolicyIter), where i < N so N - i ≥ 1 never truncates; states i ≥ N absorb in gridPolicyIter before querying pol i."
+      "justification": "CappedRedBlack.DyadicOver (the frozen specification (source-only)). The integer numerator is cast before real division by 2^k b. The standalone lattice at b=0 degenerates under total division, but the manuscript uses a rational cap with positive b throughout."
     },
     {
       "kind": "division_operator",
       "declaration": "CappedRedBlack.IsBestOneStepExcess",
-      "line": 366,
-      "snippet": "v = bellmanExcess w (boldValue L w) ((i : ℝ) / (N : ℝ)) ((s : ℝ) / (N : ℝ))} e",
-      "justification": "The existential requires 0 < i ∧ i < N, so N ≥ 2 > 0 (and in paper_prop_pi_one, N ∈ {60, 76, 88, 112, 416, 640})."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.IsGridGap",
-      "line": 372,
-      "snippet": "v = gridOptValue w N c i - boldValue L w ((i : ℝ) / (N : ℝ))} g",
-      "justification": "gridOptValue w N c i - boldValue L w (i / N) is real (ℝ) subtraction; flagged statically only because N, c, i : ℕ appear in the declaration."
+      "justification": "CappedRedBlack.IsBestOneStepExcess (the frozen specification (source-only)). The interior witness 0 < i < N forces N > 0 for both i/N and s/N. These are real grid coordinates."
     },
     {
       "kind": "division_operator",
       "declaration": "CappedRedBlack.IsGridGap",
-      "line": 372,
-      "snippet": "v = gridOptValue w N c i - boldValue L w ((i : ℝ) / (N : ℝ))} g",
-      "justification": "The existential requires 0 < i ∧ i < N, so N ≥ 2 > 0."
+      "justification": "CappedRedBlack.IsGridGap (the frozen specification (source-only)). Every member of the gap set has a witness 0 < i < N, so the real coordinate denominator N is positive."
     },
     {
       "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_obstruction",
-      "line": 385,
-      "snippet": "¬ ∃ f ∈ Set.Ioo L (1 - L),",
-      "justification": "All subtractions (1 - L, f - L) are real (ℝ) subtractions; flagged statically only because {a b : ℕ} appears in the signature."
+      "declaration": "CappedRedBlack.IsGridGap",
+      "justification": "CappedRedBlack.IsGridGap (the frozen specification (source-only)). The flagged gap is a difference of real values. A negative gap would remain negative in this expression."
     },
     {
       "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_obstruction",
-      "line": 380,
-      "snippet": "let L : ℝ := (a : ℝ) / (b : ℝ)",
-      "justification": "Hypotheses ha : 1 ≤ a and hab : 2 * a < b give b ≥ 3 > 0; literal denominator 2 ≠ 0."
+      "declaration": "CappedRedBlack.SchweinsbergCriterion",
+      "justification": "CappedRedBlack.SchweinsbergCriterion (the frozen specification (source-only)). The real fraction 1/2 fixes the open cap and probability bounds in the Chen et al. Lemma 1 display."
     },
     {
       "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_cassini_two",
-      "line": 405,
-      "snippet": "x_q ∈ Set.Ioo L (1 - L) ∧",
-      "justification": "The ℕ subtractions q - 2 and q - 1 (in homogS) occur under hq : 3 ≤ q, so q - 2 ≥ 1 and q - 1 ≥ 2 never truncate; all other subtractions (1 - L, L - 1/(4*b), 1 - w, 1 - 2*w, S_q^2 - w^q (1-w)^q) are real (ℝ)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_cassini_two",
-      "line": 397,
-      "snippet": "(hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :",
-      "justification": "b = 2q + 1 ≥ 7 > 0 for q ≥ 3, so b and 4*b are positive; literal denominators 2, 3 ≠ 0; the closed-form denominator homogS (q - 1) w * (homogS q w ^ 2 - w^q (1-w)^q) is strictly positive for q ≥ 3, w ∈ (0, 1/2) (and 0 < bellmanExcess rules out a zero denominator)."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_cassini_four",
-      "line": 432,
-      "snippet": "x'_q ∈ Set.Ioo L' (1 - L') ∧",
-      "justification": "The ℕ subtractions q - 2 and q - 1 (in homogS) occur under hq : 3 ≤ q, so q - 2 ≥ 1 and q - 1 ≥ 2 never truncate; all other subtractions are real (ℝ)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_cassini_four",
-      "line": 424,
-      "snippet": "(hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :",
-      "justification": "b' = 4q + 1 ≥ 13 > 0 for q ≥ 3, so b' and 2*b' are positive; literal denominators 2, 3 ≠ 0; the closed-form denominator homogS (q - 1) w * (homogS q w ^ 2 - w^(q+1)(1-w)^(q+1)) is strictly positive for q ≥ 3, w ∈ (0, 1/2)."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-      "line": 451,
-      "snippet": "let a : ℕ := 2 ^ k - 1",
-      "justification": "Hypothesis hk : 2 ≤ k gives 2 ^ k ≥ 4 ≥ 1, so the ℕ subtraction 2 ^ k - 1 never truncates; all other subtractions ((q : ℝ) - 3, (q : ℝ) - 1, 1 - L, f_L - L) are real (ℝ)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-      "line": 453,
-      "snippet": "let L : ℝ := (a : ℝ) / (b : ℝ)",
-      "justification": "a = 2^k - 1 ≥ 3 > 0 and b = q * a + 1 ≥ 10 > 0; b / a is intentional Euclidean quotient ⌊b/a⌋ = q with a ≥ 3; literal denominators 2, 3 ≠ 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
-      "line": 474,
-      "snippet": "(∃! s : ℕ, 2 ≤ s ∧ 2 ^ (s - 1) < r ∧ r < 2 ^ s) ∧",
-      "justification": "All ℕ subtractions stay nonnegative: s - 1 has 2 ≤ s; 2 ^ m - 1 and m - 1 have m ≥ 2s + 1 ≥ 5; 2 ^ (m - 1) - t - 1 has 2t + 1 < 2^s and m - 1 ≥ 2s ≥ s + 2 so t + 1 < 2^(m-1); b - r has r < 2^s < 2^m - 1 = b; 1 - L and 1/2 - L are real (ℝ)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
-      "line": 482,
-      "snippet": "let L : ℝ := (a : ℝ) / (b : ℝ)",
-      "justification": "b = 2^m - 1 = 2a + r ≥ 31 > 0; (b - r) / 2 is exact division by 2 since b and r are both odd (and b = 2 * a + r is asserted); literal denominators 2, 3 ≠ 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_hps",
-      "line": 509,
-      "snippet": "Q (1 - L / (2 : ℝ) ^ n) = 1 - (1 - w) ^ n * (1 - Q (1 - L))) ∧",
-      "justification": "All subtractions (1 - L/2^n, 1 - w, 1 - Q(1 - L), 1 - w + w^2) are real (ℝ) subtractions; flagged statically only because n, q : ℕ appear in the theorem."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_hps",
-      "line": 506,
-      "snippet": "(∀ L w : ℝ, 0 < L → L ≤ 1 / 2 → w ∈ Set.Ioo (0 : ℝ) 1 →",
-      "justification": "2^n ≥ 1 > 0; 1 - w + w^2 = (w - 1/2)^2 + 3/4 ≥ 3/4 > 0; 2q + 1 ≥ 7 > 0 and 4q + 1 ≥ 13 > 0 for q ≥ 3; literal denominators 2, 3 ≠ 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_thm_wilkins",
-      "line": 537,
-      "snippet": "let u : ℝ := (1 - w) / w",
-      "justification": "The ℕ subtractions n - m and n - 1 - m occur under m < n (so m + 1 ≤ n, never truncating), and n - 2 occurs under 3 ≤ n (so n - 2 ≥ 1, never truncating); all other subtractions (1 - w, 1 - x, u - 1, u^m - 1, u^n - 1) are real (ℝ)."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_thm_wilkins",
-      "line": 536,
-      "snippet": "theorem paper_thm_wilkins {n : ℕ} (hn : 2 ≤ n) {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :",
-      "justification": "w > 0 so u = (1 - w)/w > 1; hence u^n - 1 > 0 for n ≥ 2; n ≥ 2 > 0 so 1/n, (m+f)/n, m/n, 1/(2n) have positive denominators; homogS n w > 0 for n ≥ 2, w ∈ (0, 1/2); literal denominator 2 ≠ 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "line": 592,
-      "snippet": "let D37 : Polynomial ℤ := 1 - Polynomial.X ^ 18 * (1 - Polynomial.X) ^ 18",
-      "justification": "The ℕ subtractions 38 - j (over Finset.range 39, so j ≤ 38) and 36 - j (over Finset.range 37, so j ≤ 36) never truncate; all other subtractions (1 - X^18(1-X)^18, 1 - 2X, L - 1/303104, 1 - 2w, x - s, y - boldStake L y) are over Polynomial ℤ or ℝ."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "line": 589,
-      "snippet": "let L : ℝ := (18 : ℝ) / 37",
-      "justification": "Literal denominators 37, 303104, 2, 4, 10^12, 22636617861216525073233477632 are all positive; Polynomial.aeval w D37 = 1 - w^18 (1 - w)^18 ≥ 1 - 4^(-18) > 0 on w ∈ (0, 1/2) (and 0 < Polynomial.aeval w D37 is an explicit conjunct)."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "line": 599,
-      "snippet": "D37.natDegree = 36 ∧",
-      "justification": "Polynomial.natDegree returns junk value 0 only on the zero polynomial; asserting D37.natDegree = 36 > 0 rules out D37 = 0 and matches deg D_37 = 36 exactly."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "line": 602,
-      "snippet": "R.natDegree = 38 ∧",
-      "justification": "Polynomial.natDegree returns junk value 0 only on the zero polynomial; R is uniquely pinned in ℤ[w] by binding it inside the same existential to bellmanExcess w Q x s = w^10 (1 - 2w) aeval w R / aeval w D37 for all w ∈ (0, 1/2) (plus R.natDegree = 38, deg N = 49, and strictly positive homogeneous Bernstein coefficients for 2^38 R). Concrete witness polyR38 stays on the proof side, and Sanity.lean will include a planted-mutant witness rejecting a wrong degree-38 polynomial."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.paper_prop_18_37",
-      "line": 603,
-      "snippet": "(Polynomial.X ^ 10 * (1 - 2 * Polynomial.X) * R).natDegree = 49 ∧",
-      "justification": "Polynomial.natDegree returns junk value 0 only on the zero polynomial; asserting natDegree = 49 > 0 rules out the zero numerator and matches deg N = 49 exactly."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_census",
-      "line": 650,
-      "snippet": "∑ b ∈ Finset.Icc 3 50, (Nat.totient b - 1) = 724 ∧",
-      "justification": "For every b ∈ Finset.Icc 3 50, Euler's totient satisfies Nat.totient b ≥ 2, so Nat.totient b - 1 ≥ 1 never truncates."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_census",
-      "line": 652,
-      "snippet": "p ∈ coprimePairsFinset50 ∧ 1 / 2 < (p.1 : ℝ) / (p.2 : ℝ)) ∧",
-      "justification": "Every p ∈ coprimePairsFinset50 satisfies 2 ≤ p.1 < p.2 ≤ 50, so p.2 ≥ 3 > 0; p.2 / p.1 is intentional Euclidean quotient q = ⌊b/a⌋ with p.1 ≥ 2; literal denominator 2 ≠ 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_witness50",
-      "line": 691,
-      "snippet": "(f ∈ Set.Ioo L (1 - L) ∧ f - L ∈ ReachableOneSubL L ∧ f + L ∉ ReachableOneSubL L) ∧",
-      "justification": "Both subtractions (1 - L and f - L) are real (ℝ) subtractions; flagged statically only because ℕ appears in schwCert50 and p.2."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_witness50",
-      "line": 686,
-      "snippet": "(CoarseGrid p.2 \\ ReachableOneSubL ((p.1 : ℝ) / (p.2 : ℝ))).Nonempty) ∧",
-      "justification": "Every p ∈ nontrivialZone50 / schweinsberg50 satisfies 3 ≤ p.2 ≤ 50, so p.2 > 0 and 2^k * p.2 ≥ 3 > 0; literal denominator 2 ≠ 0."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_sturm50",
-      "line": 763,
-      "snippet": "w ^ 5 * (1 - w) ^ 7 * (1 - 2 * w) / (1 - (w * (1 - w)) ^ 2) ∧",
-      "justification": "All subtractions in paper_prop_sturm50 (1 - w, 1 - 2*w, 1 - (w*(1-w))^k, and the real polynomial terms in the five CCHY formulas) are real (ℝ) subtractions; flagged statically only because p : ℕ × ℕ appears in the theorem."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_sturm50",
-      "line": 717,
-      "snippet": "p ∈ nontrivialZone50 ∧ CoarseGrid p.2 ⊆ ReachableOneSubL ((p.1 : ℝ) / (p.2 : ℝ))) ∧",
-      "justification": "Every p ∈ nontrivialZone50 has 2 ≤ p.1 < p.2 ≤ 50, so (p.2 : ℝ) ≥ 3 > 0 and Euclidean quotient p.2 / p.1 (q = ⌊b/a⌋) has p.1 ≥ 2 > 0; each CCHY denominator 1 - (w*(1-w))^k (k ∈ {2,5,6,9,14}) is ≥ 1 - 4^(-k) > 0 on w ∈ (0, 1/2); all literal denominators are positive."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_pi_one",
-      "line": 822,
-      "snippet": "(g - e) / e * 100 = 187200 / 10063 ∧",
-      "justification": "All subtractions (g - e) are real (ℝ) subtractions; flagged statically only because j, i : ℕ appear in the theorem."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_pi_one",
-      "line": 814,
-      "snippet": "HowardIterations (1 / 4) (8 * j) 8 1 ∧",
-      "justification": "For the Wilkins clause 1 ≤ j ≤ 6, both j ≥ 1 and 8 * j ≥ 8 are positive; for each gain (g - e) / e * 100, 0 < e is an explicit conjunct of the same existential; all literal denominators are positive."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "CappedRedBlack.paper_prop_pi_two",
-      "line": 861,
-      "snippet": "∃ y ∈ ({x, x + s, x - s} : Set ℝ), Relation.ReflTransGen (BoldStep L) y z) ∧",
-      "justification": "x - s is real (ℝ) subtraction; flagged statically only because q : ℕ appears in the theorem."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "CappedRedBlack.paper_prop_pi_two",
-      "line": 852,
-      "snippet": "CoarseGrid (4 * q + 3) ⊆ ReachableOneSubL (4 / ((4 * q + 3 : ℕ) : ℝ))) ∧",
-      "justification": "Every clause has 3 ≤ q, so b = 4q + 3 ≥ 15 > 0 and 4 * b ≥ 60 > 0; literal denominator 2 ≠ 0."
+      "declaration": "CappedRedBlack.boldIter",
+      "justification": "CappedRedBlack.boldIter (the frozen specification (source-only)). The loss fortune x−s and the weight 1−w are real differences. Recursing from n+1 to n uses pattern matching and introduces no truncated loss."
     },
     {
       "kind": "junk_value_api",
       "declaration": "CappedRedBlack.boldValue",
-      "justification": "`⨆ n : ℕ, boldIter L w n x` is a conditionally complete supremum over `ℕ` (nonempty) of a sequence bounded in `[0, 1]` for `w ∈ [0, 1]` (proved in `boldIter_bounds` and `boldIter_bddAbove`), so `iSup` never hits the empty/unbounded junk value `0`."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "CappedRedBlack.optValue",
-      "justification": "`⨆ n : ℕ, optIter L w n x` is a supremum over `ℕ` (nonempty) of a sequence bounded in `[0, 1]` for `w ∈ [0, 1]` (`optIter_bounds`, `optIter_bddAbove`), so `iSup` never hits the empty/unbounded junk value."
+      "justification": "CappedRedBlack.boldValue (the frozen specification (source-only)). The supremum ranges over all natural horizons, including zero. Under the probability and cap hypotheses the recurrence stays in [0,1], so the supremum gives the eventual bold success value in def:harmonic."
     },
     {
       "kind": "junk_value_api",
       "declaration": "CappedRedBlack.gridOptIter",
-      "justification": "The inner `⨆ s ∈ Finset.Icc 1 (min i c), gridStakeValue w N ... i s` is evaluated only on `0 < i < N` with `1 ≤ c`, where `Finset.Icc 1 (min i c)` is finite and nonempty (`1 ∈ Icc 1 (min i c)`), and `gridStakeValue` is bounded in `[0, 1]`; hence `iSup` equals the genuine finite maximum."
+      "justification": "CappedRedBlack.gridOptIter (the frozen specification (source-only)). Inside 0<i<N the named grids have c≥1 and admit stake 1. Nonmember proof indices contribute the empty real supremum 0, which cannot exceed the maximum of the legal nonnegative returns."
     },
     {
       "kind": "junk_value_api",
       "declaration": "CappedRedBlack.gridOptValue",
-      "justification": "`⨆ n : ℕ, gridOptIter w N c n i` is a monotone supremum over `ℕ` bounded above by `1` for `w ∈ [0, 1]` (`gridOptIter_bounds`), so `iSup` never hits the empty/unbounded junk value."
+      "justification": "CappedRedBlack.gridOptValue (the frozen specification (source-only)). The horizon set includes zero and all returns on the grids of prop:pi lie between zero and one. No unbounded or empty-set fallback determines the grid optimum."
     },
     {
       "kind": "junk_value_api",
       "declaration": "CappedRedBlack.gridPolicyValue",
-      "justification": "`⨆ n : ℕ, gridPolicyIter w N pol n i` is a monotone supremum over `ℕ` bounded above by `1` for `w ∈ [0, 1]` (`gridPolicyIter_bounds`), so `iSup` never hits the empty/unbounded junk value."
+      "justification": "CappedRedBlack.gridPolicyValue (the frozen specification (source-only)). The natural horizons form a nonempty index type, and the policy return remains bounded for the fixed w=1/4 of prop:pi. This is the genuine eventual policy value."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.gridStakeValue",
+      "justification": "CappedRedBlack.gridStakeValue (the frozen specification (source-only)). The lower successor i−s is natural subtraction. Only s≤i is legal at interior states under prop:pi, even when a win overshoots."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.homogS",
+      "justification": "CappedRedBlack.homogS (the frozen specification (source-only)). A contributing index has j<n, so n−1−j is nonnegative without truncation. At n=0 the range is empty."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.howardPolicy",
+      "justification": "CappedRedBlack.howardPolicy (the frozen specification (source-only)). The initial rule uses N−i only on relevant grid states i≤N. Values on i>N are immaterial because the value recursion absorbs there."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.optIter",
+      "justification": "CappedRedBlack.optIter (the frozen specification (source-only)). The candidate return uses the real loss fortune x−s and real weight 1−w. The time step is structural recursion."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CappedRedBlack.optValue",
+      "justification": "CappedRedBlack.optValue (the frozen specification (source-only)). All natural horizons contribute and the admissible-action Bellman returns lie in [0,1] for physical parameters. Their supremum is the optimal value of def:harmonic."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_prop_18_37",
+      "justification": "CappedRedBlack.paper_prop_18_37 (the frozen specification (source-only)). The coordinate and midpoint denominators and powers of ten are positive literals. The denominator D(w)=1−[w(1−w)]^18 is positive on 0<w<1/2, so the polynomial identity gives an ordinary real quotient."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "CappedRedBlack.paper_prop_18_37",
+      "justification": "CappedRedBlack.paper_prop_18_37 (the frozen specification (source-only)). A degree assertion of 36, 38 or 49 excludes the zero polynomial with default natDegree 0. The same R appears in the degree, sign certificate and excess identity."
     },
     {
       "kind": "modulo_operator",
       "declaration": "CappedRedBlack.paper_prop_18_37",
-      "justification": "Uses `2 ^ 36 % 37 = 1` and `2 ^ k % 37 ≠ 1` with fixed positive modulus `37 ≠ 0` to state the multiplicative order `ord_37(2) = 36` on `ℕ`; standard non-zero natural remainder."
+      "justification": "CappedRedBlack.paper_prop_18_37 (the frozen specification (source-only)). Remainders are modulo the positive natural 37. The equality at exponent 36 and exclusions for every 0<k<36 assert exact order."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_prop_18_37",
+      "justification": "CappedRedBlack.paper_prop_18_37 (the frozen specification (source-only)). The polynomial differences are in ℤ[X]. Natural exponents 38−j and 36−j use j<39 and j<37 respectively, so each is ordinary nonnegative subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_prop_census",
+      "justification": "CappedRedBlack.paper_prop_census (the frozen specification (source-only)). The physical cap is real a/b, whereas the regime index is natural floor division b/a. Membership in the reduced rows ensures b>a≥2 wherever these quantities classify a pair. In the unrestricted iff tests the set-membership conjunct excludes invalid inputs."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_prop_census",
+      "justification": "CappedRedBlack.paper_prop_census (the frozen specification (source-only)). The totient sum uses b≥3, hence φ(b)≥1. Removing one discards the unit numerator and cannot underflow."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_prop_pi_one",
+      "justification": "CappedRedBlack.paper_prop_pi_one (the frozen specification (source-only)). The j-dependent denominators are positive by 1≤j≤6. The tabulated grids and rational denominators are positive and every percentage divides by an explicitly positive e."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_prop_pi_one",
+      "justification": "CappedRedBlack.paper_prop_pi_one (the frozen specification (source-only)). g and e are reals, so g−e is a signed difference and the strict improvement clauses also require e<g."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_prop_pi_two",
+      "justification": "CappedRedBlack.paper_prop_pi_two (the frozen specification (source-only)). Both ranges start at q=3, so b=4q+3 and 4b are positive for the real coordinates and the cap."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_prop_pi_two",
+      "justification": "CappedRedBlack.paper_prop_pi_two (the frozen specification (source-only)). The third seed x−s is a real difference. Natural q occurs in positive grid and cardinality expressions."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_prop_sturm50",
+      "justification": "CappedRedBlack.paper_prop_sturm50 (the frozen specification (source-only)). All member rows have b>a≥2, guarding real a/b and natural b/a. The five analytic denominators have form 1−[w(1−w)]^k for positive k and 0<w<1/2. The displayed fractions for fixed witnesses have positive literal denominators."
     },
     {
       "kind": "modulo_operator",
       "declaration": "CappedRedBlack.paper_prop_sturm50",
-      "justification": "Uses `b % 2 = 1` and `b % 4 = 1` with fixed positive moduli `2` and `4` to characterize the `2/(2q+1)` and `4/(4q+1)` family filters inside `nonSchweinsberg50`; standard non-zero natural remainder."
+      "justification": "CappedRedBlack.paper_prop_sturm50 (the frozen specification (source-only)). The filter b % a = 1 singles out the second Cassini family. Every filtered row has a≥2, so ordinary Euclidean remainder applies."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_prop_sturm50",
+      "justification": "CappedRedBlack.paper_prop_sturm50 (the frozen specification (source-only)). The factors 1−w and 1−2w and both corrections are real arithmetic; the regime selectors use natural quotient and remainder, without truncating those factors."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_prop_witness50",
+      "justification": "CappedRedBlack.paper_prop_witness50 (the frozen specification (source-only)). The real cap uses a positive census denominator. In paper_prop_witness50 the explicit witness divides by 2^k b with k natural, b≥3, even at level zero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_prop_witness50",
+      "justification": "CappedRedBlack.paper_prop_witness50 (the frozen specification (source-only)). The witness fortune and the cap in f−L and 1−L are real. The dyadic level is used as an exponent with no decrement."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_thm_cassini_four",
+      "justification": "CappedRedBlack.paper_thm_cassini_four (the frozen specification (source-only)). Here b=4q+1>0. In the subfair interval S_(q−1)>0 and S_q contains (1−w)^(q−1), exceeding [w(1−w)]^(q/2) for q≥3. Thus S_q² also exceeds [w(1−w)]^(q+1). The rational excess in eq:cassini-f2 uses a genuine denominator."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_thm_cassini_four",
+      "justification": "CappedRedBlack.paper_thm_cassini_four (the frozen specification (source-only)). q≥3 makes q−1 and q−2 safe natural indices in the homogeneous sums. The interval endpoint 1−L is real."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_thm_cassini_two",
+      "justification": "CappedRedBlack.paper_thm_cassini_two (the frozen specification (source-only)). Here b=2q+1>0. With 1−w>w>0 and q≥3, the term (1−w)^(q−1) in S_q exceeds [w(1−w)]^(q/2), and S_(q−1)>0. Both denominator factors in eq:cassini-f1 are positive."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_thm_cassini_two",
+      "justification": "CappedRedBlack.paper_thm_cassini_two (the frozen specification (source-only)). q≥3 makes q−1 and q−2 ordinary natural differences. Every difference in the real excess formula is signed."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_thm_hps",
+      "justification": "CappedRedBlack.paper_thm_hps (the frozen specification (source-only)). The constants 2,3, the powers 2^n and both Cassini denominators are positive. The two-thirds formulas divide by 1−w+w² with 1−w>0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_thm_hps",
+      "justification": "CappedRedBlack.paper_thm_hps (the frozen specification (source-only)). The boundary identities contain differences of real fortunes, values and weights. No subtraction from the natural exponent n is needed."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_thm_mersenne_num",
+      "justification": "CappedRedBlack.paper_thm_mersenne_num (the frozen specification (source-only)). The Mersenne numerator is positive from k≥2, the cap denominator qa+1 is positive, and 2 is the midpoint divisor. The Euclidean quotient where stated is over naturals with positive divisor."
     },
     {
       "kind": "modulo_operator",
       "declaration": "CappedRedBlack.paper_thm_mersenne_num",
-      "justification": "Uses `b % a = 1` under explicit `k ≥ 2`, `a = 2^k - 1 ≥ 3 > 0`, so the modulus `a` is strictly positive and `b % a = 1` expresses the exact Euclidean remainder `r = 1` of `b = q * a + 1`."
+      "justification": "CappedRedBlack.paper_thm_mersenne_num (the frozen specification (source-only)). The natural remainder b % a uses a=2^k−1>1 by k≥2, and the asserted remainder is exactly one."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_thm_mersenne_num",
+      "justification": "CappedRedBlack.paper_thm_mersenne_num (the frozen specification (source-only)). 2^k≥1 excludes underflow in the natural numerator. The shifts q−1 and q−3 multiplying L are formed after casting to ℝ."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
+      "justification": "CappedRedBlack.paper_thm_mersenne_rot (the frozen specification (source-only)). The bracketing inequalities and m≥2s+1 give 2^m−1>r and a positive a. Natural division of the even difference b−r by 2 and the real cap divisions therefore have their ordinary meanings."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_thm_mersenne_rot",
+      "justification": "CappedRedBlack.paper_thm_mersenne_rot (the frozen specification (source-only)). s≥2 and m≥2s+1 guard the predecessor exponents. Since r=2t+1<2^s and b=2^m−1>r, both b−r and 2^(m−1)−t−1 have their intended nonnegative values."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_thm_obstruction",
+      "justification": "CappedRedBlack.paper_thm_obstruction (the frozen specification (source-only)). The hypotheses 1≤a and 2a<b force b>0. Casting precedes division, giving the real cap even when a and b have a common factor."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_thm_obstruction",
+      "justification": "CappedRedBlack.paper_thm_obstruction (the frozen specification (source-only)). The complement 1−L and both neighbor fortunes are real expressions. Natural parameters appear in 2a<b without subtraction."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_thm_wilkins",
+      "justification": "CappedRedBlack.paper_thm_wilkins (the frozen specification (source-only)). The conditions n≥2 and 0<w<1/2 yield n>0, w>0 and u=(1−w)/w>1, hence u^n−1>0. The finite sum S_n has a positive term. The subfair w belongs to the formulas with these denominators, while the separate uniqueness clauses allow other probabilities."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_thm_wilkins",
+      "justification": "CappedRedBlack.paper_thm_wilkins (the frozen specification (source-only)). m<n implies m≤n−1 for the exponents n−m and n−1−m. The midpoint clause requires n≥3 before using n−2. The difference 1−w is real."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.rowCoprime",
+      "justification": "CappedRedBlack.rowCoprime (the frozen specification (source-only)). Rows used by the census satisfy b≥3, making b−1 the true predecessor. Even the total helper at b=0 returns an empty interval for a≥2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.sturmWitness50",
+      "justification": "CappedRedBlack.sturmWitness50 (the frozen specification (source-only)). The list uses positive literal denominators in ℚ. Real casts preserve those exact coordinates, and paper_prop_sturm50 applies the dyadic and excess tests to the stored entries."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.cor_ratio",
+      "justification": "Safe on the claimed domain. The cap and coordinate denominators are positive for every natural q, and 1 − w > 0. For q ≥ 3, the Cassini-two positivity clause and the harmonicity hypothesis give d₂(q) > 0. The homogS inequalities give S_q² > [w(1−w)]^q > [w(1−w)]^(q+1), so the displayed ratio denominator is positive. At q = 0, 1, 2, the total quotient can use Lean's zero-denominator value. The pointwise and monotonicity conclusions start at 3, and atTop ignores that finite prefix."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.cor_ratio",
+      "justification": "The direct subtractions are real, including the differences of powers and the deficit ρ − r(q). In the referenced homogS sum, j < n guards n − 1 − j for every contributing term, and n = 0 gives the empty sum."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_lem_homogS",
+      "justification": "Safe. The probability bound uses the positive literal denominator 2. In interpolation, S_N(w) > 0 by clause (a) with N ≥ 1, including at N = 1 and when k is either endpoint."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_lem_homogS",
+      "justification": "Safe. The bounds n ≥ 1 and n ≥ 2 guard n − 1 and n − 2, and q ≥ 3 guards q − 1. Interpolation has N ≥ 1 for N − 1, k ≥ 1 for the recurrence's k − 1, and k ≤ N for N − k. In the sum, j < n guards n − 1 − j and the n = 0 range is empty."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "CappedRedBlack.paper_lem_q3_reduction",
+      "justification": "Safe. Since r ≥ 1, b = qa + r > 0. The cap uses real division after casting, the midpoint divisor is 2, and the coarse-grid quotient uses the same positive b."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "CappedRedBlack.paper_lem_q3_reduction",
+      "justification": "Both q − 3 and q − 1 are formed after casting q to ℝ. The bounds on q make their shifts nonnegative, and the other differences of fortunes and caps are real as well."
     }
   ],
-  "omitted_internal_footgun_signoffs": 66,
-  "non_blocking_findings": [
-    "Y1 footgun sign-off 47 wording (b % 2, b % 4) does not match the Spec text.",
-    "Y2 optIter inner iSup not in the static footgun scan; harmless.",
-    "Y3 tier count: the paper counts prop:sturm50 and prop:pi as certificate-tier (7 + 3 + 2), while Spec states them as Lean theorems and the pi bridges use library proofs of both pi theorems; if the library proves all 13, the paper's Scope, abstract and figure must move to one unified count with this manifest.",
-    "Y5 Sanity non-vacuity witnesses only show hypotheses satisfiable; the criterion \"negative\" test ¬(P ∧ ¬P) is a tautology; consistency of the cited premise is not machine-checked.",
-    "Y6 C8 could add IsBoldHarmonic (18/37) w (boldValue (18/37) w) as C2/C3 do (hardening)."
+  "omitted_internal_footgun_signoffs": 73,
+  "external_hypotheses": [
+    {
+      "name": "CappedRedBlack.SchweinsbergCriterion",
+      "class": "external_literature_not_in_mathlib",
+      "citation": "M.-R. Chen, P.-S. Chung, S.-R. Hsiau and Y.-C. Yao, “On nonoptimality of bold play for subfair red-and-black with a rational-valued house limit,” Journal of Applied Probability 45(4) (2008), 1024–1038, p. 1026, §2 display immediately before Lemma 1. DOI 10.1239/jap/1231340231. The display transcribed in chen2008-lemma1.md uses Schweinsberg (2005), Proposition 2.1 and §2.5, as cited in the manuscript following def:schweinsberg."
+    }
   ],
-  "shipped_source_files": 151,
-  "omitted_internal_source_files": 9
+  "scope": {
+    "summary": "The full Challenge.lean audit tracks 20 claims: 18 exact compared theorem mappings and 2 unformalized claims. All 13 main results, Corollary 5 and Lemmas 20–23 are in scope. The 39 domain-model checks cover all 39 packet definitions. The 127 footgun sign-offs comprise 54 on Challenge.lean and 73 on the internal blind specification. The 11 non-vacuity witness references cover every parameterized compared theorem. As recorded in formalization.yaml, 38 substantive affirmative/negative sanity definition-test pairs cover the 38 substantive Challenge.lean definitions, including IsBoldHarmonicOn. The two additional SchweinsbergCriterion checks are tautological placeholders (P → P and ¬(P ∧ ¬P)) and provide no evidence for the cited inequality. The initial the frozen specification (source-only) pass (13 audited theorems, 114 footgun sign-offs and 6 witnesses) is historical and superseded by this full 18-theorem audit.",
+    "disclosures": [
+      "The audit was confined to staged text, JSON and hashes. The computation ban excluded fresh search, reachability, policy iteration and arithmetic replay. No Lean build or Lean execution was performed."
+    ]
+  },
+  "shipped_source_files": 153,
+  "omitted_internal_source_files": 7
 }

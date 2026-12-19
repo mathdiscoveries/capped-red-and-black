@@ -12,7 +12,7 @@ public import CappedRedBlack.Caps.Cap4_35
 import Mathlib.Tactic
 
 /-!
-# Proposition `prop:pi`, item (2): Candidate Family `L = 4 / (4q + 3)`
+# Proposition 15 (`prop:pi-family`): Candidate Family `L = 4 / (4q + 3)`
 
 Pure-kernel Lean 4 formalization of `paper_prop_pi_two`:
 
@@ -307,7 +307,7 @@ private lemma piTwo_case_35 :
 
 /-! ## 3. Paper Statement `paper_prop_pi_two` -/
 
-/-- Paper label `prop:pi`, item (2) (Candidate family `L = 4/(4q + 3)`). `A_L ⊆ S_L` for
+/-- Paper label `prop:pi-family` (Proposition 15: Candidate family `L = 4/(4q + 3)`). `A_L ⊆ S_L` for
 `q = 3, …, 25`; and for `q = 3, …, 8` (`4/15`, `4/19`, `4/23`, `4/27`, `4/31`, `4/35`), with
 `b = 4q + 3`, `Δ_{4/(4q+3), w}(29/(4b), 15/(4b)) > 0` for every `w ∈ (0, 1/2)`, and the
 bold-play orbit of `{x, x + s, x - s}` inside `(0, 1)` has exactly `7q + 3` states

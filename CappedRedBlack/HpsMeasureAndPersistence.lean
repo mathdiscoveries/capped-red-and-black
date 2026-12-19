@@ -16,7 +16,7 @@ Pure-kernel Lean 4 formalization of:
 1. **Global Continuity of `boldValue L w` (`continuous_boldValue`):**
    - Proves `Continuous (boldValue L w)` for every `L ∈ (0, 1/2]` and `w ∈ (0, 1)` via
      the elementary jump-contraction maximum principle (directly establishing that
-     `Q_{L, w}` has zero jump discontinuities on `ℝ`, correcting Draft 1's `T1` framing).
+     `Q_{L, w}` has zero jump discontinuities on `ℝ`).
 2. **Heath–Pruitt–Sudderth (1972, p. 559) Unconditional Persistence of `1/3` and `2/3`:**
    - Proves for every `L ≥ 1/3` and every `w ∈ (0, 1)` that any `IsBoldHarmonic L w Q`
      satisfies `Q (1/3) = w^2 / (1 - w + w^2)` and `Q (2/3) = w / (1 - w + w^2)`
@@ -981,9 +981,11 @@ lemma volume_eq_zero_of_missing_dyadic_block {E : Set ℝ} (hE_sub : E ⊆ Set.I
   exact measure_mono_null hsub_union (measure_union_null hvol_E' hDyad_null)
 
 /-- Heath–Pruitt–Sudderth (1972) Theorem 2 (All-`w` Upgrade):
-for EVERY house limit `L ∈ (0, 1/3]` and EVERY fixed `w ∈ (0, 1/2)`, if capped bold play is
-strictly suboptimal at even a single `(x₀, s₀)` (`0 < bellmanExcess w (boldValue L w) x₀ s₀`),
-then the set `optimalBoldSet L w` of fortunes where bold play is optimal has **Lebesgue measure zero**. -/
+for EVERY house limit `L ∈ (0, 1/3]` and EVERY fixed `w ∈ (0, 1/2)`, if there exist an interior
+fortune `x₀ ∈ (0, 1)` and an admissible stake `s₀` satisfying `IsValidStake L x₀ s₀`
+(`0 ≤ s₀ ≤ min(x₀, 1 - x₀, L)`) with strictly positive Bellman excess for the canonical bold value
+(`0 < bellmanExcess w (boldValue L w) x₀ s₀`), then the set `optimalBoldSet L w` of fortunes where
+bold play is optimal has **Lebesgue measure zero**. -/
 theorem hps_measure_zero_of_suboptimal {L w : ℝ} (hL0 : 0 < L) (hL3 : L ≤ 1 / 3)
     (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2))
     (hsub : ∃ x₀ ∈ Set.Ioo (0 : ℝ) 1, ∃ s₀ : ℝ,
@@ -1300,7 +1302,7 @@ theorem hps_measure_zero_of_suboptimal {L w : ℝ} (hL0 : 0 < L) (hL3 : L ≤ 1 
       (measure_union_null hvol_below_1L (measure_iUnion_null fun k => measure_singleton _))
       (measure_iUnion_null hvol_shell_top))
 
-/-- All-`w ∈ (0, 1/2)` Lebesgue measure-zero corollary for Theorem 2 (`L = 2 / (2q + 1)`, `q ≥ 3`). -/
+/-- All-`w ∈ (0, 1/2)` Lebesgue measure-zero corollary for Theorem 3 (`thm:cassini-two`, `L = 2 / (2q + 1)`, `q ≥ 3`). -/
 theorem two_over_odd_optimalBoldSet_measure_zero {q : ℕ} (hq : 3 ≤ q)
     {w : ℝ} (hw : w ∈ Set.Ioo (0 : ℝ) (1 / 2)) :
     volume (optimalBoldSet (2 / ((2 * q + 1 : ℕ) : ℝ)) w) = 0 := by
